@@ -38,10 +38,6 @@
 			"alternativeTitles": ["Cave of Swimmers"],
 			"description": "Schronisko skalne w Wadi Sura na płaskowyżu Gilf Kebir na pustyni egipskiej, odkryte w 1933 roku przez László Almásyego. Małe postacie z rozłożonymi rękami wyglądają, jakby pływały, co przypomina, że Sahara była kiedyś zieloną krainą z jeziorami. Jaskinię rozsławiła powieść „Angielski pacjent” Michaela Ondaatjego i jej ekranizacja."
 		},
-		"bhimbetka-rock-painting": {
-			"title": "Malowidło z Bhimbetki",
-			"description": "Mezolityczne malowidło ze zwierzętami i ludźmi w jednym ze schronisk skalnych Bhimbetka w Madhya Pradesh w Indiach. Ponad 700 schronisk opisał w 1957 roku archeolog Vishnu Wakankar; ich malowidła powstawały od ok. 10 tys. lat temu aż do średniowiecza, więc pokazują przejście od łowców do rolników i jeźdźców. Od 2003 roku stanowisko jest na liście UNESCO."
-		},
 		"great-god-of-sefar": {
 			"title": "Wielki bóg z Sefar",
 			"alternativeTitles": ["Grand dieu de Sefar"],
@@ -66,6 +62,10 @@
 			"alternativeTitles": ["Laas Gaal"],
 			"description": "Barwne wizerunki krów z ozdobnymi napierśnikami i ludzi z uniesionymi rękami w schroniskach skalnych Laas Geel koło Hargejsy w Somalilandzie. Francuscy archeolodzy opisali je dopiero w 2002 roku, choć miejscowi znali je od pokoleń. Malowidła mają ok. 4–5 tys. lat i należą do najlepiej zachowanych w Afryce; pokazują, jak ważne było bydło dla pierwszych pasterzy Rogu Afryki."
 		},
+		"bull-of-bhimbetka": {
+			"title": "Byk z Bhimbetki",
+			"description": "Jasna sylwetka byka z uniesionym łbem na ciemnej ścianie jednego ze schronisk skalnych Bhimbetka w Madhya Pradesh w Indiach. Ponad 700 schronisk opisał w 1957 roku archeolog Vishnu Wakankar; ich malowidła powstawały od ok. 10 tys. lat temu aż do średniowiecza, więc pokazują przejście od łowców do pasterzy, rolników i jeźdźców. Od 2003 roku stanowisko jest na liście UNESCO."
+		},
 		"x-ray-paintings-of-ubirr": {
 			"title": "Malowidła rentgenowskie z Ubirr",
 			"description": "Ryby, żółw i postacie namalowane białą glinką na ochrowej skale w Ubirr, w Parku Narodowym Kakadu w północnej Australii. W stylu rentgenowskim Aborygeni pokazywali zwierzęta razem z kośćmi i narządami wewnętrznymi. Najstarsze malowidła w Kakadu mogą liczyć ponad 20 tys. lat, a niektóre obrazy w Ubirr odnawiano jeszcze w XX wieku."
@@ -83,10 +83,6 @@
 		"magdalenian-culture": {
 			"name": "kultura magdaleńska",
 			"summary": "Ostatnia kultura górnego paleolitu w Europie Zachodniej, ok. 17–12 tys. lat temu, czas malowideł z Lascaux i Altamiry. Nazwa pochodzi od schroniska skalnego La Madeleine we Francji."
-		},
-		"mesolithic": {
-			"name": "mezolit",
-			"summary": "Środkowa epoka kamienia, między końcem epoki lodowcowej a początkiem rolnictwa; czas łowców, rybaków i zbieraczy posługujących się drobnymi narzędziami krzemiennymi."
 		},
 		"neolithic": {
 			"name": "neolit",

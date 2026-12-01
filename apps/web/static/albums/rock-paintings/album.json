@@ -80,8 +80,8 @@
 			"images": [
 				{
 					"file": "images/spotted-horses-of-pech-merle.webp",
-					"width": 1130,
-					"height": 480,
+					"width": 1280,
+					"height": 492,
 					"licence": "CC BY-SA 4.0",
 					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
 					"attribution": "Céréales Killer",
@@ -155,28 +155,6 @@
 					"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
 					"attribution": "Roland Unger",
 					"source": "https://commons.wikimedia.org/wiki/File:WadiSuraHumans.jpg"
-				}
-			]
-		},
-		{
-			"id": "bhimbetka-rock-painting",
-			"revision": 1,
-			"type": "painting",
-			"era": "prehistory",
-			"yearFrom": -8000,
-			"yearTo": -3000,
-			"yearApproximate": true,
-			"values": ["mesolithic", "ochre", "bhimbetka"],
-			"terms": ["rock-art"],
-			"images": [
-				{
-					"file": "images/bhimbetka-rock-painting.webp",
-					"width": 1280,
-					"height": 853,
-					"licence": "CC BY-SA 4.0",
-					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-					"attribution": "Yann",
-					"source": "https://commons.wikimedia.org/wiki/File:Rock_painting,_Bhimbetka,_Raisen_district,_MP,_India.jpg"
 				}
 			]
 		},
@@ -292,6 +270,25 @@
 			]
 		},
 		{
+			"id": "bull-of-bhimbetka",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"values": ["ochre", "bhimbetka"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/bull-of-bhimbetka.webp",
+					"width": 1280,
+					"height": 960,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "Vu2sga",
+					"source": "https://commons.wikimedia.org/wiki/File:9-Bull_(Bhimbetka_rock_paintings)_Raisen,_Bhopal_division,_Madhya_Pradesh,_India_(2017).jpg"
+				}
+			]
+		},
+		{
 			"id": "x-ray-paintings-of-ubirr",
 			"revision": 1,
 			"type": "painting",
@@ -324,11 +321,6 @@
 		},
 		{
 			"id": "magdalenian-culture",
-			"revision": 1,
-			"category": "period"
-		},
-		{
-			"id": "mesolithic",
 			"revision": 1,
 			"category": "period"
 		},
