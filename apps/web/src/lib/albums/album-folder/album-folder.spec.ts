@@ -68,6 +68,7 @@ describe('checkAlbums', () => {
 			albums: [
 				{ slug: 'sample-album', languages: ['pl'] },
 				{ slug: 'paleolithic-venuses', languages: ['pl'] },
+				{ slug: 'rock-paintings', languages: ['pl'] },
 				{ slug: 'gone', languages: ['pl'] }
 			]
 		};
