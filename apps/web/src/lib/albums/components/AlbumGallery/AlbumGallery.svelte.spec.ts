@@ -116,6 +116,19 @@ describe('AlbumGallery', () => {
 		await expect.element(page.getByText(m.collectionErrors.network)).toBeInTheDocument();
 	});
 
+	it('ticks nothing and adds nothing while it cannot tell what the atelier holds', async () => {
+		render(AlbumGallery, {
+			album: testAlbum(),
+			matches: [],
+			error: m.collectionErrors.network,
+			onadd: vi.fn()
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: /Lion Man/ })).not.toBeChecked();
+		await expect.element(page.getByRole('checkbox', { name: /Lion Man/ })).toBeDisabled();
+		await expect.element(page.getByRole('button', { name: m.albums.add(0) })).toBeDisabled();
+	});
+
 	it('lays the artworks in two columns on a phone', async () => {
 		await page.viewport(390, 844);
 		render(AlbumGallery, { album: testAlbum(), matches: [] });

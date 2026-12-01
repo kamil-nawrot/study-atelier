@@ -62,7 +62,6 @@ Run from the repository root.
 | `pnpm build`             | Production build                                           |
 | `pnpm tokens`            | Generate design tokens from [`design/tokens.json`](design) |
 | `pnpm db:start` / `stop` | Start or stop the local Supabase stack                     |
-| `pnpm db:reset`          | Replay all migrations and the seed on the local database   |
 | `pnpm screenshot <path>` | Capture a route of the app with sample data                |
 | `pnpm adr <area>`        | Find the decisions on a topic                              |
 

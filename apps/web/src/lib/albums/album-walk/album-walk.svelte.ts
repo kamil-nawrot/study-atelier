@@ -1,4 +1,7 @@
 import { SvelteSet } from 'svelte/reactivity';
+import { albumEntryKey } from '#lib/albums/album-entry/album-entry.ts';
+import { formatRecordNumber } from '#lib/catalogue/record-number/record-number.ts';
+import { m } from '#lib/i18n/i18n.ts';
 import { loadArtworkVersion } from '#lib/albums/album-version-load/album-version-load.ts';
 import { loadArtwork } from '#lib/artworks/artwork-data/artwork-data.ts';
 import type { ArtworkRecord } from '#lib/artworks/types/artwork-record.ts';
@@ -115,6 +118,11 @@ export class AlbumWalk {
 		if (ticket !== this.#opening) return;
 		if (!result.artwork) {
 			this.pickError = result.error ?? '';
+			return;
+		}
+		const taken = result.artwork.album?.entry;
+		if (taken && taken !== albumEntryKey({ slug: this.album.slug, entryId: artwork.id })) {
+			this.pickError = m.albums.walk.takenElsewhere(formatRecordNumber(number));
 			return;
 		}
 		this.#chosen[artwork.id] = number;
