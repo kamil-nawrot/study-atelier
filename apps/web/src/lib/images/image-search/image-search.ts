@@ -170,9 +170,16 @@ async function searchFurther(title: string, query: ArtworkQuery): Promise<Ranked
 
 async function findArtworkCandidates(query: ArtworkQuery): Promise<ImageSearchResult> {
 	const title = query.title.trim();
-	const direct = await confidentArtworks(await searchWikidataArtworks(title), query);
+	const direct = await withDeadline(
+		searchWikidataArtworks(title).then((found) => confidentArtworks(found, query))
+	);
 	const further = direct.artworks.length === 0;
-	const { artworks, files } = further ? await searchFurther(title, query) : direct;
+	const { artworks, files } = further
+		? await withDeadline(searchFurther(title, query)).catch(() => ({
+				artworks: [],
+				files: direct.files
+			}))
+		: direct;
 	const authorMatch = artworks.some((artwork) =>
 		matchesAuthor([...artwork.creators, ...artwork.creatorNames], query.authors)
 	);
@@ -245,7 +252,7 @@ export async function findImageCandidates(query: ImageSearchQuery): Promise<Imag
 	try {
 		if (query.kind === 'person')
 			return { candidates: await withDeadline(findPortraitCandidates(query)) };
-		return await withDeadline(findArtworkCandidates(query));
+		return await findArtworkCandidates(query);
 	} catch (error) {
 		return { candidates: [], error: imageSearchErrorMessage(error) };
 	}

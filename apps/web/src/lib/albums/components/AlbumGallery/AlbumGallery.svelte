@@ -51,13 +51,14 @@
 
 	$effect.pre(() => {
 		selected.clear();
+		if (error) return;
 		for (const tile of tiles) if (tile.state.kind !== 'owned') selected.add(tile.artwork.id);
 	});
 
 	let query = $state('');
 	let term = $derived(normalizeForSearch(query));
 	let shown = $derived(term ? tiles.filter((tile) => tile.words.includes(term)) : tiles);
-	let selectable = $derived(shown.filter((tile) => tile.state.kind !== 'owned'));
+	let selectable = $derived(error ? [] : shown.filter((tile) => tile.state.kind !== 'owned'));
 	let allSelected = $derived(selectable.every((tile) => selected.has(tile.artwork.id)));
 	let count = $derived(wide.current ? columnCount(true, innerWidth.current ?? 0) : PHONE_COLUMNS);
 	let columns = $derived(distribute(shown, count, (tile) => ratioOf(tile.artwork)));
@@ -116,6 +117,7 @@
 								checked={selected.has(tile.artwork.id)}
 								compact={!wide.current}
 								date={tile.date}
+								disabled={Boolean(error)}
 								ontoggle={() => toggle(tile.artwork.id)}
 								slug={album.slug}
 								state={tile.state}
@@ -141,7 +143,7 @@
 			{/if}
 		</div>
 		<Button
-			disabled={!onadd || chosen.length === 0}
+			disabled={!onadd || Boolean(error) || chosen.length === 0}
 			onclick={() => onadd?.(chosen.map((artwork) => artwork.id))}
 			variant="primary"
 		>

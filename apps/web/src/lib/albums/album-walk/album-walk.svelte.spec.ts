@@ -4,6 +4,7 @@ import { AlbumWalk } from '#lib/albums/album-walk/album-walk.svelte.ts';
 import { loadArtwork } from '#lib/artworks/artwork-data/artwork-data.ts';
 import type { ArtworkRecord } from '#lib/artworks/types/artwork-record.ts';
 import { testAlbum } from '#lib/testing/albums/albums.ts';
+import { m } from '#lib/i18n/i18n.ts';
 import type { AlbumVersion } from '#lib/albums/types/album-version.ts';
 
 vi.mock('#lib/albums/album-version-load/album-version-load.ts', () => ({
@@ -188,6 +189,42 @@ describe('AlbumWalk', () => {
 
 		expect(walk.mine).toBe(picked);
 		expect(walk.comparing).toBe(true);
+	});
+
+	it('refuses an artwork already taken from another album entry', async () => {
+		vi.mocked(loadArtwork).mockResolvedValue({
+			artwork: {
+				id: 'artwork-9',
+				number: 9,
+				album: { entry: 'sample-album/lion', revision: 1 }
+			} as ArtworkRecord
+		});
+		const walk = walkOf();
+		await walk.open();
+		walk.pick();
+
+		await walk.compareWith(9);
+
+		expect(walk.picking).toBe(true);
+		expect(walk.mine).toBeUndefined();
+		expect(walk.pickError).toBe(m.albums.walk.takenElsewhere('#0009'));
+	});
+
+	it('accepts an artwork taken from the same album entry', async () => {
+		const picked = {
+			id: 'artwork-9',
+			number: 9,
+			album: { entry: 'sample-album/venus', revision: 1 }
+		} as ArtworkRecord;
+		vi.mocked(loadArtwork).mockResolvedValue({ artwork: picked });
+		const walk = walkOf();
+		await walk.open();
+		walk.pick();
+
+		await walk.compareWith(9);
+
+		expect(walk.mine).toBe(picked);
+		expect(walk.pickError).toBe('');
 	});
 
 	it('stays on the picker with the error when the picked artwork cannot be loaded', async () => {

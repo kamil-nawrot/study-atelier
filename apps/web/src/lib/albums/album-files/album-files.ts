@@ -67,3 +67,14 @@ export async function loadAlbum(
 	const texts = readAlbumTexts(textsJson, source.source, slug, language);
 	return texts.errors ? undefined : texts.album;
 }
+
+export async function loadListedAlbum(
+	slug: string,
+	language: string,
+	withSamples: boolean,
+	fetcher: Fetch = fetch
+): Promise<Album | undefined> {
+	const listings = await loadAlbumListings(language, withSamples, fetcher);
+	if (!listings?.some((listing) => listing.slug === slug)) return undefined;
+	return loadAlbum(slug, language, fetcher);
+}

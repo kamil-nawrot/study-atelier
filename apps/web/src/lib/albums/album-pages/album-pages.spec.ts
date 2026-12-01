@@ -107,6 +107,8 @@ describe('album pages', () => {
 	});
 
 	it('opens the ticked artworks of a listed album for the walk', async () => {
+		vi.mocked(loadAtelierMatches).mockResolvedValue({ matches: [] });
+
 		const walk = await loadAlbumWalk('sample', ['venus', 'missing'], fetcher, true);
 
 		expect(walk.album).toBe(album);
@@ -121,6 +123,22 @@ describe('album pages', () => {
 		const walk = await loadAlbumWalk('sample', ['venus'], fetcher, true);
 
 		expect(walk.similar).toEqual({ venus: 7 });
+	});
+
+	it('leaves out the artworks the atelier already took from the album', async () => {
+		const walk = await loadAlbumWalk('sample', ['venus'], fetcher, true);
+
+		expect(walk.album).toBe(album);
+		expect(walk.artworks).toEqual([]);
+	});
+
+	it('does not walk without knowing what the atelier already holds', async () => {
+		vi.mocked(loadAtelierMatches).mockResolvedValue({ matches: [], error: 'offline' });
+
+		await expect(loadAlbumWalk('sample', ['venus'], fetcher, true)).resolves.toEqual({
+			artworks: [],
+			error: 'offline'
+		});
 	});
 
 	it('does not walk through an album that is not listed', async () => {

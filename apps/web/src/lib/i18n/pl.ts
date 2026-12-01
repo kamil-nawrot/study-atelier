@@ -3374,6 +3374,8 @@ export const pl = {
 			inAtelier: 'Mam je już w atelier',
 			pickLead: 'Które dzieło z atelier to',
 			backToForm: 'Wróć do formularza',
+			takenElsewhere: (number: string): string =>
+				`Dzieło ${number} zostało już dodane z innego wpisu albumu. Wybierz inne dzieło albo wróć do formularza.`,
 			loading: 'Wczytywanie dzieła…',
 			done: (album: string, artworks: number, completed: number): string =>
 				`Gotowe, z albumu „${album}” ${albumOutcome(artworks, completed)}.`

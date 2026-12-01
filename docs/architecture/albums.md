@@ -41,7 +41,7 @@ An id is a lowercase slug (`venus-of-willendorf`), unique among the entries of i
 
 `format`, `title`, `description` of the album, and the texts of every entry by its id: an artwork `title`, `alternativeTitles` and `description`; a value `name`, `alternativeNames`, `summary` (300 characters), `description` and, for an author, `country`; a term or figure `name`, `alternativeNames`, `definition`, a figure's `country` and a `source` (`title`, `url`, `licence`) of the definition; an event `name`, `description` (300 characters) and `source`. Every entry of `album.json` has its texts and no other entry has any.
 
-The alternative names are kept with the texts, not in `album.json` as the ADR says, because they are words of one language, like the names they stand for.
+The alternative names are kept with the texts, because they are words of one language, like the names they stand for ([ADR-0354](../decisions/0354-keep-alternative-names-with-the-album-texts-and-walk-only-through-untaken-artworks.md)).
 
 ## Albums in the app
 
