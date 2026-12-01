@@ -9,6 +9,10 @@
 		{
 			"slug": "paleolithic-venuses",
 			"languages": ["pl"]
+		},
+		{
+			"slug": "rock-paintings",
+			"languages": ["pl"]
 		}
 	]
 }
