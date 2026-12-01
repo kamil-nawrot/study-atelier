@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { loadAlbum, loadAlbumListings, readAlbumIndex } from './album-files.ts';
+import { loadAlbum, loadAlbumListings, loadListedAlbum, readAlbumIndex } from './album-files.ts';
 
 function staticFetch(missing: string[] = []): typeof fetch {
 	return vi.fn(async (url: string | URL | Request) => {
@@ -83,5 +83,15 @@ describe('loadAlbum', () => {
 		).toBeUndefined();
 		const offline = vi.fn().mockRejectedValue(new TypeError('offline')) as unknown as typeof fetch;
 		expect(await loadAlbum('sample-album', 'pl', offline)).toBeUndefined();
+	});
+});
+
+describe('loadListedAlbum', () => {
+	it('loads an album only while the index lists it for the learner', async () => {
+		const fetcher = staticFetch();
+
+		expect((await loadListedAlbum('sample-album', 'pl', true, fetcher))?.slug).toBe('sample-album');
+		expect(await loadListedAlbum('sample-album', 'pl', false, fetcher)).toBeUndefined();
+		expect(await loadListedAlbum('sample-album', 'en', true, fetcher)).toBeUndefined();
 	});
 });

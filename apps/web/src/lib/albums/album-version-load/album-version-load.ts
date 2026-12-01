@@ -1,4 +1,5 @@
-import { loadAlbum } from '#lib/albums/album-files/album-files.ts';
+import { dev } from '$app/env';
+import { loadListedAlbum } from '#lib/albums/album-files/album-files.ts';
 import { loadLearnerValues } from '#lib/albums/album-values-data/album-values-data.ts';
 import { albumVersion } from '#lib/albums/album-version/album-version.ts';
 import type { Album } from '#lib/albums/types/album.ts';
@@ -21,9 +22,10 @@ export async function loadArtworkVersion(
 
 export async function loadAlbumVersion(
 	entry: AlbumEntryRef,
-	fetcher: typeof fetch = fetch
+	fetcher: typeof fetch = fetch,
+	withSamples: boolean = dev
 ): Promise<AlbumVersionResult> {
-	const album = await loadAlbum(entry.slug, locale, fetcher);
+	const album = await loadListedAlbum(entry.slug, locale, withSamples, fetcher);
 	const artwork = album?.artworks.find((candidate) => candidate.id === entry.entryId);
 	if (!album || !artwork) return {};
 	return loadArtworkVersion(album, artwork);

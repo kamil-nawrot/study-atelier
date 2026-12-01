@@ -79,6 +79,7 @@ describe('album add page', () => {
 
 		await vi.waitFor(() =>
 			expect(goto).toHaveBeenCalledWith(ALBUM_PATH, {
+				replaceState: true,
 				refreshAll: true,
 				state: { albumMessage: m.albums.walk.done('Paleolithic Venuses', 0, 0) }
 			})
@@ -94,6 +95,7 @@ describe('album add page', () => {
 
 		await vi.waitFor(() =>
 			expect(goto).toHaveBeenCalledWith(ALBUM_PATH, {
+				replaceState: true,
 				refreshAll: true,
 				state: { albumMessage: m.albums.walk.done('Paleolithic Venuses', 0, 0) }
 			})
@@ -112,6 +114,7 @@ describe('album add page', () => {
 
 		await vi.waitFor(() =>
 			expect(goto).toHaveBeenCalledWith(ALBUM_PATH, {
+				replaceState: true,
 				refreshAll: true,
 				state: { albumMessage: m.albums.closing.done('Paleolithic Venuses', 0, 0, 1) }
 			})

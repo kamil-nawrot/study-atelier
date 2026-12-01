@@ -17,9 +17,20 @@
 		checked: boolean;
 		ontoggle: () => void;
 		compact?: boolean;
+		disabled?: boolean;
 	};
 
-	let { slug, artwork, authors, date, state, checked, ontoggle, compact = false }: Props = $props();
+	let {
+		slug,
+		artwork,
+		authors,
+		date,
+		state,
+		checked,
+		ontoggle,
+		compact = false,
+		disabled = false
+	}: Props = $props();
 
 	let image = $derived(artwork.images[0]);
 	let ratio = $derived(image.width / image.height);
@@ -53,7 +64,7 @@
 	</div>
 {:else}
 	<div class="tile">
-		<TickTile {checked} {ontoggle} {ratio}>
+		<TickTile {checked} {disabled} {ontoggle} {ratio}>
 			{#snippet picture()}
 				<AlbumPicture {image} />
 				{#if state.kind === 'similar'}

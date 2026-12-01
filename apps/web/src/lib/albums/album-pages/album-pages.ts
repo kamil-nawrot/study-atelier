@@ -3,6 +3,7 @@ import { artworksToAdd } from '#lib/albums/album-add-address/album-add-address.t
 import { loadAlbum, loadAlbumListings } from '#lib/albums/album-files/album-files.ts';
 import { loadAtelierMatches } from '#lib/albums/album-matches-data/album-matches-data.ts';
 import {
+	artworkState,
 	galleryQuery,
 	listQuery,
 	ownedCount,
@@ -64,9 +65,13 @@ export async function loadAlbumWalk(
 	if (!listings.some((listing) => listing.slug === slug)) return { artworks: [], notFound: true };
 	const album = await loadAlbum(slug, locale, fetcher);
 	if (!album) return { artworks: [], error: m.albums.loadError };
-	const artworks = artworksToAdd(album, entryIds);
-	if (artworks.length === 0) return { album, artworks };
-	const { matches } = await loadAtelierMatches(galleryQuery(album));
+	const wanted = artworksToAdd(album, entryIds);
+	if (wanted.length === 0) return { album, artworks: wanted };
+	const { matches, error } = await loadAtelierMatches(galleryQuery(album));
+	if (error) return { artworks: [], error };
+	const artworks = wanted.filter(
+		(artwork) => artworkState(album.slug, artwork, matches).kind !== 'owned'
+	);
 	const similar = similarNumbers(album.slug, artworks, matches);
 	return Object.keys(similar).length > 0 ? { album, artworks, similar } : { album, artworks };
 }

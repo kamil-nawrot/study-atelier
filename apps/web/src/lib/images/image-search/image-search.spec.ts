@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { m } from '#lib/i18n/i18n.ts';
+import { SEARCH_DEADLINE_SECONDS } from '#lib/images/wikimedia/wikimedia.ts';
 import {
 	CANDIDATE_LIMIT,
 	findImageCandidates,
@@ -425,6 +426,24 @@ describe('findImageCandidates', () => {
 		await expect(
 			findImageCandidates({ kind: 'artwork', title: 'Nothing', authors: [] })
 		).resolves.toEqual({ candidates: [], authorMatch: false, further: true });
+	});
+
+	it('gives the further search its own time limit and shows nothing when it runs out', async () => {
+		vi.useFakeTimers();
+		vi.stubGlobal('fetch', fetchMock);
+		fetchMock
+			.mockImplementationOnce(async () => {
+				await new Promise((done) => setTimeout(done, 15_000));
+				return new Response(JSON.stringify({ results: { bindings: [] } }));
+			})
+			.mockImplementation(() => new Promise<Response>(() => {}));
+
+		const search = findImageCandidates({ kind: 'artwork', title: 'Nothing', authors: [] });
+		await vi.advanceTimersByTimeAsync(15_000);
+		await vi.advanceTimersByTimeAsync(SEARCH_DEADLINE_SECONDS * 1000);
+
+		await expect(search).resolves.toEqual({ candidates: [], authorMatch: false, further: true });
+		vi.useRealTimers();
 	});
 
 	it('gives a calm message when the service keeps limiting requests', async () => {
