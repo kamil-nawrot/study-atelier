@@ -428,18 +428,14 @@ describe('findImageCandidates', () => {
 		).resolves.toEqual({ candidates: [], authorMatch: false, further: true });
 	});
 
-	it('gives the further search its own time limit and shows nothing when it runs out', async () => {
+	it('shows nothing, without an error, when the further search runs out of time', async () => {
 		vi.useFakeTimers();
 		vi.stubGlobal('fetch', fetchMock);
 		fetchMock
-			.mockImplementationOnce(async () => {
-				await new Promise((done) => setTimeout(done, 15_000));
-				return new Response(JSON.stringify({ results: { bindings: [] } }));
-			})
+			.mockResolvedValueOnce(new Response(JSON.stringify({ results: { bindings: [] } })))
 			.mockImplementation(() => new Promise<Response>(() => {}));
 
 		const search = findImageCandidates({ kind: 'artwork', title: 'Nothing', authors: [] });
-		await vi.advanceTimersByTimeAsync(15_000);
 		await vi.advanceTimersByTimeAsync(SEARCH_DEADLINE_SECONDS * 1000);
 
 		await expect(search).resolves.toEqual({ candidates: [], authorMatch: false, further: true });

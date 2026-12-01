@@ -31,7 +31,11 @@
 	async function proceed(step: Promise<void>): Promise<void> {
 		await step;
 		if (add?.phase === 'done') {
-			await goto(albumPath, { replaceState: true, refreshAll: true, state: { albumMessage: add.message } });
+			await goto(albumPath, {
+				replaceState: true,
+				refreshAll: true,
+				state: { albumMessage: add.message }
+			});
 		} else {
 			await invalidateAll();
 		}
