@@ -42,22 +42,11 @@ export class AlbumMerge {
 
 	pickField(field: MergeField, fromAlbum: boolean): void {
 		if (this.changes.fields.includes(field) === fromAlbum) return;
-		this.changes = {
-			...this.changes,
-			fields: toggled(this.changes.fields, field),
-			...(field === 'notes' && !fromAlbum ? { droppedNotes: false } : {})
-		};
+		this.changes = { ...this.changes, fields: toggled(this.changes.fields, field) };
 	}
 
 	toggleOwnNotes(): void {
-		const dropping = !this.changes.droppedNotes;
-		this.changes = {
-			...this.changes,
-			droppedNotes: dropping,
-			...(dropping && !this.changes.fields.includes('notes')
-				? { fields: [...this.changes.fields, 'notes' as const] }
-				: {})
-		};
+		this.changes = { ...this.changes, droppedNotes: !this.changes.droppedNotes };
 	}
 
 	toggleAdded(field: ListField, name: string): void {

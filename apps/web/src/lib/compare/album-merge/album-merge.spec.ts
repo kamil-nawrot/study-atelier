@@ -145,6 +145,10 @@ describe('mergedArtwork', () => {
 		).toBe('Opis z albumu.');
 	});
 
+	it('empties the note when neither the note nor the description is ticked', () => {
+		expect(mergedArtwork(mine, album, changes({ droppedNotes: true })).notes).toBe('');
+	});
+
 	it('marks the author unknown when every author is unticked', () => {
 		expect(mergedArtwork(mine, album, changes({ dropped: ['authors/Uczeń'] }))).toMatchObject({
 			authors: [],

@@ -1,6 +1,6 @@
 # 0355. Pick the note like a value and hide the Wikidata id in the comparison
 
-- Status: accepted
+- Status: accepted; the rule that the note cannot end up empty is superseded by [0356](0356-let-the-comparison-empty-the-note.md)
 - Date: 2026-12-02
 
 ## Context and problem statement
