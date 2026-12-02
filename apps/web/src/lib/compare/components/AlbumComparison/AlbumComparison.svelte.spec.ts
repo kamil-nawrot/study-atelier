@@ -157,16 +157,27 @@ describe('AlbumComparison', () => {
 
 		await expect.element(own).toHaveAttribute('aria-pressed', 'true');
 		await own.click();
+		await album.click();
 
+		await expect.element(own).toHaveAttribute('aria-pressed', 'false');
 		await expect.element(album).toHaveAttribute('aria-pressed', 'true');
 		await expect.element(page.getByText(m.compare.removed(m.compare.ownNotes))).toBeVisible();
-		await album.click();
-		await expect.element(own).toHaveAttribute('aria-pressed', 'true');
-		await own.click();
 		await page.getByRole('button', { name: m.compare.saveChanges }).click();
 
 		await expect.poll(() => vi.mocked(saveArtwork).mock.calls.length).toBe(1);
 		expect(vi.mocked(saveArtwork).mock.calls[0][0]).toMatchObject({ notes: 'Opis z albumu.' });
+	});
+
+	it('empties the note when neither the note nor the description is ticked', async () => {
+		vi.mocked(saveArtwork).mockResolvedValue({ saved: true, id: 'artwork-3', number: 3 });
+		await render(AlbumComparison, { mine: MINE, version: VERSION, ownFields: [] });
+
+		await page.getByRole('button', { name: m.compare.keepNote }).click();
+		await expect.element(page.getByText(m.compare.removed(m.compare.ownNotes))).toBeVisible();
+		await page.getByRole('button', { name: m.compare.saveChanges }).click();
+
+		await expect.poll(() => vi.mocked(saveArtwork).mock.calls.length).toBe(1);
+		expect(vi.mocked(saveArtwork).mock.calls[0][0]).toMatchObject({ notes: '' });
 	});
 
 	it('says why the changes were not saved', async () => {

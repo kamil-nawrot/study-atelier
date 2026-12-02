@@ -159,7 +159,12 @@ export function mergedArtwork(
 	const merged = MERGE_FIELDS.filter(
 		(field) => changes.fields.includes(field) && pickable(field, mine, album)
 	).reduce((side, field) => withField(field, side, album, changes), mine);
-	return { ...withLists(merged, mine, album, changes), ...mergedImages(mine, album, changes) };
+	const notes = changes.droppedNotes && !changes.fields.includes('notes') ? { notes: '' } : {};
+	return {
+		...withLists(merged, mine, album, changes),
+		...notes,
+		...mergedImages(mine, album, changes)
+	};
 }
 
 export function initialChanges(mine: ComparedSide, album: ComparedSide): MergeChanges {
