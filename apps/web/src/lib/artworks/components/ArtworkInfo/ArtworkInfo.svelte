@@ -316,7 +316,7 @@
 
 	dl {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
 		gap: var(--spacing-3) var(--spacing-4);
 	}
 
@@ -328,6 +328,7 @@
 	dt {
 		display: flex;
 		align-items: center;
+		overflow-wrap: anywhere;
 	}
 
 	dd {

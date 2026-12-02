@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onDestroy, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { overlayScrollbar } from '@study-atelier/ui';
 	import type { EraCode } from '#lib/catalogue/types/era-code.ts';
 	import type { WallArtwork } from '#lib/catalogue/types/wall-artwork.ts';
 	import { m } from '#lib/i18n/i18n.ts';
@@ -46,7 +45,7 @@
 	} from '#lib/timeline/filter/filter.ts';
 	import { labelCut, labelWidth as measureLabel } from '#lib/timeline/label-width/label-width.ts';
 	import EraStrip from '#lib/timeline/components/EraStrip/EraStrip.svelte';
-	import EventPanel from '#lib/timeline/components/EventPanel/EventPanel.svelte';
+	import EventSidePanel from '#lib/timeline/components/EventSidePanel/EventSidePanel.svelte';
 	import TimelineControls from '#lib/timeline/components/TimelineControls/TimelineControls.svelte';
 	import TimelineEvents from '#lib/timeline/components/TimelineEvents/TimelineEvents.svelte';
 	import TimelineArtworks from '#lib/timeline/components/TimelineArtworks/TimelineArtworks.svelte';
@@ -246,7 +245,7 @@
 		<p class="caption">{m.timeline.noEvents}</p>
 	{/if}
 
-	<div class="split" class:over={panelOverStage(splitWidth)} bind:clientWidth={splitWidth}>
+	<div class="split" bind:clientWidth={splitWidth}>
 		<div
 			class="stage"
 			{@attach axisRoom.attach()}
@@ -303,12 +302,13 @@
 				{/snippet}
 			</TimelineStage>
 		</div>
-		{#if selectedEvent}
-			{@const event = selectedEvent}
-			<aside style:max-height="{panelHeight}px" {@attach overlayScrollbar()}>
-				<EventPanel {event} onclose={closeEvent} onwhole={() => showWhole(event)} />
-			</aside>
-		{/if}
+		<EventSidePanel
+			event={selectedEvent}
+			height={panelHeight}
+			onclose={closeEvent}
+			onwhole={showWhole}
+			over={panelOverStage(splitWidth)}
+		/>
 	</div>
 </div>
 
@@ -336,11 +336,6 @@
 		min-width: 0;
 	}
 
-	aside {
-		overflow-y: auto;
-		padding-inline: var(--content-bleed, 0px);
-	}
-
 	@media (min-width: 768px) {
 		.split {
 			position: relative;
@@ -351,23 +346,6 @@
 
 		.stage {
 			flex: 1;
-		}
-
-		aside {
-			flex: none;
-			box-sizing: border-box;
-			align-self: stretch;
-			width: 320px;
-			padding: var(--spacing-6) var(--spacing-4) var(--spacing-12);
-			border-left: var(--border-width-hairline) solid var(--color-tag);
-			background: var(--color-bg);
-		}
-
-		.over aside {
-			position: absolute;
-			top: 0;
-			right: 0;
-			bottom: 0;
 		}
 	}
 </style>
