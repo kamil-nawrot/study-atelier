@@ -27,7 +27,15 @@ function ownImage(id: string): ArtworkImageInput {
 }
 
 function changes(overrides: Partial<MergeChanges>): MergeChanges {
-	return { fields: [], added: [], dropped: [], images: [], droppedImages: [], ...overrides };
+	return {
+		fields: [],
+		added: [],
+		dropped: [],
+		images: [],
+		droppedImages: [],
+		droppedNotes: false,
+		...overrides
+	};
 }
 
 describe('pickable', () => {
@@ -131,6 +139,12 @@ describe('mergedArtwork', () => {
 		});
 	});
 
+	it('replaces the note with the description when the own note is unticked', () => {
+		expect(
+			mergedArtwork(mine, album, changes({ fields: ['notes'], droppedNotes: true })).notes
+		).toBe('Opis z albumu.');
+	});
+
 	it('marks the author unknown when every author is unticked', () => {
 		expect(mergedArtwork(mine, album, changes({ dropped: ['authors/Uczeń'] }))).toMatchObject({
 			authors: [],
@@ -159,9 +173,10 @@ describe('changeCount', () => {
 					added: ['styles/barok'],
 					dropped: ['authors/X'],
 					images: ['x'],
-					droppedImages: ['a']
+					droppedImages: ['a'],
+					droppedNotes: true
 				})
 			)
-		).toBe(6);
+		).toBe(7);
 	});
 });

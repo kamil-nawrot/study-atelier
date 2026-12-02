@@ -9,11 +9,7 @@
 	import type { ArtworkRecord } from '#lib/artworks/types/artwork-record.ts';
 	import type { OwnFieldDefinition } from '#lib/card-index/types/own-field-definition.ts';
 	import { AlbumMerge } from '#lib/compare/album-merge-state/album-merge-state.svelte.ts';
-	import {
-		ownFieldRows,
-		wikidataOf,
-		wikidataRow
-	} from '#lib/compare/comparison-rows/comparison-rows.ts';
+	import { ownFieldRows } from '#lib/compare/comparison-rows/comparison-rows.ts';
 	import ComparisonPair from '#lib/compare/components/ComparisonPair/ComparisonPair.svelte';
 	import MergeRows from '#lib/compare/components/MergeRows/MergeRows.svelte';
 	import { imageRow } from '#lib/compare/merge-image-row/merge-image-row.ts';
@@ -73,13 +69,11 @@
 			handlers: {
 				pick: (field, fromAlbum) => merge.pickField(field, fromAlbum),
 				toggleAdded: (field, name) => merge.toggleAdded(field, name),
-				toggleDropped: (field, name) => merge.toggleDropped(field, name)
+				toggleDropped: (field, name) => merge.toggleDropped(field, name),
+				toggleOwnNotes: () => merge.toggleOwnNotes()
 			}
 		}),
-		...[
-			...ownFieldRows(mine, version.artwork, ownFields),
-			wikidataRow(wikidataOf(mine), version.wikidataId)
-		]
+		...ownFieldRows(mine, version.artwork, ownFields)
 			.map(fixedRow)
 			.filter((row) => row.kind !== 'same' || row.value.length > 0)
 	]);

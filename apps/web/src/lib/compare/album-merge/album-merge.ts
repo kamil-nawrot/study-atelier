@@ -81,7 +81,12 @@ export function pickable(field: MergeField, mine: ComparedSide, album: ComparedS
 	return theirs !== null && (own === null || !sameName(own, theirs));
 }
 
-function withField(field: MergeField, mine: ComparedSide, album: ComparedSide): ComparedSide {
+function withField(
+	field: MergeField,
+	mine: ComparedSide,
+	album: ComparedSide,
+	changes: MergeChanges
+): ComparedSide {
 	switch (field) {
 		case 'date':
 			return {
@@ -103,7 +108,12 @@ function withField(field: MergeField, mine: ComparedSide, album: ComparedSide): 
 		case 'location':
 			return { ...mine, location: album.location };
 		case 'notes':
-			return { ...mine, notes: appendedNotes(mine.notes, album.notes.trim()) };
+			return {
+				...mine,
+				notes: changes.droppedNotes
+					? album.notes.trim()
+					: appendedNotes(mine.notes, album.notes.trim())
+			};
 		default:
 			return mine;
 	}
@@ -148,7 +158,7 @@ export function mergedArtwork(
 ): ComparedSide {
 	const merged = MERGE_FIELDS.filter(
 		(field) => changes.fields.includes(field) && pickable(field, mine, album)
-	).reduce((side, field) => withField(field, side, album), mine);
+	).reduce((side, field) => withField(field, side, album, changes), mine);
 	return { ...withLists(merged, mine, album, changes), ...mergedImages(mine, album, changes) };
 }
 
@@ -163,7 +173,8 @@ export function initialChanges(mine: ComparedSide, album: ComparedSide): MergeCh
 			.flatMap((field) => missingFrom(field, mine, album).map((name) => itemKey(field, name))),
 		dropped: [],
 		images: initialImages(mine, album),
-		droppedImages: []
+		droppedImages: [],
+		droppedNotes: false
 	};
 }
 
@@ -173,6 +184,7 @@ export function changeCount(changes: MergeChanges): number {
 		changes.added.length +
 		changes.dropped.length +
 		changes.images.length +
-		changes.droppedImages.length
+		changes.droppedImages.length +
+		(changes.droppedNotes ? 1 : 0)
 	);
 }

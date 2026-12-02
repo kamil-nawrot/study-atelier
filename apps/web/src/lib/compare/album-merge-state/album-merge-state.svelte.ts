@@ -19,7 +19,8 @@ export class AlbumMerge {
 		added: [],
 		dropped: [],
 		images: [],
-		droppedImages: []
+		droppedImages: [],
+		droppedNotes: false
 	});
 
 	#mine: () => ComparedSide;
@@ -41,7 +42,22 @@ export class AlbumMerge {
 
 	pickField(field: MergeField, fromAlbum: boolean): void {
 		if (this.changes.fields.includes(field) === fromAlbum) return;
-		this.changes = { ...this.changes, fields: toggled(this.changes.fields, field) };
+		this.changes = {
+			...this.changes,
+			fields: toggled(this.changes.fields, field),
+			...(field === 'notes' && !fromAlbum ? { droppedNotes: false } : {})
+		};
+	}
+
+	toggleOwnNotes(): void {
+		const dropping = !this.changes.droppedNotes;
+		this.changes = {
+			...this.changes,
+			droppedNotes: dropping,
+			...(dropping && !this.changes.fields.includes('notes')
+				? { fields: [...this.changes.fields, 'notes' as const] }
+				: {})
+		};
 	}
 
 	toggleAdded(field: ListField, name: string): void {
