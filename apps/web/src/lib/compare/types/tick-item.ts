@@ -4,6 +4,7 @@ import type { RowCellItem } from './row-cell-item.ts';
 export type TickItem = RowCellItem & {
 	image?: ArtworkImageInput;
 	credit?: string;
+	label?: string;
 	ticked?: boolean;
 	disabled?: boolean;
 	ontoggle?: () => void;

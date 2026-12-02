@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ArtworkImageInput } from '#lib/catalogue/types/artwork-image-input.ts';
 import type { ComparedSide } from '#lib/compare/types/compared-side.ts';
+import { m } from '#lib/i18n/i18n.ts';
 import { emptyArtworkInput } from '#lib/testing/artwork-input/artwork-input.ts';
 import { removedParts, takenParts } from './merge-summary.ts';
 
@@ -23,22 +24,24 @@ describe('takenParts', () => {
 				added: ['authors/Mistrz', 'authors/Czeladnik'],
 				dropped: [],
 				images: ['x'],
-				droppedImages: []
+				droppedImages: [],
+				droppedNotes: false
 			})
 		).toEqual(['rok powstania', 'miejsce', '2 autorów', '1 obraz']);
 	});
 });
 
 describe('removedParts', () => {
-	it('names the unticked items and counts the unticked images', () => {
+	it('names the unticked items, counts the unticked images and names a replaced note', () => {
 		expect(
 			removedParts(MINE, {
 				fields: [],
 				added: [],
 				dropped: ['authors/Uczeń'],
 				images: [],
-				droppedImages: ['a']
+				droppedImages: ['a'],
+				droppedNotes: true
 			})
-		).toEqual(['Uczeń', '1 obraz']);
+		).toEqual(['Uczeń', '1 obraz', m.compare.ownNotes]);
 	});
 });

@@ -18,11 +18,13 @@ import type { MergeField } from '#lib/compare/types/merge-field.ts';
 import type { MergeRow } from '#lib/compare/types/merge-row.ts';
 import type { TickItem } from '#lib/compare/types/tick-item.ts';
 import type { RowCellItem } from '#lib/compare/types/row-cell-item.ts';
+import { m } from '#lib/i18n/i18n.ts';
 
 export type MergeHandlers = {
 	pick: (field: MergeField, fromAlbum: boolean) => void;
 	toggleAdded: (field: ListField, name: string) => void;
 	toggleDropped: (field: ListField, name: string) => void;
+	toggleOwnNotes: () => void;
 };
 
 export type MergeSides = {
@@ -98,10 +100,21 @@ function notesRow(sides: MergeSides): MergeRow {
 		label: fieldLabel('notes'),
 		text: true,
 		kind: 'tick',
-		mine: own === '' ? [] : [{ text: own }],
+		mine:
+			own === ''
+				? []
+				: [
+						{
+							text: own,
+							label: m.compare.keepNote,
+							ticked: !changes.droppedNotes,
+							ontoggle: handlers.toggleOwnNotes
+						}
+					],
 		album: [
 			{
 				text: album.notes.trim(),
+				label: m.compare.takeNote,
 				ticked: changes.fields.includes('notes'),
 				ontoggle: () => handlers.pick('notes', !changes.fields.includes('notes'))
 			}

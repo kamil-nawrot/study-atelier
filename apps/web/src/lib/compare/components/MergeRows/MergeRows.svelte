@@ -79,6 +79,17 @@
 							{/if}
 						</TickTile>
 					</span>
+				{:else if item.ontoggle && text}
+					<span class="note">
+						<MergeChoice
+							label={item.label ?? item.text}
+							onpick={item.ontoggle}
+							picked={item.ticked ?? false}
+							text
+						>
+							<span inert><Notes value={item.text} /></span>
+						</MergeChoice>
+					</span>
 				{:else if item.ontoggle}
 					<span class="tick" class:on={item.ticked}>
 						<Checkbox
@@ -86,9 +97,6 @@
 							disabled={item.disabled && !item.ticked}
 							onchange={item.ontoggle}
 						>
-							{#if text}
-								<span class="note-tick">{m.compare.appendNote}</span>
-							{/if}
 							{@render value(item, text)}
 						</Checkbox>
 					</span>
@@ -224,11 +232,8 @@
 		line-height: inherit;
 	}
 
-	.note-tick {
-		display: block;
-		padding-bottom: var(--spacing-1);
-		color: var(--color-fg);
-		font-size: var(--font-size-sm);
+	.note {
+		display: grid;
 	}
 
 	.image-tick {

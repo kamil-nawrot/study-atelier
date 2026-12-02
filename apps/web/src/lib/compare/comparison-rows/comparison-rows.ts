@@ -83,15 +83,6 @@ export function fieldValues(field: MergeField, side: ComparedSide): string[] {
 	return single(SINGLE_VALUES[field](side));
 }
 
-export function wikidataOf(side: ComparedSide): string | null {
-	for (const image of [side.image, ...side.images]) {
-		if ((image?.kind === 'commons' || image?.kind === 'album') && image.wikidataId) {
-			return image.wikidataId;
-		}
-	}
-	return null;
-}
-
 function entryValues(entry: OwnEntry | undefined): string[] {
 	if (entry === undefined || entry === false) return [];
 	if (entry === true) return [m.ownFields.ticked];
@@ -111,15 +102,6 @@ export function ownFieldRows(
 	});
 }
 
-export function wikidataRow(left: string | null, right: string | null): DisplayRow {
-	return {
-		key: 'wikidata',
-		label: m.compare.wikidata,
-		left: cells(single(left)),
-		right: cells(single(right))
-	};
-}
-
 export function comparisonRows(
 	left: ComparedSide,
 	right: ComparedSide,
@@ -132,7 +114,6 @@ export function comparisonRows(
 			left: cells(fieldValues(field, left)),
 			right: cells(fieldValues(field, right))
 		})),
-		...ownFieldRows(left, right, fields),
-		wikidataRow(wikidataOf(left), wikidataOf(right))
+		...ownFieldRows(left, right, fields)
 	];
 }

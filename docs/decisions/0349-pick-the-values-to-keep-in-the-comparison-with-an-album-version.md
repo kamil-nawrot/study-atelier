@@ -1,6 +1,6 @@
 # 0349. Pick the values to keep in the comparison with an album version
 
-- Status: accepted
+- Status: accepted; the checkbox of the description and the Wikidata row are superseded by [0355](0355-pick-the-note-like-a-value-and-hide-the-wikidata-id-in-the-comparison.md)
 - Date: 2026-11-27
 
 ## Context and problem statement

@@ -127,7 +127,7 @@ describe('AlbumComparison', () => {
 		await render(AlbumComparison, { mine: MINE, version: VERSION, ownFields: [] });
 
 		await page.getByRole('checkbox', { name: 'ochra' }).click();
-		await page.getByRole('checkbox', { name: new RegExp(m.compare.appendNote) }).click();
+		await page.getByRole('button', { name: m.compare.takeNote }).click();
 		await page.getByRole('button', { name: m.compare.saveChanges }).click();
 
 		await expect.poll(() => vi.mocked(goto).mock.calls.length).toBe(1);
@@ -147,6 +147,26 @@ describe('AlbumComparison', () => {
 			refreshAll: true,
 			state: { saved: 3 }
 		});
+	});
+
+	it('replaces the note with the description when only the description is ticked', async () => {
+		vi.mocked(saveArtwork).mockResolvedValue({ saved: true, id: 'artwork-3', number: 3 });
+		await render(AlbumComparison, { mine: MINE, version: VERSION, ownFields: [] });
+		const own = page.getByRole('button', { name: m.compare.keepNote });
+		const album = page.getByRole('button', { name: m.compare.takeNote });
+
+		await expect.element(own).toHaveAttribute('aria-pressed', 'true');
+		await own.click();
+
+		await expect.element(album).toHaveAttribute('aria-pressed', 'true');
+		await expect.element(page.getByText(m.compare.removed(m.compare.ownNotes))).toBeVisible();
+		await album.click();
+		await expect.element(own).toHaveAttribute('aria-pressed', 'true');
+		await own.click();
+		await page.getByRole('button', { name: m.compare.saveChanges }).click();
+
+		await expect.poll(() => vi.mocked(saveArtwork).mock.calls.length).toBe(1);
+		expect(vi.mocked(saveArtwork).mock.calls[0][0]).toMatchObject({ notes: 'Opis z albumu.' });
 	});
 
 	it('says why the changes were not saved', async () => {

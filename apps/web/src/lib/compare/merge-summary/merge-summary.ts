@@ -32,5 +32,9 @@ export function removedParts(mine: ComparedSide, changes: MergeChanges): string[
 	const images = imagesOf(mine).filter((image, index) =>
 		changes.droppedImages.includes(ownImageKey(image, index))
 	).length;
-	return [...names, ...(images === 0 ? [] : [m.compare.takenItems.images(images)])];
+	return [
+		...names,
+		...(images === 0 ? [] : [m.compare.takenItems.images(images)]),
+		...(changes.droppedNotes ? [m.compare.ownNotes] : [])
+	];
 }

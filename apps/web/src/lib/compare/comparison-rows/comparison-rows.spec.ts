@@ -3,7 +3,7 @@ import type { OwnFieldDefinition } from '#lib/card-index/types/own-field-definit
 import type { ComparedSide } from '#lib/compare/types/compared-side.ts';
 import { m } from '#lib/i18n/i18n.ts';
 import { emptyArtworkInput } from '#lib/testing/artwork-input/artwork-input.ts';
-import { comparisonRows, fieldValues, wikidataOf } from './comparison-rows.ts';
+import { comparisonRows, fieldValues } from './comparison-rows.ts';
 
 function side(overrides: Partial<ComparedSide>): ComparedSide {
 	return { ...emptyArtworkInput(), title: 'A', ...overrides };
@@ -35,8 +35,7 @@ describe('comparisonRows', () => {
 			m.artworkForm.period,
 			m.artworkForm.style,
 			m.artworkForm.material,
-			m.artworkForm.location,
-			m.compare.wikidata
+			m.artworkForm.location
 		]);
 		expect(rows[0]).toMatchObject({
 			left: [{ text: 'Vermeer' }],
@@ -69,30 +68,5 @@ describe('fieldValues', () => {
 				side({ yearFrom: 29500, fromBeforeCommonEra: true, yearTo: 25000, toBeforeCommonEra: true })
 			)
 		).toHaveLength(1);
-	});
-});
-
-describe('wikidataOf', () => {
-	it('reads the Wikidata id of the first image that has one', () => {
-		expect(
-			wikidataOf(
-				side({
-					image: { kind: 'url', url: 'https://example.org/a.jpg', width: 1, height: 1 },
-					images: [
-						{
-							kind: 'commons',
-							wikidataId: 'Q42',
-							file: 'A.jpg',
-							licence: null,
-							licenceUrl: null,
-							attribution: null,
-							width: 1,
-							height: 1
-						}
-					]
-				})
-			)
-		).toBe('Q42');
-		expect(wikidataOf(side({}))).toBeNull();
 	});
 });

@@ -6,16 +6,18 @@
 	type Props = {
 		label: string;
 		picked: boolean;
+		text?: boolean;
 		onpick: () => void;
 		children: Snippet;
 	};
 
-	let { label, picked, onpick, children }: Props = $props();
+	let { label, picked, text = false, onpick, children }: Props = $props();
 </script>
 
 <button
 	class="choice"
 	class:picked
+	class:text
 	aria-label={label}
 	aria-pressed={picked}
 	onclick={onpick}
@@ -71,6 +73,15 @@
 		height: calc(var(--spacing-4) + var(--spacing-1));
 		border: var(--border-width-base) solid var(--color-line);
 		translate: 0 -50%;
+	}
+
+	.text {
+		align-items: start;
+	}
+
+	.text .mark {
+		top: var(--spacing-3);
+		translate: none;
 	}
 
 	.picked .mark {

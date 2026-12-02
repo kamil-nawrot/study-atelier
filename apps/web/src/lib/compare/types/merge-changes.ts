@@ -6,4 +6,5 @@ export type MergeChanges = {
 	dropped: string[];
 	images: string[];
 	droppedImages: string[];
+	droppedNotes: boolean;
 };
