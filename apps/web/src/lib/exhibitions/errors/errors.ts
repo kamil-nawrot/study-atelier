@@ -34,3 +34,7 @@ export function isLastingSaveError(error: ServiceError): boolean {
 export function isRevisionConflict(error: ServiceError): boolean {
 	return error.code === '40001' && error.hint === 'exhibition_revision';
 }
+
+export function isSaveThrottled(error: ServiceError): boolean {
+	return error.code === '55P03' && error.hint === 'exhibition_throttled';
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { m } from '#lib/i18n/i18n.ts';
 import { ROW_LIMIT_CODE } from '#lib/shared/data/limits/limits.ts';
-import { exhibitionErrorMessage, isRevisionConflict } from './errors.ts';
+import { exhibitionErrorMessage, isRevisionConflict, isSaveThrottled } from './errors.ts';
 
 describe('exhibitionErrorMessage', () => {
 	it('names the limit that was reached', () => {
@@ -38,5 +38,17 @@ describe('isRevisionConflict', () => {
 		expect(isRevisionConflict({ code: '23505', message: '', hint: 'exhibition_revision' })).toBe(
 			false
 		);
+	});
+});
+
+describe('isSaveThrottled', () => {
+	it('recognises a save refused for coming too soon after the last one', () => {
+		expect(isSaveThrottled({ code: '55P03', message: '', hint: 'exhibition_throttled' })).toBe(
+			true
+		);
+	});
+
+	it('ignores other refused locks', () => {
+		expect(isSaveThrottled({ code: '55P03', message: '' })).toBe(false);
 	});
 });

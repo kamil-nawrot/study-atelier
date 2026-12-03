@@ -2,7 +2,8 @@ import { failureMessage } from '#lib/auth/expired-session-data/expired-session-d
 import {
 	exhibitionErrorMessage,
 	isLastingSaveError,
-	isRevisionConflict
+	isRevisionConflict,
+	isSaveThrottled
 } from '#lib/exhibitions/errors/errors.ts';
 import {
 	POSTER_COLUMNS,
@@ -118,6 +119,7 @@ export async function saveExhibition(
 	});
 	if (error) {
 		if (isRevisionConflict(error)) return { conflict: true };
+		if (isSaveThrottled(error)) return { throttled: true };
 		const message = await failureMessage(error, exhibitionErrorMessage);
 		return isLastingSaveError(error) ? { error: message, rejected: true } : { error: message };
 	}

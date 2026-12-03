@@ -2,6 +2,18 @@
 
 All notable changes to study-atelier are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.26.2] - 2026-12-03
+
+Saving an exhibition can no longer flood the database and take the app down.
+
+### Fixed
+
+- An exhibition whose editor was closed takes no more changes, failed saves are tried again at growing intervals up to 5 minutes, and the database refuses a second save of the same exhibition within a second, which the editor sends again after a short pause, also when leaving the editor.
+
+### Migrations run on production
+
+1 migration runs on production with this release and changes no data: `20261203120000_throttle_exhibition_saves` replaces `save_exhibition` with the same arguments. The 0.26.1 app keeps saving exhibitions; a save it sends within a second of the last one fails and is tried again after 10 seconds.
+
 ## [0.26.1] - 2026-11-23
 
 Figures in the glossary get their life years, a country and a portrait, an entry no longer needs a category, and the Kalendarium stage fills the screen.
@@ -1185,3 +1197,4 @@ First release: the learner signs in, builds a personal database of artworks and 
 [0.25.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.25.0
 [0.26.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.0
 [0.26.1]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.1
+[0.26.2]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.2

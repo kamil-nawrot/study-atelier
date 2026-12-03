@@ -1,10 +1,14 @@
 import { saveExhibition } from '#lib/exhibitions/exhibition-data/exhibition-data.ts';
 import type { Exhibition } from '#lib/exhibitions/types/exhibition.ts';
 import type { ExhibitionDocument } from '#lib/exhibitions/types/exhibition-document.ts';
+import type { SaveResult } from '#lib/exhibitions/types/save-result.ts';
 import type { SaveStatus } from '#lib/exhibitions/types/save-status.ts';
 
 export const AUTOSAVE_DELAY_MS = 3000;
 export const RETRY_DELAY_MS = 10000;
+export const MAX_RETRY_DELAY_MS = 300000;
+export const THROTTLE_DELAY_MS = 1500;
+export const THROTTLE_ATTEMPTS = 3;
 
 export class ExhibitionSession {
 	title = $state('');
@@ -18,6 +22,7 @@ export class ExhibitionSession {
 	#saving = false;
 	#running: Promise<void> | undefined;
 	#stopped = false;
+	#failures = 0;
 	#timer: ReturnType<typeof setTimeout> | undefined;
 
 	constructor(exhibition: Exhibition) {
@@ -41,6 +46,7 @@ export class ExhibitionSession {
 	}
 
 	rename(title: string): void {
+		if (this.#stopped) return;
 		this.title = title;
 		if (title.trim() === '') {
 			clearTimeout(this.#timer);
@@ -52,12 +58,13 @@ export class ExhibitionSession {
 	}
 
 	keepTitle(): void {
-		if (this.title.trim() !== '') return;
+		if (this.#stopped || this.title.trim() !== '') return;
 		this.title = this.savedTitle;
 		this.#changed();
 	}
 
 	replace(document: ExhibitionDocument): void {
+		if (this.#stopped) return;
 		this.#document = document;
 		this.#changed();
 	}
@@ -93,7 +100,7 @@ export class ExhibitionSession {
 		}
 		this.#saving = true;
 		this.#dirty = false;
-		const running = saveExhibition(this.#id, this.title, this.#document, this.#revision);
+		const running = this.#send();
 		this.#running = running.then(
 			() => undefined,
 			() => undefined
@@ -110,14 +117,28 @@ export class ExhibitionSession {
 			this.#dirty = true;
 			this.status = result.rejected ? 'rejected' : 'failed';
 			this.error = result.error;
-			if (!result.rejected) this.#schedule(RETRY_DELAY_MS);
+			this.#failures += 1;
+			if (!result.rejected) this.#schedule(this.#retryDelay());
 			return;
 		}
+		this.#failures = 0;
 		this.#revision = result.revision;
 		this.error = undefined;
 		if (!this.#dirty) this.status = 'saved';
 		else if (this.#stopped) void this.flush();
 		else this.#schedule(AUTOSAVE_DELAY_MS);
+	}
+
+	async #send(): Promise<SaveResult> {
+		for (let attempt = 1; ; attempt += 1) {
+			const result = await saveExhibition(this.#id, this.title, this.#document, this.#revision);
+			if (!result.throttled || attempt >= THROTTLE_ATTEMPTS) return result;
+			await new Promise((resolve) => setTimeout(resolve, THROTTLE_DELAY_MS));
+		}
+	}
+
+	#retryDelay(): number {
+		return Math.min(RETRY_DELAY_MS * 2 ** (this.#failures - 1), MAX_RETRY_DELAY_MS);
 	}
 
 	destroy(): void {

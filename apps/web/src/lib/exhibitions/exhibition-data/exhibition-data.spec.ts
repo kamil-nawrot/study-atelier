@@ -197,6 +197,12 @@ describe('saveExhibition', () => {
 
 		rpc.mockResolvedValueOnce({
 			data: null,
+			error: { code: '55P03', hint: 'exhibition_throttled', message: '' }
+		} as never);
+		expect(await saveExhibition(ID, 'x', BLANK_DOCUMENT, 1)).toEqual({ throttled: true });
+
+		rpc.mockResolvedValueOnce({
+			data: null,
 			error: { code: '23514', message: '' }
 		} as never);
 		expect(await saveExhibition(ID, 'x', BLANK_DOCUMENT, 1)).toEqual({
