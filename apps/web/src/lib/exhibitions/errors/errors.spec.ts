@@ -28,6 +28,9 @@ describe('exhibitionErrorMessage', () => {
 
 describe('isRevisionConflict', () => {
 	it('recognises a save over a newer revision', () => {
+		expect(isRevisionConflict({ code: 'PT409', message: '', hint: 'exhibition_revision' })).toBe(
+			true
+		);
 		expect(isRevisionConflict({ code: '40001', message: '', hint: 'exhibition_revision' })).toBe(
 			true
 		);
