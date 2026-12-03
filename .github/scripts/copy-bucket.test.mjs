@@ -64,4 +64,51 @@ describe('copy-bucket', () => {
 		assert.equal(contentTypeOf('a/b.PNG'), 'image/png');
 		assert.equal(contentTypeOf('a/b.bin'), 'application/octet-stream');
 	});
+
+	it('tries a request again after the storage asks to slow down', async () => {
+		const waits = [];
+		let calls = 0;
+		const api = storageApi({
+			url: 'https://project.supabase.co',
+			key: 'secret',
+			sleep: async (ms) => waits.push(ms),
+			fetch: async () => {
+				calls += 1;
+				return calls < 3 ? new Response('slow down', { status: 429 }) : new Response('image');
+			}
+		});
+
+		assert.equal(
+			new TextDecoder().decode(await api.download('artwork-images', 'a/b.jpg')),
+			'image'
+		);
+		assert.deepEqual(waits, [2000, 4000]);
+	});
+
+	it('gives up after the last retry and names the status', async () => {
+		const api = storageApi({
+			url: 'https://project.supabase.co',
+			key: 'secret',
+			sleep: async () => {},
+			fetch: async () => new Response('slow down', { status: 429 })
+		});
+
+		await assert.rejects(api.download('artwork-images', 'a/b.jpg'), /429 slow down/);
+	});
+
+	it('does not try again a request the storage refused for good', async () => {
+		let calls = 0;
+		const api = storageApi({
+			url: 'https://project.supabase.co',
+			key: 'secret',
+			sleep: async () => {},
+			fetch: async () => {
+				calls += 1;
+				return new Response('missing', { status: 404 });
+			}
+		});
+
+		await assert.rejects(api.download('artwork-images', 'a/b.jpg'), /404 missing/);
+		assert.equal(calls, 1);
+	});
 });

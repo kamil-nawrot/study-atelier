@@ -1,4 +1,13 @@
 const PAGE = 1000;
+const RETRY_DELAYS_MS = [2000, 4000, 8000, 16000, 32000];
+
+function wait(ms) {
+	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isTemporary(status) {
+	return status === 429 || status === 502 || status === 503 || status === 504;
+}
 
 const CONTENT_TYPES = {
 	jpg: 'image/jpeg',
@@ -14,12 +23,18 @@ export function contentTypeOf(path) {
 	return CONTENT_TYPES[extension] ?? 'application/octet-stream';
 }
 
-export function storageApi({ url, key, fetch = globalThis.fetch }) {
+export function storageApi({ url, key, fetch = globalThis.fetch, sleep = wait }) {
 	async function call(path, init = {}) {
-		const response = await fetch(`${url}${path}`, {
-			...init,
-			headers: { apikey: key, ...init.headers }
-		});
+		let response;
+		for (const delay of [...RETRY_DELAYS_MS, undefined]) {
+			response = await fetch(`${url}${path}`, {
+				...init,
+				headers: { apikey: key, ...init.headers }
+			});
+			if (!isTemporary(response.status) || delay === undefined) break;
+			await response.body?.cancel();
+			await sleep(delay);
+		}
 		if (!response.ok) {
 			throw new Error(
 				`${init.method ?? 'GET'} ${path}: ${response.status} ${await response.text()}`

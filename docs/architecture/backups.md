@@ -9,7 +9,7 @@ How the production data is backed up and brought back ([ADR-0134](../decisions/0
 | Before migrations | Every push to `main`, in the `database` job of `ci.yml`, before `db push` | The production database                                               | `database-before-migrations-<commit>` |
 | Weekly            | Sundays at 04:17 UTC from `develop` (`production-backup.yml`), or by hand | The production database and every file of the `artwork-images` bucket | `production-backup-<run id>`          |
 
-Each artifact holds one file, `*.tar.gz.age`, kept for 30 days. The repository is public, so anyone signed in to GitHub can download an artifact; without the private key it is useless.
+Each artifact holds one file, `*.tar.gz.age`, kept for 30 days. The weekly run first saves the database alone as `production-database-<run id>`, so a failure while downloading the images still leaves a backup of the database; requests to Storage that answer 429 or 502 to 504 are tried again up to five times, waiting 2 to 32 seconds. The repository is public, so anyone signed in to GitHub can download an artifact; without the private key it is useless.
 
 The database part has five files from `supabase db dump`: `roles.sql`, `schema.sql`, `data.sql` (every schema the platform does not manage, `auth` and `storage` included, so accounts and file records come back) and `history-schema.sql` with `history-data.sql` (the applied migrations). The weekly backup adds `images/` with the files under their own paths.
 

@@ -34,6 +34,18 @@ jobs:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: .github/scripts/dump-database.sh "$RUNNER_TEMP/backup/database"
 
+      - name: Encrypt the database
+        env:
+          BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+        run: .github/scripts/encrypt-backup.sh "$RUNNER_TEMP/backup" "$RUNNER_TEMP/production-database.tar.gz.age"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: production-database-${{ github.run_id }}
+          path: ${{ runner.temp }}/production-database.tar.gz.age
+          retention-days: 30
+          if-no-files-found: error
+
       - name: Download the images
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
