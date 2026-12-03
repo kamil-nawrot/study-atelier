@@ -32,5 +32,5 @@ export function isLastingSaveError(error: ServiceError): boolean {
 }
 
 export function isRevisionConflict(error: ServiceError): boolean {
-	return error.code === '40001' && error.hint === 'exhibition_revision';
+	return (error.code === 'PT409' || error.code === '40001') && error.hint === 'exhibition_revision';
 }

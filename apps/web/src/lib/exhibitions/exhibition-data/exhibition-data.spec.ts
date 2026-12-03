@@ -197,6 +197,12 @@ describe('saveExhibition', () => {
 
 		rpc.mockResolvedValueOnce({
 			data: null,
+			error: { code: 'PT409', hint: 'exhibition_revision', message: '' }
+		} as never);
+		expect(await saveExhibition(ID, 'x', BLANK_DOCUMENT, 1)).toEqual({ conflict: true });
+
+		rpc.mockResolvedValueOnce({
+			data: null,
 			error: { code: '23514', message: '' }
 		} as never);
 		expect(await saveExhibition(ID, 'x', BLANK_DOCUMENT, 1)).toEqual({

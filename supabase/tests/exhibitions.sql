@@ -249,7 +249,7 @@ begin
 
   assert exhibitions_test.failure(format(
     'select public.save_exhibition(%L, ''Light'', ''{"type": "doc", "content": []}'', 1)', exhibition))
-    = '40001 exhibition_revision',
+    = 'PT409 exhibition_revision',
     'save_exhibition overwrites a save with an older revision';
   assert exhibitions_test.failure(format(
     'select public.save_exhibition(%L, ''Light'', ''{"type": "doc", "content": []}'', 1)', gen_random_uuid()))
