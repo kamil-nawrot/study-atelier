@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	AUTOSAVE_DELAY_MS,
 	ExhibitionSession,
+	MAX_RETRY_DELAY_MS,
 	RETRY_DELAY_MS
 } from '#lib/exhibitions/exhibition-session/exhibition-session.svelte.ts';
 import { saveExhibition } from '#lib/exhibitions/exhibition-data/exhibition-data.ts';
@@ -237,5 +238,57 @@ describe('ExhibitionSession', () => {
 		await vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 3);
 		expect(saveExhibition).toHaveBeenCalledTimes(1);
 		expect(session.status).toBe('conflict');
+	});
+
+	it('takes no more changes once destroyed', async () => {
+		const session = new ExhibitionSession(exhibition);
+		session.destroy();
+		session.replace(changed);
+		session.rename('Dark');
+		await vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS * 3);
+
+		expect(saveExhibition).not.toHaveBeenCalled();
+		expect(session.dirty).toBe(false);
+		expect(session.title).toBe('Light');
+	});
+
+	it('waits longer after every failed save, up to a limit', async () => {
+		vi.mocked(saveExhibition).mockResolvedValue({ error: 'Offline' });
+		const session = new ExhibitionSession(exhibition);
+		session.replace(changed);
+		await vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS);
+		expect(saveExhibition).toHaveBeenCalledTimes(1);
+
+		await vi.advanceTimersByTimeAsync(RETRY_DELAY_MS);
+		expect(saveExhibition).toHaveBeenCalledTimes(2);
+		await vi.advanceTimersByTimeAsync(RETRY_DELAY_MS * 2 - 1);
+		expect(saveExhibition).toHaveBeenCalledTimes(2);
+		await vi.advanceTimersByTimeAsync(1);
+		expect(saveExhibition).toHaveBeenCalledTimes(3);
+
+		await vi.advanceTimersByTimeAsync(MAX_RETRY_DELAY_MS * 10);
+		const calls = vi.mocked(saveExhibition).mock.calls.length;
+		await vi.advanceTimersByTimeAsync(MAX_RETRY_DELAY_MS * 4);
+		expect(saveExhibition).toHaveBeenCalledTimes(calls + 4);
+	});
+
+	it('starts the waiting over after a save went through', async () => {
+		vi.mocked(saveExhibition)
+			.mockResolvedValueOnce({ error: 'Offline' })
+			.mockResolvedValueOnce({ error: 'Offline' })
+			.mockResolvedValueOnce({ revision: 4 })
+			.mockResolvedValueOnce({ error: 'Offline' })
+			.mockResolvedValue({ revision: 5 });
+		const session = new ExhibitionSession(exhibition);
+		session.replace(changed);
+		await vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS + RETRY_DELAY_MS * 3);
+		expect(session.status).toBe('saved');
+
+		session.rename('Dark');
+		await vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS);
+		expect(session.status).toBe('failed');
+		await vi.advanceTimersByTimeAsync(RETRY_DELAY_MS);
+		expect(saveExhibition).toHaveBeenCalledTimes(5);
+		expect(session.status).toBe('saved');
 	});
 });
