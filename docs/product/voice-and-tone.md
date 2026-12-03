@@ -59,6 +59,14 @@ Each tier of an exhibit in "Ekspozycja" reveals one curiosity on the exhibit's t
 | Sieć Arachne                  | how artworks and artists are connected: masters and pupils, workshops, pendants, copies, versions, influences and families ([ADR-0264](../decisions/0264-show-relations-as-arachne-s-web.md)) |
 | Hidden exhibits               | one story about the work itself                                                                                                                                                               |
 
+## Album introductions
+
+The description of an album opens it like the first lines of a good exhibition catalogue, not like a list of its contents.
+
+- Three or four sentences, at most 600 characters: an image or a fact that draws the reader in, then the span of the album in time and place, then why it matters.
+- A touch of narrative is welcome; rhymes, exclamation marks and grand words are not. Every fact is as true as in the texts of the artworks.
+- The owner approves every introduction before it ships.
+
 ## Examples
 
 | Instead of                                | Write                                                                       |

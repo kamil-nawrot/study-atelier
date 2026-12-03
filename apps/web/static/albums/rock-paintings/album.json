@@ -1,0 +1,521 @@
+{
+	"format": 1,
+	"era": "prehistory",
+	"artworks": [
+		{
+			"id": "pig-of-leang-tedongnge",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearTo": -43500,
+			"yearApproximate": true,
+			"values": ["ochre", "leang-tedongnge"],
+			"terms": ["rock-art", "hand-stencil"],
+			"images": [
+				{
+					"file": "images/pig-of-leang-tedongnge.webp",
+					"width": 1280,
+					"height": 695,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "Basran Burhan",
+					"source": "https://commons.wikimedia.org/wiki/File:Leang_Tedongnge_rock_art_panel_credit_Basran_Burhan.jpg"
+				}
+			]
+		},
+		{
+			"id": "hands-panel-of-el-castillo",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearTo": -38800,
+			"yearApproximate": true,
+			"values": ["ochre", "el-castillo"],
+			"terms": ["rock-art", "hand-stencil", "henri-breuil"],
+			"images": [
+				{
+					"file": "images/hands-panel-of-el-castillo.webp",
+					"width": 1280,
+					"height": 853,
+					"licence": "CC BY 3.0 es",
+					"licenceUrl": "https://creativecommons.org/licenses/by/3.0/es/deed.en",
+					"attribution": "Gabinete de Prensa del Gobierno de Cantabria",
+					"source": "https://commons.wikimedia.org/wiki/File:Panel_de_manos_de_la_cueva_del_Castillo.jpg"
+				}
+			]
+		},
+		{
+			"id": "horse-panel-of-chauvet",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -35000,
+			"yearTo": -31500,
+			"yearApproximate": true,
+			"values": ["aurignacian-culture", "charcoal", "chauvet-cave"],
+			"terms": ["rock-art"],
+			"events": ["discovery-of-chauvet"],
+			"images": [
+				{
+					"file": "images/horse-panel-of-chauvet.webp",
+					"width": 1280,
+					"height": 1269,
+					"licence": "CC BY-SA 2.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+					"attribution": "Thomas T.",
+					"source": "https://commons.wikimedia.org/wiki/File:Chauvet%C2%B4s_cave_horses.jpg"
+				}
+			]
+		},
+		{
+			"id": "spotted-horses-of-pech-merle",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -27000,
+			"yearTo": -23000,
+			"yearApproximate": true,
+			"values": ["gravettian-culture", "manganese-oxide", "pech-merle"],
+			"terms": ["rock-art", "hand-stencil"],
+			"images": [
+				{
+					"file": "images/spotted-horses-of-pech-merle.webp",
+					"width": 1280,
+					"height": 492,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "Céréales Killer",
+					"source": "https://commons.wikimedia.org/wiki/File:Chevaux_ponctu%C3%A9s_de_la_grotte_du_Pech_Merle.jpg"
+				}
+			]
+		},
+		{
+			"id": "hall-of-the-bulls-of-lascaux",
+			"revision": 1,
+			"wikidata": "Q16916904",
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -17000,
+			"yearTo": -15000,
+			"yearApproximate": true,
+			"values": ["magdalenian-culture", "ochre", "manganese-oxide", "lascaux"],
+			"terms": ["rock-art", "henri-breuil"],
+			"events": ["discovery-of-lascaux"],
+			"images": [
+				{
+					"file": "images/hall-of-the-bulls-of-lascaux.webp",
+					"width": 1280,
+					"height": 590,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "Elke Wetzig",
+					"source": "https://commons.wikimedia.org/wiki/File:Lascaux_II,_Salle_des_taureaux-4971.jpg"
+				}
+			]
+		},
+		{
+			"id": "bison-of-altamira",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -14500,
+			"yearTo": -12000,
+			"yearApproximate": true,
+			"values": ["magdalenian-culture", "ochre", "charcoal", "altamira"],
+			"terms": ["rock-art", "henri-breuil"],
+			"events": ["discovery-of-altamira"],
+			"images": [
+				{
+					"file": "images/bison-of-altamira.webp",
+					"width": 1280,
+					"height": 925,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "JnCrlsMG",
+					"source": "https://commons.wikimedia.org/wiki/File:Cueva_de_Altamira_(Santillana_del_Mar-Cantabria)_-_Bisonte.jpg"
+				}
+			]
+		},
+		{
+			"id": "cave-of-swimmers",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -8000,
+			"yearTo": -5000,
+			"yearApproximate": true,
+			"values": ["ochre", "cave-of-swimmers"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/cave-of-swimmers.webp",
+					"width": 800,
+					"height": 533,
+					"licence": "CC BY-SA 3.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+					"attribution": "Roland Unger",
+					"source": "https://commons.wikimedia.org/wiki/File:WadiSuraHumans.jpg"
+				}
+			]
+		},
+		{
+			"id": "great-god-of-sefar",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -7500,
+			"yearTo": -5500,
+			"yearApproximate": true,
+			"values": ["round-head-period", "ochre", "tassili-n-ajjer"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/great-god-of-sefar.webp",
+					"width": 1280,
+					"height": 600,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "IssamBarhoumi",
+					"source": "https://commons.wikimedia.org/wiki/File:Grand_dieu_du_Sefar_01.jpg"
+				}
+			]
+		},
+		{
+			"id": "cave-of-hands",
+			"revision": 1,
+			"wikidata": "Q110561862",
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -7300,
+			"yearTo": 700,
+			"yearApproximate": true,
+			"values": ["ochre", "cueva-de-las-manos"],
+			"terms": ["rock-art", "hand-stencil"],
+			"images": [
+				{
+					"file": "images/cave-of-hands.webp",
+					"width": 1280,
+					"height": 960,
+					"licence": "CC BY-SA 3.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+					"attribution": "Maxima20",
+					"source": "https://commons.wikimedia.org/wiki/File:Cueva_de_las_Manos-Santa_Cruz-Argentina.JPG"
+				}
+			]
+		},
+		{
+			"id": "dancers-of-cogul",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -6000,
+			"yearTo": -3000,
+			"yearApproximate": true,
+			"values": ["levantine-art", "ochre", "roca-dels-moros"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/dancers-of-cogul.webp",
+					"width": 1275,
+					"height": 644,
+					"licence": "CC BY 3.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+					"attribution": "Enric",
+					"source": "https://commons.wikimedia.org/wiki/File:Danseuses_de_Roca_dels_Moros_%C3%A0_Cogul.jpg"
+				}
+			]
+		},
+		{
+			"id": "paintings-of-magura",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -6000,
+			"yearTo": -2000,
+			"yearApproximate": true,
+			"values": ["bat-guano", "magura-cave"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/paintings-of-magura.webp",
+					"width": 1280,
+					"height": 719,
+					"licence": "CC BY-SA 3.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+					"attribution": "Octopus",
+					"source": "https://commons.wikimedia.org/wiki/File:Magura_cave_hunting_scene_1519.jpg"
+				}
+			]
+		},
+		{
+			"id": "cattle-of-laas-geel",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"yearFrom": -3000,
+			"yearTo": -2000,
+			"yearApproximate": true,
+			"values": ["neolithic", "ochre", "laas-geel"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/cattle-of-laas-geel.webp",
+					"width": 1280,
+					"height": 879,
+					"licence": "CC BY 2.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+					"attribution": "John Pavelka",
+					"source": "https://commons.wikimedia.org/wiki/File:Human_and_Bovine_(41135758660).jpg"
+				}
+			]
+		},
+		{
+			"id": "bull-of-bhimbetka",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"values": ["ochre", "bhimbetka"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/bull-of-bhimbetka.webp",
+					"width": 1280,
+					"height": 960,
+					"licence": "CC BY-SA 4.0",
+					"licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+					"attribution": "Vu2sga",
+					"source": "https://commons.wikimedia.org/wiki/File:9-Bull_(Bhimbetka_rock_paintings)_Raisen,_Bhopal_division,_Madhya_Pradesh,_India_(2017).jpg"
+				}
+			]
+		},
+		{
+			"id": "x-ray-paintings-of-ubirr",
+			"revision": 1,
+			"type": "painting",
+			"era": "prehistory",
+			"values": ["x-ray-style", "ochre", "ubirr"],
+			"terms": ["rock-art"],
+			"images": [
+				{
+					"file": "images/x-ray-paintings-of-ubirr.webp",
+					"width": 1280,
+					"height": 580,
+					"licence": "CC0",
+					"licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+					"attribution": "Dave Pape",
+					"source": "https://commons.wikimedia.org/wiki/File:Ubirr_rock_art_Jul2013_26.jpg"
+				}
+			]
+		}
+	],
+	"values": [
+		{
+			"id": "aurignacian-culture",
+			"revision": 1,
+			"category": "period"
+		},
+		{
+			"id": "gravettian-culture",
+			"revision": 1,
+			"category": "period"
+		},
+		{
+			"id": "magdalenian-culture",
+			"revision": 1,
+			"category": "period"
+		},
+		{
+			"id": "neolithic",
+			"revision": 1,
+			"category": "period"
+		},
+		{
+			"id": "round-head-period",
+			"revision": 1,
+			"category": "period"
+		},
+		{
+			"id": "levantine-art",
+			"revision": 1,
+			"category": "style"
+		},
+		{
+			"id": "x-ray-style",
+			"revision": 1,
+			"category": "style"
+		},
+		{
+			"id": "ochre",
+			"revision": 1,
+			"category": "material"
+		},
+		{
+			"id": "charcoal",
+			"revision": 1,
+			"category": "material"
+		},
+		{
+			"id": "manganese-oxide",
+			"revision": 1,
+			"category": "material"
+		},
+		{
+			"id": "bat-guano",
+			"revision": 1,
+			"category": "material"
+		},
+		{
+			"id": "leang-tedongnge",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q105044544",
+			"countryCode": "ID",
+			"placeType": "on_site"
+		},
+		{
+			"id": "el-castillo",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q770666",
+			"countryCode": "ES",
+			"placeType": "on_site"
+		},
+		{
+			"id": "chauvet-cave",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q374096",
+			"countryCode": "FR",
+			"placeType": "on_site"
+		},
+		{
+			"id": "pech-merle",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q1758359",
+			"countryCode": "FR",
+			"placeType": "on_site"
+		},
+		{
+			"id": "lascaux",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q172125",
+			"countryCode": "FR",
+			"placeType": "on_site"
+		},
+		{
+			"id": "altamira",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q133575",
+			"countryCode": "ES",
+			"placeType": "on_site"
+		},
+		{
+			"id": "roca-dels-moros",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q3390174",
+			"countryCode": "ES",
+			"placeType": "on_site"
+		},
+		{
+			"id": "cueva-de-las-manos",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q223385",
+			"countryCode": "AR",
+			"placeType": "on_site"
+		},
+		{
+			"id": "cave-of-swimmers",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q647757",
+			"countryCode": "EG",
+			"placeType": "on_site"
+		},
+		{
+			"id": "bhimbetka",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q331603",
+			"countryCode": "IN",
+			"placeType": "on_site"
+		},
+		{
+			"id": "ubirr",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q1342756",
+			"countryCode": "AU",
+			"placeType": "on_site"
+		},
+		{
+			"id": "laas-geel",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q1799347",
+			"countryCode": "SO",
+			"placeType": "on_site"
+		},
+		{
+			"id": "tassili-n-ajjer",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q190048",
+			"countryCode": "DZ",
+			"placeType": "on_site"
+		},
+		{
+			"id": "magura-cave",
+			"revision": 1,
+			"category": "location",
+			"wikidata": "Q1884722",
+			"countryCode": "BG",
+			"placeType": "on_site"
+		}
+	],
+	"terms": [
+		{
+			"id": "rock-art",
+			"revision": 1,
+			"kind": "term",
+			"category": "general",
+			"wikidata": "Q1211146"
+		},
+		{
+			"id": "hand-stencil",
+			"revision": 1,
+			"kind": "term",
+			"category": "technique"
+		},
+		{
+			"id": "henri-breuil",
+			"revision": 1,
+			"kind": "figure",
+			"category": "scholar",
+			"wikidata": "Q366786",
+			"birthYear": 1877,
+			"deathYear": 1961
+		}
+	],
+	"events": [
+		{
+			"id": "discovery-of-altamira",
+			"revision": 1,
+			"yearTo": 1879
+		},
+		{
+			"id": "discovery-of-lascaux",
+			"revision": 1,
+			"yearTo": 1940
+		},
+		{
+			"id": "discovery-of-chauvet",
+			"revision": 1,
+			"yearTo": 1994
+		}
+	]
+}

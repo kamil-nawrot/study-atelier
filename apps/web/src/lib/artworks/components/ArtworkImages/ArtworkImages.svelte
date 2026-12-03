@@ -1,6 +1,5 @@
 <script lang="ts">
 	import ImageIcon from '@lucide/svelte/icons/image';
-	import PinIcon from '@lucide/svelte/icons/pin';
 	import Plus from '@lucide/svelte/icons/plus';
 	import Star from '@lucide/svelte/icons/star';
 	import { onDestroy, untrack } from 'svelte';
@@ -85,6 +84,16 @@
 	let pinFailure = $state<string>();
 	let currentPins = $derived(pins === undefined ? 0 : pinsOfImage(pins, current()?.id).length);
 	let full = $derived(slots.length >= MAX_ARTWORK_IMAGES);
+	let sameArtwork = $derived(
+		image?.kind === 'commons' && image.wikidataId && query.kind === 'artwork'
+			? {
+					wikidataId: image.wikidataId,
+					file: image.file,
+					title: query.title.trim(),
+					authors: query.authors
+				}
+			: null
+	);
 	let matchShown = $derived(
 		selected === 0 && matchStatus === 'matched' && isCandidateImage(image, pool[0])
 	);
@@ -261,11 +270,6 @@
 				<Icon icon={Plus} />
 			</button>
 		{/if}
-		{#if selected > 0 && current() !== null}
-			<TextButton inline onclick={makeMain}>
-				<span class="star"><Icon icon={Star} size="sm" /></span>{m.artworkForm.setMainImage}
-			</TextButton>
-		{/if}
 	</div>
 {/snippet}
 
@@ -295,6 +299,19 @@
 	{/if}
 {/snippet}
 
+{#snippet imageLine()}
+	<div class="image-line">
+		<span style:visibility={selected > 0 && current() !== null ? undefined : 'hidden'}>
+			<TextButton inline onclick={makeMain}>
+				<span class="star"><Icon icon={Star} size="sm" /></span>{m.artworkForm.setMainImage}
+			</TextButton>
+		</span>
+		{#if selected === 0 || current() === null}
+			{@render matchStatusLine()}
+		{/if}
+	</div>
+{/snippet}
+
 {#snippet matchStatusLine()}
 	{#if matchStatus === 'searching'}
 		<FillingStatus message={m.artworkForm.matchSearching} onstop={stopMatch} />
@@ -311,15 +328,16 @@
 	{alt}
 	{compactEmpty}
 	filling={selected === 0 && matchStatus === 'searching'}
-	hints={pinImageId === undefined ? [] : [{ icon: PinIcon, text: m.pins.editHint }]}
+	hints={pinImageId === undefined ? [] : [m.pins.editHint]}
 	onsearch={stopMatch}
 	overlay={pinLayer}
 	{query}
 	removable={selected > 0}
 	removeWarning={currentPins > 0 ? m.pins.imagePins(currentPins) : undefined}
+	{sameArtwork}
 	{searchReady}
 	slots={slotRow}
-	source={matchStatusLine}
+	source={imageLine}
 	staged
 	status={pinStatus}
 	{texts}
@@ -327,6 +345,15 @@
 />
 
 <style>
+	.image-line {
+		display: grid;
+		place-items: center;
+	}
+
+	.image-line > :global(*) {
+		grid-area: 1 / 1;
+	}
+
 	.slots {
 		display: flex;
 		flex-wrap: wrap;
