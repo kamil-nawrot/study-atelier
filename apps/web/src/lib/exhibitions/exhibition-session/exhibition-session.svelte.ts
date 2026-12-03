@@ -1,14 +1,11 @@
 import { saveExhibition } from '#lib/exhibitions/exhibition-data/exhibition-data.ts';
 import type { Exhibition } from '#lib/exhibitions/types/exhibition.ts';
 import type { ExhibitionDocument } from '#lib/exhibitions/types/exhibition-document.ts';
-import type { SaveResult } from '#lib/exhibitions/types/save-result.ts';
 import type { SaveStatus } from '#lib/exhibitions/types/save-status.ts';
 
 export const AUTOSAVE_DELAY_MS = 3000;
 export const RETRY_DELAY_MS = 10000;
 export const MAX_RETRY_DELAY_MS = 300000;
-export const THROTTLE_DELAY_MS = 1500;
-export const THROTTLE_ATTEMPTS = 3;
 
 export class ExhibitionSession {
 	title = $state('');
@@ -100,7 +97,7 @@ export class ExhibitionSession {
 		}
 		this.#saving = true;
 		this.#dirty = false;
-		const running = this.#send();
+		const running = saveExhibition(this.#id, this.title, this.#document, this.#revision);
 		this.#running = running.then(
 			() => undefined,
 			() => undefined
@@ -127,14 +124,6 @@ export class ExhibitionSession {
 		if (!this.#dirty) this.status = 'saved';
 		else if (this.#stopped) void this.flush();
 		else this.#schedule(AUTOSAVE_DELAY_MS);
-	}
-
-	async #send(): Promise<SaveResult> {
-		for (let attempt = 1; ; attempt += 1) {
-			const result = await saveExhibition(this.#id, this.title, this.#document, this.#revision);
-			if (!result.throttled || attempt >= THROTTLE_ATTEMPTS) return result;
-			await new Promise((resolve) => setTimeout(resolve, THROTTLE_DELAY_MS));
-		}
 	}
 
 	#retryDelay(): number {

@@ -249,7 +249,7 @@ begin
 
   assert exhibitions_test.failure(format(
     'select public.save_exhibition(%L, ''Light'', ''{"type": "doc", "content": []}'', 1)', exhibition))
-    = '40001 exhibition_revision',
+    = 'PT409 exhibition_revision',
     'save_exhibition overwrites a save with an older revision';
   assert exhibitions_test.failure(format(
     'select public.save_exhibition(%L, ''Light'', ''{"type": "doc", "content": []}'', 1)', gen_random_uuid()))
@@ -367,36 +367,6 @@ begin
   assert not exists (select 1 from public.exhibition_artworks where exhibition_id = exhibition),
     'purging an exhibition keeps its rows';
   assert (select count(*) from public.artworks) = 2, 'purging an exhibition removes artworks';
-end;
-$$;
-
-do $$
-declare
-  exhibition uuid := gen_random_uuid();
-  document constant jsonb := '{"type": "doc", "content": []}';
-begin
-  perform public.save_exhibition(exhibition, 'Quick', document);
-  assert public.save_exhibition(exhibition, 'Quick', document, 1) = 2,
-    'save_exhibition refuses a second save in the transaction that made the first';
-
-  reset role;
-  set local session_replication_role = replica;
-  update public.exhibitions set updated_at = now() - interval '500 milliseconds' where id = exhibition;
-  set local session_replication_role = origin;
-  set local role authenticated;
-  assert exhibitions_test.failure(format('select public.save_exhibition(%L, ''Quick'', %L, 2)', exhibition, document))
-    = '55P03 exhibition_throttled',
-    'save_exhibition takes a second save of an exhibition within a second';
-
-  reset role;
-  set local session_replication_role = replica;
-  update public.exhibitions set updated_at = now() - interval '2 seconds' where id = exhibition;
-  set local session_replication_role = origin;
-  set local role authenticated;
-  assert public.save_exhibition(exhibition, 'Quick', document, 2) = 3,
-    'save_exhibition refuses a save a second after the last one';
-
-  delete from public.exhibitions where id = exhibition;
 end;
 $$;
 

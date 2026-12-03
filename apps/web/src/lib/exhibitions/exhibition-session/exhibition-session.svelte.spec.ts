@@ -3,9 +3,7 @@ import {
 	AUTOSAVE_DELAY_MS,
 	ExhibitionSession,
 	MAX_RETRY_DELAY_MS,
-	RETRY_DELAY_MS,
-	THROTTLE_ATTEMPTS,
-	THROTTLE_DELAY_MS
+	RETRY_DELAY_MS
 } from '#lib/exhibitions/exhibition-session/exhibition-session.svelte.ts';
 import { saveExhibition } from '#lib/exhibitions/exhibition-data/exhibition-data.ts';
 import type { Exhibition } from '#lib/exhibitions/types/exhibition.ts';
@@ -292,30 +290,5 @@ describe('ExhibitionSession', () => {
 		await vi.advanceTimersByTimeAsync(RETRY_DELAY_MS);
 		expect(saveExhibition).toHaveBeenCalledTimes(5);
 		expect(session.status).toBe('saved');
-	});
-
-	it('sends a save again after a short pause when it came too soon after the last one', async () => {
-		vi.mocked(saveExhibition).mockResolvedValueOnce({ throttled: true });
-		const session = new ExhibitionSession(exhibition);
-		session.replace(changed);
-		const flushed = session.flush();
-		session.destroy();
-		await vi.advanceTimersByTimeAsync(THROTTLE_DELAY_MS);
-		await flushed;
-
-		expect(saveExhibition).toHaveBeenCalledTimes(2);
-		expect(session.status).toBe('saved');
-		expect(session.dirty).toBe(false);
-	});
-
-	it('reports a failed save when the database keeps refusing saves that come too soon', async () => {
-		vi.mocked(saveExhibition).mockResolvedValue({ throttled: true });
-		const session = new ExhibitionSession(exhibition);
-		session.replace(changed);
-		await vi.advanceTimersByTimeAsync(AUTOSAVE_DELAY_MS + THROTTLE_DELAY_MS * THROTTLE_ATTEMPTS);
-
-		expect(saveExhibition).toHaveBeenCalledTimes(THROTTLE_ATTEMPTS);
-		expect(session.status).toBe('failed');
-		expect(session.unsaved).toBe(true);
 	});
 });
