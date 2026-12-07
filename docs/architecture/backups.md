@@ -8,17 +8,20 @@ How the production data is backed up and brought back ([ADR-0134](../decisions/0
 | ----------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
 | Before migrations | Every push to `main`, in the `database` job of `ci.yml`, before `db push` | The production database                                               | `database-before-migrations-<commit>` |
 | Weekly            | Sundays at 04:17 UTC from `develop` (`production-backup.yml`), or by hand | The production database and every file of the `artwork-images` bucket | `production-backup-<run id>`          |
+| Develop, by hand  | Run by hand with `environment: develop`                                   | The develop database and every file of its `artwork-images` bucket    | `develop-backup-<run id>`             |
 
-Each artifact holds one file, `*.tar.gz.age`, kept for 30 days. The weekly run first saves the database alone as `production-database-<run id>`, so a failure while downloading the images still leaves a backup of the database; requests to Storage that answer 429 or 502 to 504 are tried again up to five times, waiting 2 to 32 seconds. The repository is public, so anyone signed in to GitHub can download an artifact; without the private key it is useless.
+Each artifact holds one file, `*.tar.gz.age`, kept for 30 days. The run first saves the database alone as `<environment>-database-<run id>`, so a failure while downloading the images still leaves a backup of the database; requests to Storage that answer 429 or 502 to 504 are tried again up to five times, waiting 2 to 32 seconds. The repository is public, so anyone signed in to GitHub can download an artifact; without the private key it is useless.
 
-The database part has five files from `supabase db dump`: `roles.sql`, `schema.sql`, `data.sql` (every schema the platform does not manage, `auth` and `storage` included, so accounts and file records come back) and `history-schema.sql` with `history-data.sql` (the applied migrations). The weekly backup adds `images/` with the files under their own paths.
+The database part has five files from `supabase db dump`: `roles.sql`, `schema.sql`, `data.sql` (every schema the platform does not manage, `auth` and `storage` included, so accounts and file records come back) and `history-schema.sql` with `history-data.sql` (the applied migrations). The weekly and the develop backup add `images/` with the files under their own paths.
+
+A backup of develop is for bringing a learner's data from develop back into production after production was down ([ATL-883](https://linear.app/kamil-nawrot/issue/ATL-883/merge-the-learners-data-from-the-develop-project-back-into-production)). The `develop` environment holds the same `BACKUP_AGE_RECIPIENT` as `production`, so one private key opens both.
 
 ## The key
 
 The backups are encrypted with [`age`](https://github.com/FiloSottile/age) to a public key. The private key lives only with the owner, in the password manager, never in GitHub or the repository. CI downloads `age` from its release on GitHub, pinned to a version and checked against the SHA-256 in [`encrypt-backup.sh`](../../.github/scripts/encrypt-backup.sh), so a backup does not depend on the Ubuntu package servers (ATL-661); a new version means a new checksum there.
 
 1. Install `age` and run `age-keygen -o study-atelier-backup.key`. It prints the public key, `age1…`.
-2. GitHub, Settings, Environments, `production`, Variables: add `BACKUP_AGE_RECIPIENT` with the public key.
+2. GitHub, Settings, Environments, `production` and `develop`, Variables: add `BACKUP_AGE_RECIPIENT` with the public key.
 3. Put the contents of `study-atelier-backup.key` in the password manager and delete the file.
 
 Without the variable a release stops before migrating production, and the weekly backup fails. A lost private key makes every backup unreadable: make a new pair, replace the variable, and run the weekly backup by hand.
