@@ -3,6 +3,14 @@ on:
   schedule:
     - cron: '17 4 * * 0'
   workflow_dispatch:
+    inputs:
+      environment:
+        description: The project to back up
+        type: choice
+        options:
+          - production
+          - develop
+        default: production
 permissions:
   contents: read
 concurrency:
@@ -10,12 +18,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   backup:
-    name: Back up the production database and images
+    name: Back up the ${{ inputs.environment || 'production' }} database and images
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
-      name: production
+      name: ${{ inputs.environment || 'production' }}
       deployment: false
+    env:
+      TARGET: ${{ inputs.environment || 'production' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -37,12 +47,12 @@ jobs:
       - name: Encrypt the database
         env:
           BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
-        run: .github/scripts/encrypt-backup.sh "$RUNNER_TEMP/backup" "$RUNNER_TEMP/production-database.tar.gz.age"
+        run: .github/scripts/encrypt-backup.sh "$RUNNER_TEMP/backup" "$RUNNER_TEMP/$TARGET-database.tar.gz.age"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: production-database-${{ github.run_id }}
-          path: ${{ runner.temp }}/production-database.tar.gz.age
+          name: ${{ env.TARGET }}-database-${{ github.run_id }}
+          path: ${{ runner.temp }}/${{ env.TARGET }}-database.tar.gz.age
           retention-days: 30
           if-no-files-found: error
 
@@ -55,11 +65,11 @@ jobs:
       - name: Encrypt the backup
         env:
           BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
-        run: .github/scripts/encrypt-backup.sh "$RUNNER_TEMP/backup" "$RUNNER_TEMP/production-backup.tar.gz.age"
+        run: .github/scripts/encrypt-backup.sh "$RUNNER_TEMP/backup" "$RUNNER_TEMP/$TARGET-backup.tar.gz.age"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: production-backup-${{ github.run_id }}
-          path: ${{ runner.temp }}/production-backup.tar.gz.age
+          name: ${{ env.TARGET }}-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/${{ env.TARGET }}-backup.tar.gz.age
           retention-days: 30
           if-no-files-found: error
