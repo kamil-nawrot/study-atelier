@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-	artworkSearchQuery,
+	classRootsQuery,
+	fetchClassGroups,
+	fetchCommonsCategory,
 	personSearchQuery,
+	searchFurtherWikidataArtworks,
 	searchWikidataArtworks,
 	searchWikidataPeople,
 	sourceDate
@@ -16,41 +19,6 @@ function sparqlResponse(bindings: Record<string, string>[]): Response {
 	);
 	return new Response(JSON.stringify({ results: { bindings: wrapped } }));
 }
-
-describe('artworkSearchQuery', () => {
-	it('searches labels for the title and keeps quotes in it safe', () => {
-		const query = artworkSearchQuery('  The "Blue"\n Boy ');
-
-		expect(query).toContain('mwapi:search "The \\"Blue\\" Boy"');
-		expect(query).toContain('mwapi:language "pl"');
-	});
-
-	it('also searches the full text, so words in any order match, and lists prefix matches first', () => {
-		const query = artworkSearchQuery('Bust of Nefertiti');
-
-		expect(query).toContain('wikibase:api "Search"');
-		expect(query).toContain('mwapi:srsearch "Bust of Nefertiti"');
-		expect(query).toContain('BIND(?ordinal + 30 AS ?searchRank)');
-		expect(query).toContain('ORDER BY ?order');
-	});
-
-	it('keeps the order of the query, so the searches run before the items with an image', () => {
-		const query = artworkSearchQuery('Mona Lisa');
-
-		expect(query).toContain('hint:Query hint:optimizer "None".');
-		expect(query.indexOf('wikibase:api "EntitySearch"')).toBeLessThan(
-			query.indexOf('?item wdt:P18 ?image.')
-		);
-	});
-
-	it('asks only for items with an image, and no people', () => {
-		const query = artworkSearchQuery('David');
-
-		expect(query).toContain('?item wdt:P18 ?image.');
-		expect(query).not.toContain('OPTIONAL { ?item wdt:P18');
-		expect(query).toContain('wd:Q5');
-	});
-});
 
 describe('sourceDate', () => {
 	it('reads the year and its precision', () => {
@@ -85,7 +53,10 @@ describe('searchWikidataArtworks', () => {
 					date: '1658-01-01T00:00:00Z/9',
 					creators: 'Johannes Vermeer',
 					creatorNames: 'Johannes Vermeer|Jan Vermeer',
-					creatorCount: '1'
+					creatorCount: '1',
+					types: 'Q3305213',
+					collectionCount: '1',
+					superclassCount: '0'
 				},
 				{ item: 'http://www.wikidata.org/entity/Q42', creators: '', creatorCount: '0' }
 			])
@@ -101,7 +72,10 @@ describe('searchWikidataArtworks', () => {
 				creatorNames: ['Johannes Vermeer', 'Jan Vermeer'],
 				hasCreator: true,
 				date: { year: 1658, precision: 9 },
-				file: 'The Milkmaid.jpg'
+				file: 'The Milkmaid.jpg',
+				types: ['Q3305213'],
+				inCollection: true,
+				isClass: false
 			}
 		]);
 		const [url, init] = fetchMock.mock.calls[0];
@@ -110,6 +84,17 @@ describe('searchWikidataArtworks', () => {
 			Accept: 'application/sparql-results+json',
 			'Api-User-Agent': expect.stringContaining('github.com/kamil-nawrot/study-atelier')
 		});
+	});
+
+	it('asks the further query when searching further', async () => {
+		vi.stubGlobal('fetch', fetchMock);
+		fetchMock.mockResolvedValue(sparqlResponse([]));
+
+		await searchFurtherWikidataArtworks('Brama Holsztyńska w Lubece');
+
+		const query = new URL(String(fetchMock.mock.calls[0][0])).searchParams.get('query');
+		expect(query).toContain('wikibase:endpoint "pl.wikipedia.org"');
+		expect(query).toContain('mwapi:srsearch "Brama~ Holsztyńska~ w Lubece~"');
 	});
 
 	it('fails with the status the service answered', async () => {
@@ -125,10 +110,20 @@ describe('personSearchQuery', () => {
 		const query = personSearchQuery('Leonardo "da" Vinci');
 
 		expect(query).toContain('mwapi:search "Leonardo \\"da\\" Vinci"');
-		expect(query).toContain('?item wdt:P31 wd:Q5; wdt:P18 ?image.');
+		expect(query).toContain('?item wdt:P18 ?image.');
+		expect(query).toContain('?item wdt:P31 wd:Q5.');
 		expect(query).toContain('p:P569');
 		expect(query).toContain('p:P570');
 		expect(query).not.toContain('P279');
+	});
+
+	it('also asks for mythological, biblical and legendary characters when it looks for a figure', () => {
+		const query = personSearchQuery('Herkules', true);
+
+		expect(query).not.toContain('?item wdt:P31 wd:Q5.');
+		expect(query).toContain('?item wdt:P31 ?class.');
+		expect(query).toContain('wd:Q5 wd:Q95074 wd:Q4271324 wd:Q178885 wd:Q20643955 wd:Q15632617');
+		expect(query).toContain('?class wdt:P279?/wdt:P279?/wdt:P279? ?root');
 	});
 });
 
@@ -162,5 +157,75 @@ describe('searchWikidataPeople', () => {
 				file: 'Leonardo self.jpg'
 			}
 		]);
+	});
+});
+
+describe('classRootsQuery', () => {
+	it('walks the superclasses of the given classes to the roots of artworks, buildings and excluded works', () => {
+		const query = classRootsQuery(['Q3305213', 'Q11424']);
+
+		expect(query).toContain('VALUES ?cls { wd:Q3305213 wd:Q11424 }');
+		expect(query).toContain('wd:Q4502142');
+		expect(query).toContain('wd:Q811979');
+		expect(query).toContain('wd:Q2431196');
+		expect(query).toContain('?cls wdt:P279* ?root.');
+	});
+});
+
+describe('fetchClassGroups', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		fetchMock.mockReset();
+	});
+
+	it('groups each class as an artwork, a building or neither, and lets an excluded root win', async () => {
+		vi.stubGlobal('fetch', fetchMock);
+		const entity = (id: string): string => `http://www.wikidata.org/entity/${id}`;
+		fetchMock.mockResolvedValue(
+			sparqlResponse([
+				{ cls: entity('Q1'), root: entity('Q4502142') },
+				{ cls: entity('Q2'), root: entity('Q811979') },
+				{ cls: entity('Q3'), root: entity('Q4502142') },
+				{ cls: entity('Q3'), root: entity('Q2431196') }
+			])
+		);
+
+		const groups = await fetchClassGroups(['Q1', 'Q2', 'Q3', 'Q4']);
+
+		expect([...groups]).toEqual([
+			['Q1', 'artwork'],
+			['Q2', 'building'],
+			['Q3', null],
+			['Q4', null]
+		]);
+	});
+});
+
+describe('fetchCommonsCategory', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		fetchMock.mockReset();
+	});
+
+	it('reads the Commons category of an item', async () => {
+		vi.stubGlobal('fetch', fetchMock);
+		fetchMock.mockResolvedValue(
+			new Response(
+				JSON.stringify({ claims: { P373: [{ mainsnak: { datavalue: { value: 'Mona Lisa' } } }] } })
+			)
+		);
+
+		await expect(fetchCommonsCategory('Q12418')).resolves.toBe('Mona Lisa');
+		const url = new URL(String(fetchMock.mock.calls[0][0]));
+		expect(url.searchParams.get('action')).toBe('wbgetclaims');
+		expect(url.searchParams.get('entity')).toBe('Q12418');
+		expect(url.searchParams.get('property')).toBe('P373');
+	});
+
+	it('has no category when the item has none', async () => {
+		vi.stubGlobal('fetch', fetchMock);
+		fetchMock.mockResolvedValue(new Response(JSON.stringify({ claims: {} })));
+
+		await expect(fetchCommonsCategory('Q1')).resolves.toBeNull();
 	});
 });

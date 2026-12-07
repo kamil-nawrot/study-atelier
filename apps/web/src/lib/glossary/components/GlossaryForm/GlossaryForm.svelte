@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import {
 		Alert,
 		Button,
@@ -43,7 +43,7 @@
 	import type { GlossaryTerm } from '#lib/glossary/types/glossary-term.ts';
 	import { glossaryFormTexts } from '#lib/glossary/form-texts/form-texts.ts';
 	import { FIGURE_COUNTRY_MAX_LENGTH } from '#lib/glossary/figure-form/figure-form.ts';
-	import { validateLifeYears } from '#lib/values/author-form/author-form.ts';
+	import { portraitQuery, validateLifeYears } from '#lib/values/author-form/author-form.ts';
 	import type { AuthorFieldErrors } from '#lib/values/types/author-field-errors.ts';
 	import AuthorLifeFields from '#lib/values/components/AuthorLifeFields/AuthorLifeFields.svelte';
 	import ImageField from '#lib/images/components/ImageField/ImageField.svelte';
@@ -54,6 +54,8 @@
 
 	type Props = {
 		entry?: GlossaryEntry;
+		prefill?: GlossaryDraft;
+		secondary?: Snippet;
 		kind: GlossaryKind;
 		entries: GlossaryTerm[];
 		index: CardIndexData;
@@ -63,7 +65,18 @@
 		labels?: { save: string; cancel: string };
 	};
 
-	let { entry, kind, entries, index, cancelHref, oncancel, onsaved, labels }: Props = $props();
+	let {
+		entry,
+		prefill,
+		secondary,
+		kind,
+		entries,
+		index,
+		cancelHref,
+		oncancel,
+		onsaved,
+		labels
+	}: Props = $props();
 	const flags = new FormFlags('term', () => (entry ? { termId: entry.id } : undefined));
 
 	const existing = untrack(() => entry);
@@ -72,9 +85,9 @@
 	const tiles = glossaryCategoryTiles(entryKind);
 	const initial = (): GlossaryDraft => (existing ? draftOf(existing) : emptyDraft(entryKind));
 
-	let form = $state<GlossaryDraft>(initial());
+	let form = $state<GlossaryDraft>(untrack(() => structuredClone(prefill)) ?? initial());
 
-	const formState = new FormState<GlossaryDraft>(initial());
+	const formState = new FormState<GlossaryDraft>(untrack(() => $state.snapshot(form)));
 	const definition = new DefinitionSearch(
 		() => form,
 		() => figure
@@ -226,7 +239,7 @@
 					<ImageField
 						alt={form.name.trim() || existing?.name || ''}
 						compactEmpty
-						query={{ kind: 'person', name: form.name }}
+						query={portraitQuery(form.name, form.figure, true)}
 						searchReady={form.name.trim() !== ''}
 						staged
 						texts={m.valueForm.portrait}
@@ -248,6 +261,7 @@
 			<Button href={cancelHref} onclick={oncancel}>
 				{labels?.cancel ?? m.common.cancel}
 			</Button>
+			{@render secondary?.()}
 			<Button
 				disabled={formState.busy || definition.filling || formsFilling}
 				type="submit"

@@ -1,0 +1,204 @@
+{
+	"format": 1,
+	"title": "Malowidła naskalne",
+	"description": "Ponad czterdzieści tysięcy lat temu ktoś przyłożył dłoń do skały i obsypał ją czerwonym barwnikiem. Od tamtej pory ludzie na wszystkich kontynentach malowali w jaskiniach i pod skalnymi nawisami zwierzęta, na które polowali, tańce, w których brali udział, i znaki, których sensu już nie znamy. Ten album prowadzi od Sulawesi i Kantabrii przez zieloną niegdyś Saharę aż po Australię, gdzie ta tradycja przetrwała do naszych czasów.",
+	"artworks": {
+		"pig-of-leang-tedongnge": {
+			"title": "Świnia z Leang Tedongnge",
+			"alternativeTitles": ["Świnia celebeska z Leang Tedongnge"],
+			"description": "Wizerunek świni celebeskiej, długi na 136 cm, namalowany ochrą w jaskini Leang Tedongnge na Sulawesi. Odkrył go w 2017 roku indonezyjski archeolog Basran Burhan, a datowanie nacieków kalcytu wykazało, że ma co najmniej 45,5 tys. lat. Przez kilka lat uchodził za najstarsze znane przedstawienie zwierzęcia; obok niego widać negatywy dwóch dłoni."
+		},
+		"hands-panel-of-el-castillo": {
+			"title": "Panel dłoni w jaskini El Castillo",
+			"alternativeTitles": ["Panel de las Manos"],
+			"description": "Ściana z kilkudziesięcioma negatywami dłoni i czerwonymi tarczami w jaskini El Castillo w Kantabrii, odkrytej w 1903 roku. W 2012 roku jedną z czerwonych tarcz datowano na co najmniej 40,8 tys. lat, a jeden z negatywów dłoni na 37,3 tys. lat, co czyni je jednymi z najstarszych malowideł Europy. Bizon na tym samym panelu jest o wiele młodszy, z czasów kultury magdaleńskiej."
+		},
+		"horse-panel-of-chauvet": {
+			"title": "Panel koni z jaskini Chauveta",
+			"alternativeTitles": ["Panneau des chevaux"],
+			"description": "Cztery końskie głowy narysowane węglem drzewnym jedna nad drugą, obok turów i walczących nosorożców włochatych, w jaskini Chauveta w Ardèche. Artysta rozcierał i wydrapywał węgiel, żeby oddać cienie i otwarte pyski. Jaskinię odkryto w 1994 roku; jej rysunki powstały ok. 36 tys. lat temu i zmieniły pogląd, że sztuka paleolitu rozwijała się od prostych form do coraz bardziej wyszukanych."
+		},
+		"spotted-horses-of-pech-merle": {
+			"title": "Konie cętkowane z Pech Merle",
+			"alternativeTitles": ["Panneau des chevaux ponctués"],
+			"description": "Dwa konie odwrócone zadami, pokryte czarnymi cętkami i otoczone negatywami dłoni, w jaskini Pech Merle w departamencie Lot. Głowa prawego konia wpisuje się w naturalny kształt skały. Panel ma ok. 29 tys. lat; długo uważano cętki za symbol, ale badania DNA z 2011 roku pokazały, że konie o takim umaszczeniu żyły wtedy w Europie."
+		},
+		"hall-of-the-bulls-of-lascaux": {
+			"title": "Sala Byków w Lascaux",
+			"alternativeTitles": ["Salle des Taureaux"],
+			"description": "Pierwsza sala jaskini Lascaux w Dordonii, z wielkimi czarnymi turami, z których największy ma ponad 5 m długości, oraz końmi i jeleniami. Jaskinię odkryło w 1940 roku czterech nastolatków; malowidła mają ok. 17–19 tys. lat. Od 1963 roku jaskinia jest zamknięta, bo oddechy zwiedzających niszczyły ściany; zdjęcie pokazuje wierną kopię Lascaux II."
+		},
+		"bison-of-altamira": {
+			"title": "Bizon z Altamiry",
+			"alternativeTitles": ["Bizony z Altamiry"],
+			"description": "Jeden z kilkunastu bizonów namalowanych ochrą i węglem na stropie Sali Polichromii w jaskini Altamira w Kantabrii. Malarze wykorzystali wypukłości skały, żeby nadać zwierzętom bryłę. Powstały ok. 16,5–14 tys. lat temu, a ich odkrycie w 1879 roku przez długi czas uważano za oszustwo, bo nikt nie wierzył, że ludzie epoki lodowcowej malowali z takim mistrzostwem."
+		},
+		"cave-of-swimmers": {
+			"title": "Jaskinia Pływaków",
+			"alternativeTitles": ["Cave of Swimmers"],
+			"description": "Schronisko skalne w Wadi Sura na płaskowyżu Gilf Kebir na pustyni egipskiej, odkryte w 1933 roku przez László Almásyego. Małe postacie z rozłożonymi rękami wyglądają, jakby pływały, co przypomina, że Sahara była kiedyś zieloną krainą z jeziorami. Jaskinię rozsławiła powieść „Angielski pacjent” Michaela Ondaatjego i jej ekranizacja."
+		},
+		"great-god-of-sefar": {
+			"title": "Wielki bóg z Sefar",
+			"alternativeTitles": ["Grand dieu de Sefar"],
+			"description": "Ogromna jasna postać z uniesionymi rękami i rogatą głową, obok czerwonej antylopy, w Sefar na płaskowyżu Tasili Wan Ahdżar w algierskiej Saharze. Nazwę nadała jej wyprawa Henriego Lhote’a, która w latach 1956–1957 skopiowała setki tutejszych malowideł. Należy do okresu okrągłych głów, kiedy Sahara była jeszcze zielona; sens postaci pozostaje zagadką."
+		},
+		"cave-of-hands": {
+			"title": "Jaskinia Rąk",
+			"alternativeTitles": ["Cueva de las Manos"],
+			"description": "Setki negatywów dłoni, w większości lewych, na ścianach schroniska nad kanionem Río Pinturas w argentyńskiej Patagonii. Barwnik wydmuchiwano wokół przyłożonej do skały dłoni, prawdopodobnie przez kościaną rurkę. Najstarsze malowidła mają ok. 9300 lat, a obok dłoni są też sceny polowania na gwanako."
+		},
+		"dancers-of-cogul": {
+			"title": "Tancerki z Cogul",
+			"alternativeTitles": ["Taniec z Cogul", "Ball de Cogul"],
+			"description": "Scena z kilkoma kobietami w długich spódnicach wokół małej postaci mężczyzny, wśród jeleni i byków, w schronisku skalnym Roca dels Moros w Katalonii, odkrytym w 1908 roku. To jedno z najbardziej znanych dzieł sztuki lewantyńskiej, która w odróżnieniu od paleolitu przedstawia głównie ludzi w ruchu: łowców, wojowników i tancerzy. Zdjęcie pokazuje kopię z muzeum w Gavà."
+		},
+		"paintings-of-magura": {
+			"title": "Malowidła z jaskini Magura",
+			"description": "Setki postaci tańczących ludzi, myśliwych, zwierząt i znaków namalowanych nietoperzowym guanem w jaskini Magura w północno-zachodniej Bułgarii. Malowidła powstawały od neolitu po wczesną epokę brązu. Jeden z zespołów znaków bywa odczytywany jako kalendarz słoneczny."
+		},
+		"cattle-of-laas-geel": {
+			"title": "Krowy z Laas Geel",
+			"alternativeTitles": ["Laas Gaal"],
+			"description": "Barwne wizerunki krów z ozdobnymi napierśnikami i ludzi z uniesionymi rękami w schroniskach skalnych Laas Geel koło Hargejsy w Somalilandzie. Francuscy archeolodzy opisali je dopiero w 2002 roku, choć miejscowi znali je od pokoleń. Malowidła mają ok. 4–5 tys. lat i należą do najlepiej zachowanych w Afryce; pokazują, jak ważne było bydło dla pierwszych pasterzy Rogu Afryki."
+		},
+		"bull-of-bhimbetka": {
+			"title": "Byk z Bhimbetki",
+			"description": "Jasna sylwetka byka z uniesionym łbem na ciemnej ścianie jednego ze schronisk skalnych Bhimbetka w Madhya Pradesh w Indiach. Ponad 700 schronisk opisał w 1957 roku archeolog Vishnu Wakankar; ich malowidła powstawały od ok. 10 tys. lat temu aż do średniowiecza, więc pokazują przejście od łowców do pasterzy, rolników i jeźdźców. Od 2003 roku stanowisko jest na liście UNESCO."
+		},
+		"x-ray-paintings-of-ubirr": {
+			"title": "Malowidła rentgenowskie z Ubirr",
+			"description": "Ryby, żółw i postacie namalowane białą glinką na ochrowej skale w Ubirr, w Parku Narodowym Kakadu w północnej Australii. W stylu rentgenowskim Aborygeni pokazywali zwierzęta razem z kośćmi i narządami wewnętrznymi. Najstarsze malowidła w Kakadu mogą liczyć ponad 20 tys. lat, a niektóre obrazy w Ubirr odnawiano jeszcze w XX wieku."
+		}
+	},
+	"values": {
+		"aurignacian-culture": {
+			"name": "kultura oryniacka",
+			"summary": "Najstarsza kultura górnego paleolitu w Europie, ok. 43–33 tys. lat temu, związana z pierwszymi ludźmi współczesnymi na kontynencie. Nazwa pochodzi od jaskini Aurignac we Francji."
+		},
+		"gravettian-culture": {
+			"name": "kultura grawecka",
+			"summary": "Kultura górnego paleolitu w Europie, ok. 33–21 tys. lat temu; z niej pochodzi większość paleolitycznych Wenus. Nazwa pochodzi od stanowiska La Gravette we Francji."
+		},
+		"magdalenian-culture": {
+			"name": "kultura magdaleńska",
+			"summary": "Ostatnia kultura górnego paleolitu w Europie Zachodniej, ok. 17–12 tys. lat temu, czas malowideł z Lascaux i Altamiry. Nazwa pochodzi od schroniska skalnego La Madeleine we Francji."
+		},
+		"neolithic": {
+			"name": "neolit",
+			"summary": "Młodsza epoka kamienia, w której ludzie zaczęli uprawiać rośliny, hodować zwierzęta i żyć w stałych osadach; w różnych częściach świata zaczęła się w różnym czasie."
+		},
+		"round-head-period": {
+			"name": "okres okrągłych głów",
+			"summary": "Najstarszy okres malarstwa naskalnego środkowej Sahary, nazwany od postaci ludzi o okrągłych, pozbawionych rysów głowach; przypada na czas, gdy Sahara była porośnięta trawami."
+		},
+		"levantine-art": {
+			"name": "sztuka lewantyńska",
+			"summary": "Malarstwo naskalne ze wschodniej Hiszpanii, z czasów po epoce lodowcowej, przedstawiające małe, ruchliwe postacie ludzi w scenach polowań, walk i tańców. Od 1998 roku na liście UNESCO."
+		},
+		"x-ray-style": {
+			"name": "styl rentgenowski",
+			"summary": "Sposób malowania zwierząt i ludzi razem z kośćmi i narządami wewnętrznymi, typowy dla sztuki Aborygenów z Ziemi Arnhema w północnej Australii."
+		},
+		"ochre": {
+			"name": "ochra"
+		},
+		"charcoal": {
+			"name": "węgiel drzewny"
+		},
+		"manganese-oxide": {
+			"name": "tlenek manganu"
+		},
+		"bat-guano": {
+			"name": "guano nietoperzy"
+		},
+		"leang-tedongnge": {
+			"name": "Leang Tedongnge",
+			"summary": "Jaskinia w dolinie na południu Sulawesi w Indonezji."
+		},
+		"el-castillo": {
+			"name": "Jaskinia El Castillo",
+			"summary": "Jaskinia w Puente Viesgo w Kantabrii, w północnej Hiszpanii."
+		},
+		"chauvet-cave": {
+			"name": "Jaskinia Chauveta",
+			"summary": "Jaskinia koło Vallon-Pont-d’Arc w Ardèche, zamknięta dla zwiedzających; jej kopia nosi nazwę Grotte Chauvet 2."
+		},
+		"pech-merle": {
+			"name": "Jaskinia Pech Merle",
+			"summary": "Jaskinia w Cabrerets w departamencie Lot, jedna z niewielu z malowidłami paleolitu, które wciąż można zwiedzać."
+		},
+		"lascaux": {
+			"name": "Jaskinia Lascaux",
+			"summary": "Jaskinia koło Montignac w Dordonii, zamknięta dla zwiedzających od 1963 roku; jej kopie to Lascaux II i Lascaux IV."
+		},
+		"altamira": {
+			"name": "Jaskinia Altamira",
+			"summary": "Jaskinia koło Santillana del Mar w Kantabrii, w północnej Hiszpanii; obok działa muzeum z jej kopią."
+		},
+		"roca-dels-moros": {
+			"name": "Roca dels Moros",
+			"summary": "Schronisko skalne w El Cogul koło Lleidy w Katalonii."
+		},
+		"cueva-de-las-manos": {
+			"name": "Cueva de las Manos",
+			"summary": "Schronisko skalne nad rzeką Pinturas w prowincji Santa Cruz w Argentynie."
+		},
+		"cave-of-swimmers": {
+			"name": "Jaskinia Pływaków",
+			"summary": "Schronisko skalne w Wadi Sura na płaskowyżu Gilf Kebir, na pustyni w południowo-zachodnim Egipcie."
+		},
+		"bhimbetka": {
+			"name": "Schroniska skalne Bhimbetka",
+			"summary": "Zespół schronisk skalnych koło Bhopalu w stanie Madhya Pradesh w Indiach."
+		},
+		"ubirr": {
+			"name": "Ubirr",
+			"summary": "Skały z malowidłami w Parku Narodowym Kakadu na Terytorium Północnym Australii."
+		},
+		"laas-geel": {
+			"name": "Laas Geel",
+			"summary": "Schroniska skalne koło Hargejsy w Somalilandzie."
+		},
+		"tassili-n-ajjer": {
+			"name": "Tasili Wan Ahdżar",
+			"summary": "Płaskowyż z piaskowca na Saharze w południowo-wschodniej Algierii."
+		},
+		"magura-cave": {
+			"name": "Jaskinia Magura",
+			"summary": "Jaskinia koło wsi Rabisza w obwodzie Widyń w północno-zachodniej Bułgarii."
+		}
+	},
+	"terms": {
+		"rock-art": {
+			"name": "sztuka naskalna",
+			"alternativeNames": ["malarstwo naskalne"],
+			"definition": "Malowidła, rysunki i ryty wykonane na ścianach jaskiń, w schroniskach skalnych i na odsłoniętych skałach. To najstarsza zachowana sztuka ludzkości: najdawniejsze przykłady mają ponad 40 tys. lat, a w niektórych kulturach, na przykład u Aborygenów w Australii, tradycja ta trwa do dziś. Malowano ją głównie ochrą, węglem drzewnym i tlenkami manganu, rozprowadzanymi palcami, pędzlami z włosia lub wydmuchiwanymi z ust."
+		},
+		"hand-stencil": {
+			"name": "negatyw dłoni",
+			"alternativeNames": ["odcisk dłoni negatywowy", "szablon dłoni"],
+			"definition": "Obraz dłoni powstały przez przyłożenie jej do skały i obsypanie barwnikiem, zwykle wydmuchiwanym z ust lub przez rurkę, tak że na ścianie zostaje jej jasny zarys na barwnym tle. W odróżnieniu od pozytywu, czyli odbicia dłoni umazanej farbą. Negatywy dłoni należą do najstarszych i najszerzej rozpowszechnionych motywów sztuki naskalnej, od Hiszpanii i Indonezji po Patagonię."
+		},
+		"henri-breuil": {
+			"name": "Henri Breuil",
+			"alternativeNames": ["abbé Breuil"],
+			"country": "Francja",
+			"definition": "Francuski duchowny i prehistoryk, nazywany „papieżem prehistorii”. Przez ponad pół wieku kopiował i opisywał malowidła jaskiniowe, między innymi w Altamirze, El Castillo i Font-de-Gaume, a w 1940 roku jako jeden z pierwszych badaczy obejrzał Lascaux. Jego rysunkowe kopie przez dziesięciolecia były głównym źródłem wiedzy o sztuce paleolitu."
+		}
+	},
+	"events": {
+		"discovery-of-altamira": {
+			"name": "Odkrycie malowideł w Altamirze",
+			"description": "Ośmioletnia María, córka Marcelina Sanza de Sautuoli, zauważyła bizony na stropie jaskini, którą jej ojciec badał. Uczeni uznali je za fałszerstwo; dopiero w 1902 roku Émile Cartailhac publicznie przyznał się do błędu."
+		},
+		"discovery-of-lascaux": {
+			"name": "Odkrycie jaskini Lascaux",
+			"description": "We wrześniu 1940 roku czterech nastolatków z Montignac weszło do jaskini przez dziurę po wyrwanym drzewie i zobaczyło malowidła. Jaskinię otwarto dla zwiedzających w 1948 roku i zamknięto w 1963 roku."
+		},
+		"discovery-of-chauvet": {
+			"name": "Odkrycie jaskini Chauveta",
+			"description": "18 grudnia 1994 roku Jean-Marie Chauvet, Éliette Brunel i Christian Hillaire odkryli w Ardèche jaskinię z ponad 400 przedstawieniami zwierząt, starszymi o kilkanaście tysięcy lat niż Lascaux."
+		}
+	}
+}

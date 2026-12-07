@@ -2,6 +2,29 @@
 
 All notable changes to study-atelier are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.27.0] - 2026-12-07
+
+The learner can start from curated albums of artworks and add them one by one, adding an artwork finds more images, and the comparison of two versions of an artwork lets the learner pick what to keep.
+
+### Added
+
+- "Albumy" in the menu lists curated albums of artworks ("Wenus paleolityczne", "Malowidła naskalne"); an album gallery shows what the atelier already holds and marks similar artworks, and the ticked artworks are added one by one through the artwork form, with the album's own images and a "Wersja z albumu" entry on the artwork.
+- The last step of an album adds its glossary terms, figures, events and Kartoteka values, and an empty or small wall points to Albumy.
+- While adding from an album, a similar artwork from the atelier opens as a comparison, or the learner picks one by hand, and in "Porównanie" the learner picks the values to keep, including the note (which can also be emptied); the Wikidata ID is hidden there.
+- An artwork shows more images from its Commons category, and an artwork Wikidata misses is searched on Polish Wikipedia, also by spelling variants.
+
+### Changed
+
+- Image suggestions show only confident matches.
+- "Ustaw jako główne" stands under the image with the hints in one line, and the image no longer jumps when it appears.
+- The rows of the comparison with an album version are aligned under the two images.
+- Long field names wrap in the details panel of an artwork, and the Kalendarium event panel opens and closes with an animation.
+- Internal: README rewritten, a decision on not adding museum collections as image sources for now, a clearer error of the data model tool, and a code review of the version with its fixes.
+
+### Migrations run on production
+
+1 migration runs on production with this release and changes no existing data: `20261207190000_album_entries_and_images` adds the empty columns `album_entry` and `album_revision` to `artworks` and `album_image_path` to `artwork_images`, relaxes one check of `artwork_images` to allow an album image, and replaces `save_artwork`, `review_session`, `symbol_atlas` and two trigger functions; the 0.26.2 app keeps working because the new columns are optional.
+
 ## [0.26.2] - 2026-12-03
 
 Two windows saving the same exhibition no longer take the app down.
@@ -1198,3 +1221,4 @@ First release: the learner signs in, builds a personal database of artworks and 
 [0.26.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.0
 [0.26.1]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.1
 [0.26.2]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.2
+[0.27.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.27.0
