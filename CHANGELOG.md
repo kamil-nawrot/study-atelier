@@ -2,7 +2,7 @@
 
 All notable changes to study-atelier are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.27.0] - 2026-12-03
+## [0.27.0] - 2026-12-07
 
 The learner can start from curated albums of artworks and add them one by one, adding an artwork finds more images, and the comparison of two versions of an artwork lets the learner pick what to keep.
 
@@ -23,7 +23,7 @@ The learner can start from curated albums of artworks and add them one by one, a
 
 ### Migrations run on production
 
-1 migration runs on production with this release and changes no existing data: `20261126180000_album_entries_and_images` adds the empty columns `album_entry` and `album_revision` to `artworks` and `album_image_path` to `artwork_images`, relaxes one check of `artwork_images` to allow an album image, and replaces `save_artwork`, `review_session`, `symbol_atlas` and two trigger functions; the 0.26.2 app keeps working because the new columns are optional.
+1 migration runs on production with this release and changes no existing data: `20261207190000_album_entries_and_images` adds the empty columns `album_entry` and `album_revision` to `artworks` and `album_image_path` to `artwork_images`, relaxes one check of `artwork_images` to allow an album image, and replaces `save_artwork`, `review_session`, `symbol_atlas` and two trigger functions; the 0.26.2 app keeps working because the new columns are optional.
 
 ## [0.26.2] - 2026-12-03
 
