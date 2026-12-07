@@ -23,7 +23,19 @@ The learner can start from curated albums of artworks and add them one by one, a
 
 ### Migrations run on production
 
-1 migration runs on production with this release and changes no existing data: `20261126180000_album_entries_and_images` adds the empty columns `album_entry` and `album_revision` to `artworks` and `album_image_path` to `artwork_images`, relaxes one check of `artwork_images` to allow an album image, and replaces `save_artwork`, `review_session`, `symbol_atlas` and two trigger functions; the 0.26.1 app keeps working because the new columns are optional.
+1 migration runs on production with this release and changes no existing data: `20261126180000_album_entries_and_images` adds the empty columns `album_entry` and `album_revision` to `artworks` and `album_image_path` to `artwork_images`, relaxes one check of `artwork_images` to allow an album image, and replaces `save_artwork`, `review_session`, `symbol_atlas` and two trigger functions; the 0.26.2 app keeps working because the new columns are optional.
+
+## [0.26.2] - 2026-12-03
+
+Two windows saving the same exhibition no longer take the app down.
+
+### Fixed
+
+- A save over an exhibition already saved in another window is reported with an error the API does not retry; before, the API retried it without end, which filled the database connections and stopped every request. An exhibition whose editor was closed takes no more changes, and failed saves are tried again at growing intervals up to 5 minutes.
+
+### Migrations run on production
+
+1 migration runs on production with this release and changes no data: `20261203120000_report_exhibition_conflicts_without_retries` replaces `save_exhibition` with the same arguments and reports a save over a newer revision with the code `PT409` instead of `40001`. The 0.26.1 app does not recognise the new code, shows the save as failed and tries it again after 10 seconds, until the page is reloaded.
 
 ## [0.26.1] - 2026-11-23
 
@@ -1208,4 +1220,5 @@ First release: the learner signs in, builds a personal database of artworks and 
 [0.25.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.25.0
 [0.26.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.0
 [0.26.1]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.1
+[0.26.2]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.26.2
 [0.27.0]: https://github.com/kamil-nawrot/study-atelier/releases/tag/v0.27.0
