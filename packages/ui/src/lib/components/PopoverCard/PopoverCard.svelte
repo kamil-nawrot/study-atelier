@@ -105,7 +105,7 @@
 	.card {
 		--popover-margin: var(--spacing-2);
 		position: fixed;
-		z-index: 2;
+		z-index: 4;
 		display: grid;
 		gap: var(--spacing-1);
 		width: max-content;
