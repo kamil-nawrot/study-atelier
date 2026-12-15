@@ -96,6 +96,7 @@ do $$
 declare
   owner_rule constant text := '(owner_id = ( SELECT auth.uid() AS uid))';
   folder_rule constant text := '(storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text';
+  admin_rule constant text := '( SELECT is_admin() AS is_admin)';
   covered constant text[] := array[
     'keep_alive', 'value_usage', 'card_index', 'period_era_usage', 'style_period_usage', 'merge_category_values',
     'set_period_eras', 'set_style_periods', 'delete_unused_value', 'value_page_content', 'save_era_details',
@@ -110,7 +111,8 @@ declare
     'record_legal_read',
     'save_symbol', 'symbol_atlas',
     'set_place_point', 'set_symbol_cover', 'assign_symbol_meaning', 'ensure_city_place',
-    'set_exhibition_cover', 'save_flag', 'flag_count', 'record_extra_review', 'extra_round'
+    'set_exhibition_cover', 'save_flag', 'flag_count', 'record_extra_review', 'extra_round',
+    'is_admin', 'publish_exhibit', 'discard_exhibit_draft'
   ];
   table_name text;
   routine record;
@@ -126,7 +128,8 @@ begin
       assert coalesce(policy.qual, owner_rule) = owner_rule and coalesce(policy.with_check, owner_rule) = owner_rule,
         format('the policy "%s" on %s does not keep rows to their owner', policy.policyname, policy.table_name);
     else
-      assert policy.cmd = 'SELECT',
+      assert policy.cmd = 'SELECT'
+        or (coalesce(policy.qual, admin_rule) = admin_rule and coalesce(policy.with_check, admin_rule) = admin_rule),
         format('the policy "%s" lets learners change the shared table %s', policy.policyname, policy.table_name);
     end if;
   end loop;
@@ -135,6 +138,8 @@ begin
     select format('public.%I', relname) from pg_class
       where relnamespace = 'public'::regnamespace and relkind in ('r', 'p')
     except select security_test.owned_tables()
+    except select distinct format('%I.%I', schemaname, tablename) from pg_policies
+      where schemaname = 'public' and cmd <> 'SELECT'
   loop
     assert not has_table_privilege('authenticated', table_name, 'insert,update,delete')
       and not has_any_column_privilege('authenticated', table_name, 'insert,update'),
@@ -975,6 +980,13 @@ begin
   assert security_test.denied('select * from public.author_details'), 'anon reads author details';
   assert security_test.denied('select * from public.catalogue_museums'), 'anon reads the museum catalogue';
   assert security_test.denied('select * from public.announcements'), 'anon reads the announcements';
+  assert security_test.denied('select * from public.admins'), 'anon reads the admins';
+  assert security_test.denied('select * from public.exhibit_texts'), 'anon reads the exhibit texts';
+  assert security_test.denied('select * from public.exhibit_curiosities'), 'anon reads the exhibit curiosities';
+  assert security_test.denied('select public.is_admin()'), 'anon executes is_admin';
+  assert security_test.denied('select public.publish_exhibit(''collection'')'), 'anon executes publish_exhibit';
+  assert security_test.denied('select public.discard_exhibit_draft(''collection'')'),
+    'anon executes discard_exhibit_draft';
   assert security_test.denied('select * from public.glossary_entries'), 'anon reads glossary entries';
   assert security_test.denied('select * from public.profiles'), 'anon reads profiles';
   assert (select count(*) from storage.objects) = 0, 'anon reads image objects';
