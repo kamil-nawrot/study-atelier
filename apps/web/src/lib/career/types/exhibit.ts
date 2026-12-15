@@ -1,3 +1,4 @@
+import type { ExhibitTexts } from '#lib/career/types/exhibit-texts.ts';
 import type { UnlockedTier } from '#lib/career/types/unlocked-tier.ts';
 
 export type Exhibit = {
@@ -7,4 +8,5 @@ export type Exhibit = {
 	value: number;
 	thresholds: number[];
 	tiers: UnlockedTier[];
+	texts: ExhibitTexts;
 };

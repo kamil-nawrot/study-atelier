@@ -1,10 +1,14 @@
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { m } from '#lib/i18n/i18n.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
+import { loadExhibitNames } from '#lib/career/exhibit-texts-data/exhibit-texts-data.ts';
 import { loadRoundCareer, loadStanding, markRankSeen } from './standing-data.ts';
 
 vi.mock('#lib/shared/data/supabase/supabase.ts', () => ({
 	supabase: { from: vi.fn(), rpc: vi.fn() }
+}));
+vi.mock('#lib/career/exhibit-texts-data/exhibit-texts-data.ts', () => ({
+	loadExhibitNames: vi.fn()
 }));
 
 type QueryChain = {
@@ -79,15 +83,32 @@ describe('standing data', () => {
 		expect((await loadStanding()).standing).toBeUndefined();
 	});
 
-	it('reads the tiers lit since the start of the day for the round summary', async () => {
+	it('reads the tiers lit since the start of the day with the names of their exhibits', async () => {
 		const day = new Date('2026-10-28T23:00:00Z');
 		const chains = tables({
-			exhibit_tiers: { data: [{ exhibit: 'collection', tier: 4 }], error: null }
+			exhibit_tiers: {
+				data: [
+					{ exhibit: 'collection', tier: 3 },
+					{ exhibit: 'collection', tier: 4 },
+					{ exhibit: 'eras', tier: 1 }
+				],
+				error: null
+			}
 		});
+		vi.mocked(loadExhibitNames).mockResolvedValue({ names: { collection: 'Cabinet' } });
 
 		await expect(loadRoundCareer(day)).resolves.toEqual({
-			round: { tiers: [{ exhibit: 'collection', tier: 4 }], points: 1846, rankSeen: 4 }
+			round: {
+				tiers: [
+					{ exhibit: 'collection', name: 'Cabinet', tier: 3 },
+					{ exhibit: 'collection', name: 'Cabinet', tier: 4 },
+					{ exhibit: 'eras', name: 'eras', tier: 1 }
+				],
+				points: 1846,
+				rankSeen: 4
+			}
 		});
+		expect(loadExhibitNames).toHaveBeenCalledWith(['collection', 'eras']);
 		expect(rpc).toHaveBeenCalledWith('career_standing', expect.objectContaining({ unlock: true }));
 		expect(from).not.toHaveBeenCalledWith('point_events');
 		expect(chains.exhibit_tiers.is).toHaveBeenCalledWith('seen_at', null);

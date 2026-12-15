@@ -36,10 +36,6 @@
 		return `var(--color-case-${METAL_COLOURS[metal]})`;
 	}
 
-	function exhibitName(code: string): string {
-		return m.career.exhibits[code as keyof typeof m.career.exhibits]?.name ?? code;
-	}
-
 	onMount(async () => {
 		const today = now();
 		const loaded = await loadRoundCareer(
@@ -62,7 +58,7 @@
 						class="exhibit"
 						href={resolve('/(app)/atelier/display-case')}
 					>
-						{m.career.roundTierName(exhibitName(unlocked.exhibit), roman(unlocked.tier))}
+						{m.career.roundTierName(unlocked.name, roman(unlocked.tier))}
 					</a>
 				</span>
 			</li>

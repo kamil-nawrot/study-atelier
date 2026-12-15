@@ -14,7 +14,7 @@
 	} from '#lib/career/exhibits/exhibits.ts';
 	import { roman } from '#lib/timeline/labels/labels.ts';
 	import type { Exhibit } from '#lib/career/types/exhibit.ts';
-	import type { ExhibitTexts } from '#lib/career/types/exhibit-texts.ts';
+	import type { ExhibitLabels } from '#lib/career/types/exhibit-labels.ts';
 
 	type Props = {
 		exhibit: Exhibit;
@@ -24,11 +24,9 @@
 
 	const wide = new MediaQuery('min-width: 768px');
 
-	let texts = $derived(
-		(m.career.exhibits as Record<string, ExhibitTexts>)[exhibit.code] ?? {
-			name: exhibit.code,
-			about: ''
-		}
+	let texts = $derived(exhibit.texts);
+	let labels = $derived(
+		(m.career.exhibits as Record<string, ExhibitLabels | undefined>)[exhibit.code] ?? {}
 	);
 	let tier = $derived(reachedTier(exhibit));
 	let total = $derived(exhibit.thresholds.length);
@@ -36,7 +34,7 @@
 	let hidden = $derived(isHidden(exhibit));
 	let metal = $derived(metalOf(tier, total));
 	let name = $derived(hidden ? m.career.hiddenName : texts.name);
-	let summary = $derived(hidden ? texts.hint : texts.count ? undefined : texts.awarded);
+	let summary = $derived(hidden ? labels.hint : labels.count ? undefined : labels.awarded);
 </script>
 
 <article class="exhibit">
@@ -76,13 +74,13 @@
 		{#if !hidden}
 			<TierLamps {name} {exhibit} {tier} />
 		{/if}
-		{#if next !== undefined && texts.count && !hidden}
+		{#if next !== undefined && labels.count && !hidden}
 			<Meter label={name} max={next} track="dim" value={exhibit.value} />
 		{/if}
 		{#if summary}
 			<p class="caption">{summary}</p>
-		{:else if texts.count && !hidden}
-			<p class="caption"><strong>{exhibit.value}</strong> {texts.count(next)}</p>
+		{:else if labels.count && !hidden}
+			<p class="caption"><strong>{exhibit.value}</strong> {labels.count(next)}</p>
 		{/if}
 	</div>
 </article>

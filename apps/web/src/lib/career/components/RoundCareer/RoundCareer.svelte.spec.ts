@@ -22,8 +22,8 @@ describe('RoundCareer', () => {
 		round.mockResolvedValue({
 			round: {
 				tiers: [
-					{ exhibit: 'collection', tier: 4, tiers: 9 },
-					{ exhibit: 'eras', tier: 1, tiers: 5 }
+					{ exhibit: 'collection', name: 'Cabinet', tier: 4, tiers: 9 },
+					{ exhibit: 'eras', name: 'Temple', tier: 1, tiers: 5 }
 				],
 				points: 1846,
 				rankSeen: 4
@@ -31,19 +31,17 @@ describe('RoundCareer', () => {
 		});
 		render(RoundCareer, { props: { form: 'masculine', now: () => new Date(2026, 9, 29, 18) } });
 
-		const collection = page.getByText(
-			m.career.roundTierName(m.career.exhibits.collection.name, 'IV')
-		);
+		const collection = page.getByText(m.career.roundTierName('Cabinet', 'IV'));
 		await expect.element(collection).toBeVisible();
 		expect(collection.element().getAttribute('style')).toContain('--color-case-silver');
 		await expect
 			.element(
 				page.getByRole('link', {
-					name: m.career.roundTierName(m.career.exhibits.collection.name, 'IV')
+					name: m.career.roundTierName('Cabinet', 'IV')
 				})
 			)
 			.toHaveAttribute('href', '/atelier/display-case');
-		const eras = page.getByText(m.career.roundTierName(m.career.exhibits.eras.name, 'I'));
+		const eras = page.getByText(m.career.roundTierName('Temple', 'I'));
 		expect(eras.element().getAttribute('style')).toContain('--color-case-bronze');
 		await expect.element(page.getByText('Znawca')).toBeVisible();
 		await expect.element(page.getByText(/pkt/)).not.toBeInTheDocument();

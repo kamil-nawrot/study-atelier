@@ -1,5 +1,6 @@
 import { collectionErrorMessage } from '#lib/catalogue/errors/errors.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
+import { loadExhibitTexts } from '#lib/career/exhibit-texts-data/exhibit-texts-data.ts';
 import { withTiers } from '#lib/career/exhibits/exhibits.ts';
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
 import type { ExhibitProgress } from '#lib/career/types/exhibit-progress.ts';
@@ -66,9 +67,10 @@ export async function recordNightLight(): Promise<{ recorded: boolean; error?: s
 }
 
 export async function loadDisplayCase(): Promise<DisplayCaseResult> {
-	const counted = await unlockExhibits();
+	const [counted, published] = await Promise.all([unlockExhibits(), loadExhibitTexts()]);
 	if (counted.error) return { exhibits: [], error: counted.error };
+	if (published.error) return { exhibits: [], error: published.error };
 	const unlocked = await loadUnlockedTiers();
 	if (unlocked.error) return { exhibits: [], error: unlocked.error };
-	return { exhibits: withTiers(counted.exhibits, unlocked.tiers) };
+	return { exhibits: withTiers(counted.exhibits, unlocked.tiers, published.texts) };
 }

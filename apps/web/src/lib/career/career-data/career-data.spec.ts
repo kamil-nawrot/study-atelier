@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { m } from '#lib/i18n/i18n.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
+import { loadExhibitTexts } from '#lib/career/exhibit-texts-data/exhibit-texts-data.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import {
 	loadDisplayCase,
 	loadUnlockedTiers,
@@ -12,6 +14,9 @@ import {
 
 vi.mock('#lib/shared/data/supabase/supabase.ts', () => ({
 	supabase: { rpc: vi.fn(), from: vi.fn() }
+}));
+vi.mock('#lib/career/exhibit-texts-data/exhibit-texts-data.ts', () => ({
+	loadExhibitTexts: vi.fn()
 }));
 
 const rpc = vi.mocked(supabase.rpc);
@@ -110,7 +115,10 @@ describe('career data', () => {
 		expect(chain.is).toHaveBeenCalledWith('seen_at', null);
 	});
 
-	it('unlocks the exhibits before it reads their tiers for the display case', async () => {
+	it('unlocks the exhibits before it reads their tiers and joins their texts for the display case', async () => {
+		vi.mocked(loadExhibitTexts).mockResolvedValue({
+			texts: { collection: sampleExhibitTexts('collection') }
+		});
 		rpc.mockResolvedValue({
 			data: [
 				{
@@ -146,14 +154,29 @@ describe('career data', () => {
 							unlockedAt: new Date('2026-10-01T10:00:00Z'),
 							seenAt: undefined
 						}
-					]
+					],
+					texts: sampleExhibitTexts('collection')
 				}
 			]
 		});
 		expect(rpc.mock.invocationCallOrder[0]).toBeLessThan(from.mock.invocationCallOrder[0]);
 	});
 
+	it('shows no display case when the exhibit texts cannot be read', async () => {
+		vi.mocked(loadExhibitTexts).mockResolvedValue({
+			texts: {},
+			error: m.collectionErrors.network
+		});
+		rpc.mockResolvedValue({ data: [], error: null } as never);
+		await expect(loadDisplayCase()).resolves.toEqual({
+			exhibits: [],
+			error: m.collectionErrors.network
+		});
+		expect(from).not.toHaveBeenCalled();
+	});
+
 	it('shows no display case when the exhibits cannot be counted', async () => {
+		vi.mocked(loadExhibitTexts).mockResolvedValue({ texts: {} });
 		rpc.mockResolvedValue({
 			data: null,
 			error: { message: 'TypeError: Failed to fetch' }

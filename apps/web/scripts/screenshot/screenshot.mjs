@@ -44,6 +44,7 @@ import {
 	WIKIDATA_HUMANS,
 	WIKIPEDIA_PAGES,
 	EXHIBITS,
+	EXHIBIT_TEXTS,
 	EXHIBIT_TIERS,
 	commonsSize,
 	fakeSession,
@@ -993,6 +994,16 @@ async function mockSupabase(context) {
 			return json(route, [
 				{ points: 1846, new_tiers: newTiers, rank_seen: PROFILE.rank_seen ?? 0 }
 			]);
+		}
+		if (url.pathname === '/rest/v1/exhibit_texts') {
+			const codes = url.searchParams
+				.get('exhibit')
+				?.match(/^in\.\((.*)\)$/)?.[1]
+				.split(',');
+			return json(
+				route,
+				codes ? EXHIBIT_TEXTS.filter((row) => codes.includes(row.exhibit)) : EXHIBIT_TEXTS
+			);
 		}
 		if (url.pathname === '/rest/v1/exhibit_tiers') {
 			if (request.method() === 'PATCH') return json(route, []);

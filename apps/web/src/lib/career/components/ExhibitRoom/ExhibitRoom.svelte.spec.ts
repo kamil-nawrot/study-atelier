@@ -3,13 +3,30 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { m } from '#lib/i18n/i18n.ts';
 import type { Room } from '#lib/career/rooms/rooms.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import ExhibitRoom from './ExhibitRoom.svelte';
 
 const room: Room = {
 	code: 'crypt',
 	exhibits: [
-		{ code: 'mouth_of_truth', room: 'crypt', hidden: true, value: 1, thresholds: [1], tiers: [] },
-		{ code: 'candle_moths', room: 'crypt', hidden: true, value: 0, thresholds: [1], tiers: [] }
+		{
+			code: 'mouth_of_truth',
+			room: 'crypt',
+			hidden: true,
+			value: 1,
+			thresholds: [1],
+			tiers: [],
+			texts: sampleExhibitTexts('mouth_of_truth')
+		},
+		{
+			code: 'candle_moths',
+			room: 'crypt',
+			hidden: true,
+			value: 0,
+			thresholds: [1],
+			tiers: [],
+			texts: sampleExhibitTexts('candle_moths')
+		}
 	]
 };
 
