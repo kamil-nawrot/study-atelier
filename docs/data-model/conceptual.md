@@ -36,6 +36,8 @@ erDiagram
   LEARNER ||--o{ EXHIBIT_TIER : "unlocks"
   EXHIBIT ||--o{ EXHIBIT_TIER : "is unlocked as"
   EXHIBIT_ROOM ||--|{ EXHIBIT : "holds"
+  EXHIBIT ||--|{ EXHIBIT_TEXT : "is described in"
+  ADMIN ||--o{ EXHIBIT_TEXT : "drafts and publishes"
   TIMELINE_EVENT }o--o{ SUBJECT : "is placed beside"
   EXHIBITION ||--o{ BLOCK : "is told in"
   BLOCK }o--o| ARTWORK : "shows"
@@ -45,29 +47,31 @@ erDiagram
 
 ## Entities
 
-| Entity         | What it is                                                                           | Kept today in                                                                                                     |
-| -------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| ARTWORK        | a record with a number, title, year range, type, era, favourite flag, trash state    | `artworks`                                                                                                        |
-| IMAGE          | one of up to five images of an artwork, from Commons or uploaded                     | `artwork_images`                                                                                                  |
-| PIN            | a point on an image with a text, optionally explained by a term                      | `artwork_pins`                                                                                                    |
-| VALUE          | an author, period, style, material or place the learner named, with page details     | `category_values` + one `*_details` table per kind                                                                |
-| ERA            | one of the fixed eras, with the learner's summary and notes                          | `eras` + `era_details`                                                                                            |
-| OWN_FIELD      | a field the learner added to the artwork card                                        | `artwork_fields`, `categories` (own value lists)                                                                  |
-| VISIT          | a dated visit to a place, or a trip to a city over days, with the artworks seen      | `visits`, `visit_artworks`                                                                                        |
-| TERM           | a glossary entry with name, synonyms, word forms, category, definition and source    | `glossary_entries`                                                                                                |
-| SYMBOL         | a recurring motif with a name unique for the learner and an ordered list of meanings | `symbols` (0.23, [ADR-0257](../decisions/0257-keep-symbols-with-meanings-in-context-as-a-tab-of-the-glossary.md)) |
-| MEANING        | one meaning of a symbol, a short text; general when it has no context label          | `symbol_meanings`                                                                                                 |
-| CONTEXT_LABEL  | narrows a meaning: a value, an era, an artwork, a glossary person or a free text     | `symbol_meaning_contexts`                                                                                         |
-| NOTE           | free text written about one subject; may link to subjects and mentions terms         | a `notes` column in `artworks`, the five `*_details` tables, `era_details` and `visits`                           |
-| SUBJECT        | anything a note can be about or link to: artwork, value, era, visit                  | not an entity of its own                                                                                          |
-| TIMELINE_EVENT | a dated event on the timeline                                                        | `timeline_events`                                                                                                 |
-| REVIEW_CARD    | the scheduling state of one artwork facet                                            | `review_cards`                                                                                                    |
-| REVIEW_ANSWER  | one logged answer                                                                    | `review_log`, `free_review_days`                                                                                  |
-| EXHIBIT_ROOM   | a room of the display case, shared by all learners, in a fixed order                 | `exhibit_rooms`                                                                                                   |
-| EXHIBIT        | an exhibit of the catalogue, shared by all learners: room, order, tiers, hidden      | `exhibits`; the value of each is computed in `private.exhibit_values`                                             |
-| EXHIBIT_TIER   | an unlocked tier of the museum career                                                | `exhibit_tiers`, `point_events`                                                                                   |
-| EXHIBITION     | a learner's story: a title and one document of blocks, Archiwum state                | `exhibitions`                                                                                                     |
-| BLOCK          | a text, heading, quote, artwork or close-up of an exhibition, alone or in a row      | a node of `exhibitions.document` (TipTap JSON)                                                                    |
+| Entity         | What it is                                                                           | Kept today in                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ARTWORK        | a record with a number, title, year range, type, era, favourite flag, trash state    | `artworks`                                                                                                                                        |
+| IMAGE          | one of up to five images of an artwork, from Commons or uploaded                     | `artwork_images`                                                                                                                                  |
+| PIN            | a point on an image with a text, optionally explained by a term                      | `artwork_pins`                                                                                                                                    |
+| VALUE          | an author, period, style, material or place the learner named, with page details     | `category_values` + one `*_details` table per kind                                                                                                |
+| ERA            | one of the fixed eras, with the learner's summary and notes                          | `eras` + `era_details`                                                                                                                            |
+| OWN_FIELD      | a field the learner added to the artwork card                                        | `artwork_fields`, `categories` (own value lists)                                                                                                  |
+| VISIT          | a dated visit to a place, or a trip to a city over days, with the artworks seen      | `visits`, `visit_artworks`                                                                                                                        |
+| TERM           | a glossary entry with name, synonyms, word forms, category, definition and source    | `glossary_entries`                                                                                                                                |
+| SYMBOL         | a recurring motif with a name unique for the learner and an ordered list of meanings | `symbols` (0.23, [ADR-0257](../decisions/0257-keep-symbols-with-meanings-in-context-as-a-tab-of-the-glossary.md))                                 |
+| MEANING        | one meaning of a symbol, a short text; general when it has no context label          | `symbol_meanings`                                                                                                                                 |
+| CONTEXT_LABEL  | narrows a meaning: a value, an era, an artwork, a glossary person or a free text     | `symbol_meaning_contexts`                                                                                                                         |
+| NOTE           | free text written about one subject; may link to subjects and mentions terms         | a `notes` column in `artworks`, the five `*_details` tables, `era_details` and `visits`                                                           |
+| SUBJECT        | anything a note can be about or link to: artwork, value, era, visit                  | not an entity of its own                                                                                                                          |
+| TIMELINE_EVENT | a dated event on the timeline                                                        | `timeline_events`                                                                                                                                 |
+| REVIEW_CARD    | the scheduling state of one artwork facet                                            | `review_cards`                                                                                                                                    |
+| REVIEW_ANSWER  | one logged answer                                                                    | `review_log`, `free_review_days`                                                                                                                  |
+| EXHIBIT_ROOM   | a room of the display case, shared by all learners, in a fixed order                 | `exhibit_rooms`                                                                                                                                   |
+| EXHIBIT        | an exhibit of the catalogue, shared by all learners: room, order, tiers, hidden      | `exhibits`; the value of each is computed in `private.exhibit_values`                                                                             |
+| EXHIBIT_TEXT   | the name, description and tier curiosities of an exhibit, published or draft         | `exhibit_texts`, `exhibit_curiosities` ([ADR-0358](../decisions/0358-edit-curated-content-in-an-admin-area-and-through-mcp-without-a-release.md)) |
+| ADMIN          | a user who edits the curated content shared by all learners                          | `admins`                                                                                                                                          |
+| EXHIBIT_TIER   | an unlocked tier of the museum career                                                | `exhibit_tiers`, `point_events`                                                                                                                   |
+| EXHIBITION     | a learner's story: a title and one document of blocks, Archiwum state                | `exhibitions`                                                                                                                                     |
+| BLOCK          | a text, heading, quote, artwork or close-up of an exhibition, alone or in a row      | a node of `exhibitions.document` (TipTap JSON)                                                                                                    |
 
 ## Relations
 

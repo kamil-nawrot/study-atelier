@@ -6,6 +6,11 @@ Table auth.users {
   Note: 'Supabase Auth'
 }
 
+Table admins {
+  user_id uuid [pk]
+  Note: 'RLS on. Granted by the owner with one SQL statement; read by is_admin() in the policies of curated content (ADR-0358)'
+}
+
 Table announcements {
   id uuid [pk, default: `gen_random_uuid()`]
   title text
@@ -291,6 +296,19 @@ Table eras {
   Note: 'RLS on'
 }
 
+Table exhibit_curiosities {
+  exhibit text [not null]
+  version text [not null]
+  tier smallint [not null]
+  text text [not null]
+  source text [not null]
+
+  indexes {
+    (exhibit, version, tier) [pk]
+  }
+  Note: 'RLS on. The curiosity of a tier, in the version of its exhibit texts and published with them (ADR-0358)'
+}
+
 Table exhibit_rooms {
   code text [pk]
   position smallint [not null]
@@ -299,6 +317,18 @@ Table exhibit_rooms {
     position [unique]
   }
   Note: 'RLS on'
+}
+
+Table exhibit_texts {
+  exhibit text [not null]
+  version text [not null, note: 'published, draft']
+  name text [not null]
+  about text [not null]
+
+  indexes {
+    (exhibit, version) [pk]
+  }
+  Note: 'RLS on. Learners read the published version; admins write a draft and publish it with publish_exhibit or drop it with discard_exhibit_draft (ADR-0358)'
 }
 
 Table exhibit_tiers {
@@ -849,6 +879,7 @@ Table visits {
   Note: 'RLS on'
 }
 
+Ref admins_user_id_fkey: admins.user_id > auth.users.id [delete: cascade]
 Ref artwork_field_entries_artwork_id_owner_id_fkey: artwork_field_entries.(artwork_id, owner_id) > artworks.(id, owner_id) [delete: cascade]
 Ref artwork_field_entries_field_id_owner_id_field_kind_fkey: artwork_field_entries.(field_id, owner_id, field_kind) > artwork_fields.(id, owner_id, kind) [delete: cascade]
 Ref artwork_fields_owner_id_fkey: artwork_fields.owner_id > auth.users.id [delete: cascade]
@@ -876,6 +907,8 @@ Ref category_values_category_code_fkey: category_values.category_code > categori
 Ref category_values_owner_id_fkey: category_values.owner_id > auth.users.id [delete: cascade]
 Ref era_details_era_code_fkey: era_details.era_code > eras.code
 Ref era_details_owner_id_fkey: era_details.owner_id > auth.users.id [delete: cascade]
+Ref exhibit_curiosities_exhibit_version_fkey: exhibit_curiosities.(exhibit, version) > exhibit_texts.(exhibit, version) [delete: cascade, update: cascade]
+Ref exhibit_texts_exhibit_fkey: exhibit_texts.exhibit > exhibits.code [delete: cascade]
 Ref exhibit_tiers_exhibit_fkey: exhibit_tiers.exhibit > exhibits.code
 Ref exhibit_tiers_owner_id_fkey: exhibit_tiers.owner_id > auth.users.id [delete: cascade]
 Ref exhibition_artworks_artwork_id_owner_id_fkey: exhibition_artworks.(artwork_id, owner_id) > artworks.(id, owner_id) [delete: cascade]
