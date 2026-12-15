@@ -59,3 +59,28 @@ Check the usage pages once a month and before a wave of new learners:
 | GitHub Actions   | Actions tab                               | free for the public repository; watch for failing scheduled workflows instead                                |
 
 A limit that comes close is a reason to open an issue before it is reached, not to change plans in a hurry.
+
+## MCP connector in claude.ai
+
+The MCP endpoint `/mcp` lets Claude in claude.ai work on curated content ([MCP endpoint](README.md#mcp-endpoint)). Supabase Auth of each environment is its OAuth server; nothing of it is applied by CI, so each Supabase project is set up by hand. Until the admin check of ATL-886 is built, any signed-in user of an environment could connect, so set up only `develop`.
+
+### Turning on the OAuth server in a Supabase project
+
+1. Check the dashboard first: Authentication, OAuth Server. Note whether it is still marked as beta and whether the project's plan or usage page shows any charge for it. On 2026-12-15 the Supabase docs called it a beta available on all plans; the users it signs in count as monthly active users.
+2. Authentication, URL Configuration: the Site URL is the app of that environment (`https://develop.study-atelier.pages.dev` on `develop`, `https://studyatelier.art` in production). Supabase builds the consent address from it.
+3. Authentication, OAuth Server: turn on the OAuth server, set the Authorization Path to `/oauth/consent`, and turn on dynamic client registration (claude.ai registers itself as a client on every new connection).
+4. Optional, recommended by Supabase for OAuth: Project Settings, JWT Keys, move to asymmetric signing keys (RS256 or ES256). The endpoint works with either, since it asks Supabase Auth about every token.
+5. Check: open `https://<project ref>.supabase.co/.well-known/oauth-authorization-server/auth/v1` and see a JSON document with `issuer` `https://<project ref>.supabase.co/auth/v1`, a `registration_endpoint`, and `S256` in `code_challenge_methods_supported`. Then open `https://<app>/.well-known/oauth-protected-resource/mcp` and see `resource` `https://<app>/mcp` and that issuer in `authorization_servers`.
+
+### Adding the connector in claude.ai
+
+1. claude.ai, Settings (or Customize), Connectors: Add, Add custom connector. Name `Study Atelier DEV`, URL `https://develop.study-atelier.pages.dev/mcp`, no client id or secret (claude.ai registers itself).
+2. Connect: claude.ai opens the sign-in of Supabase, which sends the browser to `/oauth/consent` of the app. Sign in there if asked, check that the page names the client and returns to `claude.ai`, and choose "Zezwól". claude.ai's callback is `https://claude.ai/api/mcp/auth_callback`; dynamic registration gives it to Supabase by itself.
+3. In a chat with the connector on, ask for the list of exhibits: Claude calls `list_exhibits` and gets the codes, rooms and positions.
+4. When the connection fails, claude.ai shows an `ofid_…` reference in the address; note it with the time. Supabase, Logs Explorer, `auth_logs` shows the registration, authorization and token requests; Cloudflare, Workers & Pages, `study-atelier`, the deployment's real-time logs show the requests to `/mcp`.
+
+### Taking access back
+
+- One connection: Supabase, Authentication, OAuth Apps, delete the client claude.ai registered. Its refresh tokens stop working, so claude.ai asks for a new sign-in once its access token expires.
+- All connections of an environment: Authentication, OAuth Server, turn the OAuth server off, so no client can sign in or refresh a token.
+- Either way an access token already issued keeps working until it expires, at most an hour, because `/mcp` accepts every token Supabase Auth still accepts. To cut it at once, sign the user out of all sessions in Authentication, Users.
