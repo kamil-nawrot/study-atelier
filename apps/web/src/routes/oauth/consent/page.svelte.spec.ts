@@ -3,6 +3,7 @@ import { page as browserPage } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { page } from '$app/state';
 import { m } from '#lib/i18n/i18n.ts';
+import { loadConsent } from '#lib/mcp/consent-data/consent-data.ts';
 import { testSession } from '#lib/testing/auth/auth.ts';
 import ConsentPage from './+page.svelte';
 
@@ -27,6 +28,6 @@ describe('consent page', () => {
 		page.url = new URL('http://localhost/oauth/consent?authorization_id=id-2');
 		render(ConsentPage, { data: { session: testSession() }, params: {} });
 
-		await expect.element(browserPage.getByRole('status')).toHaveTextContent(m.mcpConsent.loading);
+		await expect.poll(() => loadConsent).toHaveBeenCalledWith('id-2');
 	});
 });

@@ -71,8 +71,6 @@
 				{deciding === 'deny' ? m.mcpConsent.denying : m.mcpConsent.deny}
 			</Button>
 		</div>
-	{:else if !error}
-		<p role="status">{m.mcpConsent.loading}</p>
 	{/if}
 </AuthLayout>
 

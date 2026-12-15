@@ -52,12 +52,15 @@ describe('ConsentView', () => {
 		expect(loadConsent).toHaveBeenCalledWith('id-1');
 	});
 
-	it('says it is loading the request', async () => {
+	it('offers no decision while the request loads', async () => {
 		vi.mocked(loadConsent).mockReturnValue(pending());
 
 		render(ConsentView, { authorizationId: 'id-1', signedIn: true });
 
-		await expect.element(page.getByRole('status')).toHaveTextContent(m.mcpConsent.loading);
+		await expect.element(page.getByRole('heading', { name: m.mcpConsent.title })).toBeVisible();
+		await expect
+			.element(page.getByRole('button', { name: m.mcpConsent.approve }))
+			.not.toBeInTheDocument();
 	});
 
 	it('goes straight back to a client the user already allowed', async () => {

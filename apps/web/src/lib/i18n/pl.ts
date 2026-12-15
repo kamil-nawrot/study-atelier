@@ -169,7 +169,6 @@ export const pl = {
 		approving: 'Zezwalanie…',
 		deny: 'Odmów',
 		denying: 'Odmawianie…',
-		loading: 'Wczytywanie prośby…',
 		signedOut: 'Zaloguj się, aby odpowiedzieć na prośbę o dostęp.',
 		missing: 'Ten link nie zawiera prośby o dostęp.',
 		errorTitle: 'Coś poszło nie tak',
