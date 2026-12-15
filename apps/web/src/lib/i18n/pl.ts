@@ -159,6 +159,23 @@ export const pl = {
 		expired: 'Ten link już nie działa: wygasł albo został użyty. Poproś o nowy.',
 		requestNew: 'Wyślij nowy link'
 	},
+	mcpConsent: {
+		title: 'Prośba o dostęp',
+		lead: 'Aplikacja chce działać w Twoim imieniu w Study Atelier.',
+		request: (client: string): string => `${client} prosi o dostęp do Twojego konta.`,
+		account: (email: string): string => `Zalogowano jako ${email}.`,
+		returnTo: (host: string): string => `Po decyzji wrócisz do ${host}.`,
+		approve: 'Zezwól',
+		approving: 'Zezwalanie…',
+		deny: 'Odmów',
+		denying: 'Odmawianie…',
+		loading: 'Wczytywanie prośby…',
+		signedOut: 'Zaloguj się, aby odpowiedzieć na prośbę o dostęp.',
+		missing: 'Ten link nie zawiera prośby o dostęp.',
+		errorTitle: 'Coś poszło nie tak',
+		loadFailed: 'Nie udało się wczytać prośby o dostęp. Mogła wygasnąć: połącz się jeszcze raz.',
+		decideFailed: 'Nie udało się zapisać decyzji. Spróbuj jeszcze raz.'
+	},
 	publicHeader: {
 		label: 'Konto',
 		toAtelier: 'Przejdź do atelier'

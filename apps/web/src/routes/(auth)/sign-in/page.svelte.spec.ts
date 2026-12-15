@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { goto } from '$app/navigation';
+import { page as appPage } from '$app/state';
 import { accountDeleted } from '#lib/auth/account-deleted/account-deleted.svelte.ts';
 import { sessionEnded } from '#lib/auth/expired-session/expired-session.svelte.ts';
 import { m } from '#lib/i18n/i18n.ts';
@@ -16,6 +17,7 @@ import {
 import SignInPage from './+page.svelte';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
+vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/sign-in') } }));
 vi.mock('#lib/shared/data/supabase/supabase.ts', () => ({
 	supabase: { auth: { signInWithPassword: vi.fn() } }
 }));
@@ -77,6 +79,21 @@ describe('sign-in page', () => {
 			password: 'correct-password',
 			options: { captchaToken: undefined }
 		});
+	});
+
+	it('goes back to the consent page of a connector after signing in', async () => {
+		appPage.url = new URL('http://localhost/sign-in?authorization_id=id-1');
+		signInWithPassword.mockResolvedValue({
+			data: { user: testSession().user, session: testSession() },
+			error: null
+		});
+
+		await submit(TEST_EMAIL, 'correct-password');
+
+		await expect
+			.poll(() => goto)
+			.toHaveBeenCalledWith('/oauth/consent?authorization_id=id-1', { invalidateAll: true });
+		appPage.url = new URL('http://localhost/sign-in');
 	});
 
 	it('disables the button while signing in', async () => {

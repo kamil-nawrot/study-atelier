@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { Alert, Button, Form, TextField } from '@study-atelier/ui';
 	import { accountDeleted } from '#lib/auth/account-deleted/account-deleted.svelte.ts';
 	import { sessionEnded } from '#lib/auth/expired-session/expired-session.svelte.ts';
@@ -9,6 +10,7 @@
 	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
 	import { validateEmail, validateRequiredPassword } from '#lib/auth/validation/validation.ts';
 	import { m } from '#lib/i18n/i18n.ts';
+	import { afterSignInPath } from '#lib/mcp/consent-paths/consent-paths.ts';
 	import LegalLinks from '#lib/legal/components/LegalLinks/LegalLinks.svelte';
 
 	let email = $state('');
@@ -34,7 +36,7 @@
 			submitting = false;
 			return;
 		}
-		await goto(resolve('/(app)/atelier'), { invalidateAll: true });
+		await goto(afterSignInPath(page.url.searchParams), { invalidateAll: true });
 	}
 </script>
 
