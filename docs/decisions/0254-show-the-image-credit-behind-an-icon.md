@@ -1,6 +1,6 @@
 # 0254. Show the image credit behind an icon
 
-- Status: accepted
+- Status: accepted; the round badge on a passe-partout is superseded by [0360](0360-keep-the-image-credit-clear-of-the-passe-partout-edge.md)
 - Date: 2026-11-12
 
 ## Context and problem statement

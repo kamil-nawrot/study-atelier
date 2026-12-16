@@ -350,6 +350,7 @@
 			--image-max-height: calc(100cqh - 2 * var(--spacing-2));
 
 			container-type: size;
+			padding-top: var(--spacing-12);
 			height: calc(
 				var(--artwork-max-height) - var(--spacing-6) - var(--heading-height) - var(--spacing-8)
 			);
