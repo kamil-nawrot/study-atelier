@@ -131,12 +131,9 @@
 	}
 
 	.last {
-		white-space: nowrap;
-	}
-
-	.last > :global(*) {
-		margin-left: var(--spacing-2);
-		vertical-align: middle;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
 	}
 
 	.arrows {

@@ -37,18 +37,18 @@
 		--meta-separator: calc(2 * var(--spacing-2) + 0.3em);
 
 		display: inline-flex;
-		max-width: calc(100% + var(--spacing-1));
-		margin-inline-start: calc(-1 * var(--spacing-1));
-		padding-inline-start: var(--spacing-1);
-		overflow-x: clip;
+		max-width: 100%;
+		overflow: clip;
+		overflow-clip-margin: var(--spacing-1);
 	}
 
 	.parts {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
+		position: relative;
+		inset-inline-start: calc(-1 * var(--meta-separator));
 		min-width: 0;
-		margin-inline-start: calc(-1 * var(--meta-separator));
 	}
 
 	.part {

@@ -42,7 +42,7 @@
 	}
 
 	.mat .icon :global(svg) {
-		border-radius: 50%;
+		clip-path: circle(50%);
 		background: color-mix(in srgb, var(--color-stage-bg) 60%, transparent);
 	}
 
