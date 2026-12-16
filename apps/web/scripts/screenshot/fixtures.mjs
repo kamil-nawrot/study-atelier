@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 export const SUPABASE_URL = 'https://abcd.supabase.co';
 export const IMAGE_HOST = 'https://images.mock.test';
 
@@ -1921,6 +1923,10 @@ export const EXHIBITS = [
 	{ exhibit: 'giotto_fly', room: 'crypt', hidden: true, value: 0, thresholds: [1] },
 	{ exhibit: 'covenant_tablets', room: 'crypt', hidden: true, value: 0, thresholds: [1] }
 ];
+
+export const EXHIBIT_TEXTS = JSON.parse(
+	readFileSync(new URL('./exhibit-texts.json', import.meta.url), 'utf8')
+);
 
 export const EXHIBIT_TIERS = EXHIBITS.flatMap(({ exhibit, value, thresholds }) =>
 	thresholds

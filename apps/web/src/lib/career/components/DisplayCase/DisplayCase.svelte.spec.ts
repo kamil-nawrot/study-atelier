@@ -3,6 +3,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { m } from '#lib/i18n/i18n.ts';
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import DisplayCase from './DisplayCase.svelte';
 
 const exhibits: Exhibit[] = [
@@ -12,7 +13,8 @@ const exhibits: Exhibit[] = [
 		hidden: false,
 		value: 24,
 		thresholds: [1, 10, 50],
-		tiers: []
+		tiers: [],
+		texts: sampleExhibitTexts('collection')
 	},
 	{
 		code: 'own_eye',
@@ -20,7 +22,8 @@ const exhibits: Exhibit[] = [
 		hidden: false,
 		value: 100,
 		thresholds: [1, 5, 25, 50, 100],
-		tiers: []
+		tiers: [],
+		texts: sampleExhibitTexts('own_eye')
 	},
 	{
 		code: 'eras',
@@ -28,7 +31,8 @@ const exhibits: Exhibit[] = [
 		hidden: false,
 		value: 1,
 		thresholds: [2, 3, 4, 5, 6],
-		tiers: []
+		tiers: [],
+		texts: sampleExhibitTexts('eras')
 	},
 	{
 		code: 'candle_moths',
@@ -36,7 +40,8 @@ const exhibits: Exhibit[] = [
 		hidden: true,
 		value: 0,
 		thresholds: [1],
-		tiers: []
+		tiers: [],
+		texts: sampleExhibitTexts('candle_moths')
 	}
 ];
 
@@ -64,9 +69,9 @@ describe('DisplayCase', () => {
 		await expect.element(rooms.nth(2)).toHaveTextContent(m.career.roomNumber('III'));
 		await expect.element(rooms.nth(2)).toHaveTextContent(m.career.rooms.crypt);
 		const names = page.getByRole('heading', { level: 3 });
-		await expect.element(names.nth(0)).toHaveTextContent(m.career.exhibits.collection.name);
-		await expect.element(names.nth(1)).toHaveTextContent(m.career.exhibits.own_eye.name);
-		await expect.element(names.nth(2)).toHaveTextContent(m.career.exhibits.eras.name);
+		await expect.element(names.nth(0)).toHaveTextContent(sampleExhibitTexts('collection').name);
+		await expect.element(names.nth(1)).toHaveTextContent(sampleExhibitTexts('own_eye').name);
+		await expect.element(names.nth(2)).toHaveTextContent(sampleExhibitTexts('eras').name);
 		await expect
 			.element(roomButton(m.career.rooms.main_hall))
 			.toHaveAccessibleName(new RegExp(m.career.roomFinished(1, 2)));
@@ -79,25 +84,27 @@ describe('DisplayCase', () => {
 		await expect
 			.element(roomButton(m.career.rooms.main_hall))
 			.toHaveAttribute('aria-expanded', 'false');
-		await expect.element(exhibitName(m.career.exhibits.collection.name)).not.toBeInTheDocument();
+		await expect
+			.element(exhibitName(sampleExhibitTexts('collection').name))
+			.not.toBeInTheDocument();
 
 		await shown.unmount();
 		render(DisplayCase, { props: { exhibits } });
 		await expect
 			.element(roomButton(m.career.rooms.main_hall))
 			.toHaveAttribute('aria-expanded', 'false');
-		await expect.element(exhibitName(m.career.exhibits.eras.name)).toBeVisible();
+		await expect.element(exhibitName(sampleExhibitTexts('eras').name)).toBeVisible();
 	});
 
 	it('hides finished and locked exhibits and says when a room is emptied', async () => {
 		render(DisplayCase, { props: { exhibits } });
 
 		await flip(m.career.showFinished);
-		await expect.element(exhibitName(m.career.exhibits.own_eye.name)).not.toBeInTheDocument();
-		await expect.element(exhibitName(m.career.exhibits.collection.name)).toBeVisible();
+		await expect.element(exhibitName(sampleExhibitTexts('own_eye').name)).not.toBeInTheDocument();
+		await expect.element(exhibitName(sampleExhibitTexts('collection').name)).toBeVisible();
 
 		await flip(m.career.showLocked);
-		await expect.element(exhibitName(m.career.exhibits.eras.name)).not.toBeInTheDocument();
+		await expect.element(exhibitName(sampleExhibitTexts('eras').name)).not.toBeInTheDocument();
 		await expect.element(page.getByText(m.career.roomEmpty).first()).toBeVisible();
 		await expect.element(roomButton(m.career.rooms.crypt)).toBeVisible();
 		expect(JSON.parse(localStorage.getItem('study-atelier:display-case-filters') ?? '')).toEqual({

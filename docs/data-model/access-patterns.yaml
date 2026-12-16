@@ -284,9 +284,10 @@ reads:
       - 'career standing (aggregate)'
       - 'exhibit tiers: all'
       - 'exhibit catalogue: all, with the room, the order, hidden and the thresholds (ADR-0228)'
+      - 'exhibit texts: all, the published name, description and curiosities with their sources (ADR-0358)'
     scope: all
     frequency: view
-    today: { requests: 5, whole: [] }
+    today: { requests: 6, whole: [] }
 
   - id: R16
     name: Forms
@@ -350,9 +351,15 @@ reads:
     shows: points and new tiers
     needs:
       - 'career standing (aggregate)'
+      - 'exhibit names: few, the published names of the exhibits of the new tiers (ADR-0358)'
     scope: one
     frequency: view
-    today: { requests: 4, whole: [], note: 'the same 4 requests as in the shell (T2)' }
+    today:
+      {
+        requests: 5,
+        whole: [],
+        note: 'the same 4 requests as in the shell (T2), and the names of the exhibits when a tier was unlocked'
+      }
 
   - id: R21
     name: Statistics

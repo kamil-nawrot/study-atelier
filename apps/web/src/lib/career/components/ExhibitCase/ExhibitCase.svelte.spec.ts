@@ -5,6 +5,7 @@ import '@study-atelier/ui/styles.css';
 import { m } from '#lib/i18n/i18n.ts';
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
 import type { UnlockedTier } from '#lib/career/types/unlocked-tier.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import ExhibitCase from './ExhibitCase.svelte';
 
 const unlocked = (tier: number, seen = true): UnlockedTier => ({
@@ -22,6 +23,7 @@ function exhibit(overrides: Partial<Exhibit> = {}): Exhibit {
 		value: 24,
 		thresholds: [1, 10, 50, 100, 250],
 		tiers: [unlocked(1), unlocked(2)],
+		texts: sampleExhibitTexts(overrides.code ?? 'collection'),
 		...overrides
 	};
 }
@@ -32,24 +34,26 @@ describe('ExhibitCase', () => {
 
 		await expect
 			.element(page.getByRole('heading', { level: 3 }))
-			.toHaveTextContent(m.career.exhibits.collection.name);
+			.toHaveTextContent(sampleExhibitTexts('collection').name);
 		await expect.element(page.getByText(m.career.tier('II', 'V'))).toBeInTheDocument();
 		expect(document.querySelector('.numeral')?.textContent).toBe('II');
 		await expect.element(page.getByText(m.career.exhibits.collection.count(50))).toBeVisible();
 		expect(document.querySelector('.caption strong')?.textContent).toBe('24');
 		await expect
-			.element(page.getByRole('meter', { name: m.career.exhibits.collection.name }))
+			.element(page.getByRole('meter', { name: sampleExhibitTexts('collection').name }))
 			.toHaveAttribute('aria-valuemax', '50');
 	});
 
 	it('keeps the description behind the button in the corner', async () => {
 		render(ExhibitCase, { props: { exhibit: exhibit() } });
 
-		const about = page.getByText(m.career.exhibits.collection.about);
+		const about = page.getByText(sampleExhibitTexts('collection').about);
 		await expect.element(about).not.toBeVisible();
 		await page.getByRole('button', { name: m.career.about }).click();
 		await expect.element(about).toBeVisible();
-		await expect.element(page.getByText(m.career.curiosities.collection[1])).not.toBeVisible();
+		await expect
+			.element(page.getByText(sampleExhibitTexts('collection').curiosities[1].text))
+			.not.toBeVisible();
 	});
 
 	it('marks a tier not seen yet as new', async () => {
@@ -91,7 +95,9 @@ describe('ExhibitCase', () => {
 			.not.toBeInTheDocument();
 		await expect
 			.element(
-				page.getByRole('button', { name: m.career.tierOf('I', m.career.exhibits.collection.name) })
+				page.getByRole('button', {
+					name: m.career.tierOf('I', sampleExhibitTexts('collection').name)
+				})
 			)
 			.not.toBeInTheDocument();
 	});
@@ -127,7 +133,7 @@ describe('ExhibitCase', () => {
 			.element(page.getByRole('button', { name: m.career.about }))
 			.not.toBeInTheDocument();
 		await expect
-			.element(page.getByText(m.career.exhibits.night_watch.name))
+			.element(page.getByText(sampleExhibitTexts('night_watch').name))
 			.not.toBeInTheDocument();
 		expect(document.querySelector('.lamps')).toBeNull();
 	});
@@ -147,7 +153,7 @@ describe('ExhibitCase', () => {
 
 		await expect
 			.element(page.getByRole('heading', { level: 3 }))
-			.toHaveTextContent(m.career.exhibits.back_from_storage.name);
+			.toHaveTextContent(sampleExhibitTexts('back_from_storage').name);
 		await expect.element(page.getByText(m.career.exhibits.back_from_storage.awarded)).toBeVisible();
 	});
 });

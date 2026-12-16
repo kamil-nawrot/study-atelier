@@ -2,7 +2,6 @@
 	import { MetaLine, PopupButton } from '@study-atelier/ui';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { m } from '#lib/i18n/i18n.ts';
-	import { curiosityOf } from '#lib/career/curiosities/curiosities.ts';
 	import { tierDate } from '#lib/career/tier-date/tier-date.ts';
 	import { roman } from '#lib/timeline/labels/labels.ts';
 	import type { Exhibit } from '#lib/career/types/exhibit.ts';
@@ -28,7 +27,7 @@
 		{@const unlocked = unlockedOf(level)}
 		<li>
 			{#if unlocked}
-				{@const curiosity = curiosityOf(exhibit.code, level)}
+				{@const curiosity = exhibit.texts.curiosities.find((item) => item.tier === level)}
 				<PopupButton
 					align={wide.current ? 'start' : 'end'}
 					bare

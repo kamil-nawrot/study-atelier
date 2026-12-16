@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import '@study-atelier/ui/styles.css';
 import { m } from '#lib/i18n/i18n.ts';
 import type { UnlockedTier } from '#lib/career/types/unlocked-tier.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import TierLamps from './TierLamps.svelte';
 
 const unlocked = (tier: number, seen = true): UnlockedTier => ({
@@ -15,17 +16,18 @@ const unlocked = (tier: number, seen = true): UnlockedTier => ({
 
 const NAME = 'Gabinet Olego Worma';
 
-function renderLamps(tiers: UnlockedTier[], code = 'collection'): void {
+function renderLamps(tiers: UnlockedTier[], curiosities = 5): void {
 	render(TierLamps, {
 		props: {
 			name: NAME,
 			exhibit: {
-				code,
+				code: 'collection',
 				room: 'main_hall',
 				hidden: false,
 				value: 24,
 				thresholds: [1, 10, 50, 100, 250],
-				tiers
+				tiers,
+				texts: sampleExhibitTexts('collection', curiosities)
 			},
 			tier: tiers.length
 		}
@@ -53,13 +55,12 @@ describe('TierLamps', () => {
 
 		const tier = page.getByRole('dialog', { name: m.career.tierOf('II', NAME) });
 		await expect.element(tier).toHaveTextContent(m.career.tierDate('II', '2 października 2026'));
-		await expect.element(tier).toHaveTextContent(m.career.curiosities.collection[1]);
+		await expect
+			.element(tier)
+			.toHaveTextContent(sampleExhibitTexts('collection').curiosities[1].text);
 		await expect
 			.element(tier.getByRole('link', { name: m.career.source }))
-			.toHaveAttribute(
-				'href',
-				'https://www.visitmuve.it/en/galleria-delle-opere/tintoretto-paradise/'
-			);
+			.toHaveAttribute('href', 'https://example.org/collection/2');
 	});
 
 	it('shows only one tier at a time', async () => {
@@ -74,7 +75,7 @@ describe('TierLamps', () => {
 	});
 
 	it('gives only the date of a tier without a curiosity', async () => {
-		renderLamps([unlocked(1), unlocked(2), unlocked(3)], 'unknown');
+		renderLamps([unlocked(1), unlocked(2), unlocked(3)], 2);
 
 		await page.getByRole('button', { name: m.career.tierOf('III', NAME) }).click();
 
@@ -92,7 +93,7 @@ describe('TierLamps', () => {
 	});
 
 	it('leaves the lamp of a new tier without a curiosity plain', async () => {
-		renderLamps([unlocked(1, false)], 'unknown');
+		renderLamps([unlocked(1, false)], 0);
 
 		expect(shade('I')).toBe(gold());
 	});

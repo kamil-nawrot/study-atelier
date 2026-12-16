@@ -1,18 +1,24 @@
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
+import type { ExhibitTexts } from '#lib/career/types/exhibit-texts.ts';
 import type { ExhibitProgress } from '#lib/career/types/exhibit-progress.ts';
 import type { Metal } from '#lib/career/types/metal.ts';
 import type { UnlockedTier } from '#lib/career/types/unlocked-tier.ts';
 
 const METALS: readonly Metal[] = ['bronze', 'silver', 'gold'];
 
-export function withTiers(progress: ExhibitProgress[], tiers: UnlockedTier[]): Exhibit[] {
+export function withTiers(
+	progress: ExhibitProgress[],
+	tiers: UnlockedTier[],
+	texts: Record<string, ExhibitTexts>
+): Exhibit[] {
 	return progress.map(({ exhibit, room, hidden, value, thresholds }) => ({
 		code: exhibit,
 		room,
 		hidden,
 		value,
 		thresholds,
-		tiers: tiers.filter((tier) => tier.exhibit === exhibit)
+		tiers: tiers.filter((tier) => tier.exhibit === exhibit),
+		texts: texts[exhibit] ?? { name: exhibit, about: '', curiosities: [] }
 	}));
 }
 
