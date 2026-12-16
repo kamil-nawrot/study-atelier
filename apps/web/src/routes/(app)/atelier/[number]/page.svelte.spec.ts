@@ -141,7 +141,7 @@ describe('artwork page', () => {
 			.toHaveTextContent('Girl with a Pearl Earring');
 		await expect.element(page.getByText('#0042', { exact: true })).toBeVisible();
 		await expect.element(page.getByText('Johannes Vermeer', { exact: true })).toBeVisible();
-		await expect.element(page.getByText('ok. 1665', { exact: true })).toBeVisible();
+		await expect.element(page.getByText(/ok\. 1665$/)).toBeVisible();
 		await expect.element(page.getByText(m.artworkTypes.painting)).toBeVisible();
 		await expect.element(details(m.eras.early_modern.name)).toBeVisible();
 		await expect.element(details('Baroque')).toBeVisible();
@@ -312,13 +312,13 @@ describe('artwork page', () => {
 	it('writes years before the common era', async () => {
 		renderPage({ artwork: artwork({ yearTo: 150, toBeforeCommonEra: true }) });
 
-		await expect.element(page.getByText('ok. 150 p.n.e.', { exact: true })).toBeVisible();
+		await expect.element(page.getByText(/ok\. 150 p\.n\.e\.$/)).toBeVisible();
 	});
 
 	it('writes a year span', async () => {
 		renderPage({ artwork: artwork({ yearFrom: 1503, yearTo: 1519 }) });
 
-		await expect.element(page.getByText('ok. 1503–1519', { exact: true })).toBeVisible();
+		await expect.element(page.getByText(/ok\. 1503–1519$/)).toBeVisible();
 	});
 
 	it('shows the credit of a Commons image', async () => {

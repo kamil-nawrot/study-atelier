@@ -100,14 +100,14 @@ describe('timeline page', () => {
 			testArtwork(3, 'Mona Lisa', { yearTo: 1519 })
 		]);
 
-		await expectEra('Starożytność');
+		await expectEra('starożytność');
 	});
 
 	it('opens the era looked at last on the device', async () => {
 		localStorage.setItem(ERA_KEY, 'modern');
 		renderTimeline([testArtwork(1, 'Mona Lisa', { yearTo: 1519 })]);
 
-		await expectEra('Nowoczesność');
+		await expectEra('nowoczesność');
 	});
 
 	it('shows the whole era at the era step and the centuries it covers', async () => {
@@ -152,9 +152,9 @@ describe('timeline page', () => {
 	it('opens the next era and remembers it', async () => {
 		renderTimeline([testArtwork(1, 'Mona Lisa', { yearTo: 1519 })]);
 
-		await page.getByRole('button', { name: m.timeline.next('Nowoczesność') }).click();
+		await page.getByRole('button', { name: m.timeline.next('nowoczesność') }).click();
 
-		await expectEra('Nowoczesność');
+		await expectEra('nowoczesność');
 		expect(localStorage.getItem(ERA_KEY)).toBe('modern');
 	});
 
@@ -164,14 +164,14 @@ describe('timeline page', () => {
 		await press(
 			page
 				.getByRole('navigation', { name: m.timeline.strip })
-				.getByRole('button', { name: 'Prehistoria' })
+				.getByRole('button', { name: 'prehistoria' })
 		);
-		await expectEra('Prehistoria');
+		await expectEra('prehistoria');
 		await expect.element(page.getByRole('button', { name: '10 tysiącleci' })).toBeVisible();
 
 		const strip = page.getByRole('navigation', { name: m.timeline.strip });
-		(strip.getByRole('button', { name: 'Współczesność' }).element() as HTMLButtonElement).click();
-		await expectEra('Współczesność');
+		(strip.getByRole('button', { name: 'współczesność' }).element() as HTMLButtonElement).click();
+		await expectEra('współczesność');
 	});
 
 	it('shows a dot for every dated artwork of the era and none for the others', async () => {
@@ -512,7 +512,7 @@ describe('timeline page', () => {
 		};
 		renderTimeline([testArtwork(1, 'Mona Lisa', { yearTo: 1519 })]);
 
-		await expectEra('Nowoczesność');
+		await expectEra('nowoczesność');
 		await expect.element(page.getByText(m.timeline.saved('Wojny napoleońskie'))).toBeVisible();
 		await expect
 			.element(page.getByRole('button', { name: 'Pokolenie', exact: true }))
@@ -578,15 +578,15 @@ describe('timeline page', () => {
 		renderTimeline();
 
 		const strip = page.getByRole('navigation', { name: m.timeline.strip });
-		const current = strip.getByRole('button', { name: 'Nowożytność' });
-		await expect.element(current).toHaveTextContent('Nowożytność');
+		const current = strip.getByRole('button', { name: 'nowożytność' });
+		await expect.element(current).toHaveTextContent('nowożytność');
 		const widths = strip
 			.getByRole('button')
 			.elements()
 			.map((segment) => segment.getBoundingClientRect().width);
 		expect(current.element().getBoundingClientRect().width).toBe(Math.max(...widths));
 		await expect
-			.element(page.getByRole('button', { name: m.timeline.next('Nowoczesność') }))
+			.element(page.getByRole('button', { name: m.timeline.next('nowoczesność') }))
 			.not.toBeInTheDocument();
 	});
 
@@ -608,7 +608,7 @@ describe('timeline page', () => {
 		renderTimeline();
 
 		await expect
-			.element(page.getByRole('paragraph').filter({ hasText: /^Nowożytność$/ }))
+			.element(page.getByRole('paragraph').filter({ hasText: /^nowożytność$/ }))
 			.not.toBeInTheDocument();
 		const strip = page.getByRole('navigation', { name: m.timeline.strip });
 		const current = strip.element().querySelector('[aria-current="true"]') as HTMLElement;
@@ -650,7 +650,7 @@ describe('timeline page', () => {
 			.element(page.getByRole('list', { name: m.atelier.filters.activeLabel }))
 			.toHaveTextContent(/Barok.*Tenebryzm/);
 
-		await press(page.getByRole('button', { name: m.timeline.next('Nowoczesność') }));
+		await press(page.getByRole('button', { name: m.timeline.next('nowoczesność') }));
 		await expect.element(page.getByText(m.timeline.lane('Barok', 0))).not.toBeInTheDocument();
 		await expect
 			.element(page.getByRole('list', { name: m.atelier.filters.activeLabel }))
@@ -736,7 +736,7 @@ describe('timeline page', () => {
 			testArtwork(1, 'Malowidła z Sulawesi', { yearTo: -43500, date: '43500 p.n.e.' })
 		]);
 
-		await expectEra('Prehistoria');
+		await expectEra('prehistoria');
 		await expect
 			.element(page.getByRole('button', { name: 'Malowidła z Sulawesi, 43500 p.n.e.' }))
 			.toBeInTheDocument();
@@ -803,7 +803,7 @@ describe('timeline page', () => {
 		await render(TimelinePage, { data, params: {} });
 		registered().restore(saved);
 
-		await expectEra('Nowożytność');
+		await expectEra('nowożytność');
 		await expect.element(stage()).toHaveAttribute('aria-valuenow', '1690');
 		await expect
 			.element(page.getByRole('button', { name: 'Stulecie', exact: true }))
