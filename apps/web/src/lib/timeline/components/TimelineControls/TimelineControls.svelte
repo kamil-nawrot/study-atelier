@@ -5,7 +5,7 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Icon, ToggleTag } from '@study-atelier/ui';
-	import { ERA_CODES, eraTitle } from '#lib/catalogue/eras/eras.ts';
+	import { ERA_CODES, eraName } from '#lib/catalogue/eras/eras.ts';
 	import type { EraCode } from '#lib/catalogue/types/era-code.ts';
 	import { m } from '#lib/i18n/i18n.ts';
 	import type { StepKey } from '#lib/timeline/types/step-key.ts';
@@ -35,12 +35,12 @@
 		{#if previous}
 			<button
 				class="quiet"
-				aria-label={m.timeline.previous(eraTitle(previous))}
+				aria-label={m.timeline.previous(eraName(previous))}
 				onclick={() => onera(previous)}
 				type="button"
 			>
 				<Icon icon={ArrowLeft} size="sm" />
-				{eraTitle(previous)}
+				{eraName(previous)}
 			</button>
 		{/if}
 	</div>
@@ -73,11 +73,11 @@
 		{#if next}
 			<button
 				class="quiet"
-				aria-label={m.timeline.next(eraTitle(next))}
+				aria-label={m.timeline.next(eraName(next))}
 				onclick={() => onera(next)}
 				type="button"
 			>
-				{eraTitle(next)}
+				{eraName(next)}
 				<Icon icon={ArrowRight} size="sm" />
 			</button>
 		{/if}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Icon } from '@study-atelier/ui';
-	import { eraIcon, eraTitle } from '#lib/catalogue/eras/eras.ts';
+	import { eraIcon, eraName } from '#lib/catalogue/eras/eras.ts';
 	import type { EraCode } from '#lib/catalogue/types/era-code.ts';
 	import { m } from '#lib/i18n/i18n.ts';
 	import type { Era } from '#lib/timeline/types/era.ts';
@@ -32,7 +32,7 @@
 	);
 
 	function showsName(code: EraCode): boolean {
-		return size >= ICON_ROOM + eraTitle(code).length * NAME_ROOM;
+		return size >= ICON_ROOM + eraName(code).length * NAME_ROOM;
 	}
 </script>
 
@@ -47,13 +47,13 @@
 			class="segment"
 			class:current={era.code === current}
 			aria-current={era.code === current ? 'true' : undefined}
-			aria-label={eraTitle(era.code)}
+			aria-label={eraName(era.code)}
 			onclick={() => onselect(era.code)}
 			type="button"
 		>
 			<Icon icon={eraIcon(era.code)} size="sm" />
 			{#if showsName(era.code) || (phone.current && era.code === current)}
-				<span class="name" aria-hidden="true">{eraTitle(era.code)}</span>
+				<span class="name" aria-hidden="true">{eraName(era.code)}</span>
 			{/if}
 		</button>
 	{/each}
