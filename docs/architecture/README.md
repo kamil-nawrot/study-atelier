@@ -166,6 +166,7 @@ sequenceDiagram
     C->>A: /auth/v1/oauth/token
     C->>W: POST /mcp with the access token
     W->>A: GET /auth/v1/user
+    W->>D: is_admin() as the user
     W->>D: read as the user, under RLS
     W-->>C: MCP result
 ```
@@ -174,7 +175,8 @@ sequenceDiagram
 2. The metadata names `<origin>/mcp` as the resource and `<SUPABASE_URL>/auth/v1` as the only authorization server (`#lib/mcp/protected-resource/protected-resource.ts`). claude.ai reads the authorization server metadata from Supabase, registers itself as a client and signs in with PKCE.
 3. Supabase sends the browser to the app's consent page `/oauth/consent?authorization_id=…` (`ConsentView` in `#lib/mcp`). A signed-out user goes to `/sign-in?authorization_id=…` first and comes back after signing in. A request the user has already approved returns to claude.ai at once; otherwise the page names the client, the account and the host it returns to, and "Zezwól" or "Odmów" sends the decision to Supabase and follows the returned URL.
 4. With the access token, each MCP request is checked with `GET /auth/v1/user` (`#lib/mcp/token-verifier/token-verifier.ts`), and a new MCP server answers it statelessly. A tool reads PostgREST with the same token, so RLS applies as for the user in the app; the secret key is never used.
-5. Tools: `list_exhibits` lists the code, room, position and `hidden` flag of each exhibit (`#lib/mcp/exhibits-data/exhibits-data.ts`). The admin check (`is_admin()`, ATL-886) is not built yet: any signed-in user of the environment passes, so the OAuth server stays off in production until it is.
+5. Only admins use `/mcp`: after the token check, `is_admin()` is called with the same token under RLS (`#lib/mcp/admin-data/admin-data.ts`). A valid token of a user who is not an admin gets `403`; a failed check, `500`.
+6. Tools: `list_exhibits` lists the code, the published name, the room, the position and the `hidden` flag of each exhibit (`#lib/mcp/exhibits-data/exhibits-data.ts`).
 
 ## 7. Deployment view
 

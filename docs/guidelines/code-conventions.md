@@ -94,7 +94,7 @@ The modules:
 | `auth`              | Sign-in, sign-up and the account                                                                                                                                                                   |
 | `feedback`          | The feedback form                                                                                                                                                                                  |
 | `data-transfer`     | Export and import of the atelier                                                                                                                                                                   |
-| `mcp`               | The MCP endpoint for Claude: token check, tools, protected resource metadata and the OAuth consent page                                                                                            |
+| `mcp`               | The MCP endpoint for Claude: token and admin check, tools, protected resource metadata and the OAuth consent page                                                                                  |
 | `legal`             | The terms and the privacy policy                                                                                                                                                                   |
 | `assets`            | Static files the app serves: the icons                                                                                                                                                             |
 

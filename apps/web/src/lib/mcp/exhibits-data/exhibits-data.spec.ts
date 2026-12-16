@@ -17,18 +17,30 @@ function stubRest(body: unknown, status = 200): ReturnType<typeof vi.fn> {
 describe('listExhibits', () => {
 	afterEach(() => vi.unstubAllGlobals());
 
-	it('reads the exhibits as the signed-in user', async () => {
+	it('reads the exhibits with their published names as the signed-in user', async () => {
 		const fetchSpy = stubRest([
-			{ code: 'eras', room_code: 'era_enfilade', position: 1, hidden: false }
+			{
+				code: 'eras',
+				room_code: 'era_enfilade',
+				position: 1,
+				hidden: false,
+				exhibit_texts: [{ name: 'Epoki' }]
+			},
+			{ code: 'new', room_code: 'era_enfilade', position: 2, hidden: true, exhibit_texts: [] }
 		]);
 
 		const result = await listExhibits('user-token', config);
 
 		expect(result).toEqual({
-			exhibits: [{ code: 'eras', room: 'era_enfilade', position: 1, hidden: false }]
+			exhibits: [
+				{ code: 'eras', name: 'Epoki', room: 'era_enfilade', position: 1, hidden: false },
+				{ code: 'new', name: null, room: 'era_enfilade', position: 2, hidden: true }
+			]
 		});
 		const [url, init] = fetchSpy.mock.calls[0] as [URL | string, RequestInit];
-		expect(String(url)).toContain('/rest/v1/exhibits?select=code%2Croom_code%2Cposition%2Chidden');
+		const params = new URL(String(url)).searchParams;
+		expect(params.get('select')).toBe('code,room_code,position,hidden,exhibit_texts(name)');
+		expect(params.get('exhibit_texts.version')).toBe('eq.published');
 		expect(new Headers(init.headers).get('authorization')).toBe('Bearer user-token');
 	});
 

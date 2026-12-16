@@ -17,16 +17,23 @@ function rpc(body: unknown, headers: Record<string, string> = {}): Request {
 	});
 }
 
-function stubSupabase(exhibits: Response): void {
+function json(body: unknown, status = 200): Response {
+	return new Response(JSON.stringify(body), {
+		status,
+		headers: { 'content-type': 'application/json' }
+	});
+}
+
+function stubSupabase(exhibits: Response, admin: Response = json(true)): void {
 	vi.stubGlobal(
 		'fetch',
-		vi
-			.fn()
-			.mockImplementation((input: URL | string) =>
-				Promise.resolve(
-					String(input).includes('/auth/v1/user') ? new Response('{}', { status: 200 }) : exhibits
-				)
-			)
+		vi.fn().mockImplementation((input: URL | string) => {
+			const url = String(input);
+			if (url.includes('/auth/v1/user'))
+				return Promise.resolve(new Response('{}', { status: 200 }));
+			if (url.includes('/rest/v1/rpc/is_admin')) return Promise.resolve(admin);
+			return Promise.resolve(exhibits);
+		})
 	);
 }
 
@@ -63,7 +70,31 @@ describe('serveMcp', () => {
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
-	it('lists the exhibits tool to a signed-in user', async () => {
+	it('refuses a signed-in user who is not an admin', async () => {
+		stubSupabase(new Response('[]'), json(false));
+
+		const response = await serveMcp(callTool(), config);
+
+		expect(response.status).toBe(403);
+		expect(await response.json()).toEqual({
+			error: 'access_denied',
+			error_description: 'Only admins can use this server'
+		});
+		const urls = vi.mocked(fetch).mock.calls.map(([input]) => String(input));
+		expect(urls.some((url) => url.includes('/rest/v1/rpc/is_admin'))).toBe(true);
+		expect(urls.some((url) => url.includes('/rest/v1/exhibits'))).toBe(false);
+	});
+
+	it('fails when the admin check cannot be made', async () => {
+		stubSupabase(new Response('[]'), json({ message: 'boom' }, 500));
+
+		const response = await serveMcp(callTool(), config);
+
+		expect(response.status).toBe(500);
+		expect(await response.json()).toMatchObject({ error: 'server_error' });
+	});
+
+	it('lists the exhibits tool to a signed-in admin', async () => {
 		stubSupabase(new Response('[]'));
 
 		const response = await serveMcp(
@@ -77,10 +108,18 @@ describe('serveMcp', () => {
 		});
 	});
 
-	it('returns the exhibits read with the token of the user', async () => {
+	it('returns the exhibits read with the token of the admin', async () => {
 		stubSupabase(
 			new Response(
-				JSON.stringify([{ code: 'eras', room_code: 'era_enfilade', position: 1, hidden: false }]),
+				JSON.stringify([
+					{
+						code: 'eras',
+						room_code: 'era_enfilade',
+						position: 1,
+						hidden: false,
+						exhibit_texts: [{ name: 'Epoki' }]
+					}
+				]),
 				{
 					headers: { 'content-type': 'application/json' }
 				}
@@ -92,7 +131,7 @@ describe('serveMcp', () => {
 		}[];
 
 		expect(JSON.parse(content[0].text)).toEqual([
-			{ code: 'eras', room: 'era_enfilade', position: 1, hidden: false }
+			{ code: 'eras', name: 'Epoki', room: 'era_enfilade', position: 1, hidden: false }
 		]);
 	});
 

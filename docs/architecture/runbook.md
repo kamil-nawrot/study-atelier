@@ -62,7 +62,7 @@ A limit that comes close is a reason to open an issue before it is reached, not 
 
 ## MCP connector in claude.ai
 
-The MCP endpoint `/mcp` lets Claude in claude.ai work on curated content ([MCP endpoint](README.md#mcp-endpoint)). Supabase Auth of each environment is its OAuth server; nothing of it is applied by CI, so each Supabase project is set up by hand. Until the admin check of ATL-886 is built, any signed-in user of an environment could connect, so set up only `develop`.
+The MCP endpoint `/mcp` lets Claude in claude.ai work on curated content ([MCP endpoint](README.md#mcp-endpoint)). Supabase Auth of each environment is its OAuth server; nothing of it is applied by CI, so each Supabase project is set up by hand. Only admins, the users listed in `admins`, can use `/mcp`; any other signed-in user can sign in to the connector but gets `403` from the endpoint. Add the user to `admins` of the environment before connecting.
 
 ### Turning on the OAuth server in a Supabase project
 
@@ -76,7 +76,7 @@ The MCP endpoint `/mcp` lets Claude in claude.ai work on curated content ([MCP e
 
 1. claude.ai, Settings (or Customize), Connectors: Add, Add custom connector. Name `Study Atelier DEV`, URL `https://develop.study-atelier.pages.dev/mcp`, no client id or secret (claude.ai registers itself).
 2. Connect: claude.ai opens the sign-in of Supabase, which sends the browser to `/oauth/consent` of the app. Sign in there if asked, check that the page names the client and returns to `claude.ai`, and choose "Zezwól". claude.ai's callback is `https://claude.ai/api/mcp/auth_callback`; dynamic registration gives it to Supabase by itself.
-3. In a chat with the connector on, ask for the list of exhibits: Claude calls `list_exhibits` and gets the codes, rooms and positions.
+3. In a chat with the connector on, ask for the list of exhibits: Claude calls `list_exhibits` and gets the codes, names, rooms and positions. A user who is not an admin gets an error instead (`403` from `/mcp`).
 4. When the connection fails, claude.ai shows an `ofid_…` reference in the address; note it with the time. Supabase, Logs Explorer, `auth_logs` shows the registration, authorization and token requests; Cloudflare, Workers & Pages, `study-atelier`, the deployment's real-time logs show the requests to `/mcp`.
 
 ### Taking access back
