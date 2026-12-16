@@ -171,7 +171,7 @@
 			/>
 		</div>
 		<div class="inputs">
-			<form class="name" onsubmit={saveName}>
+			<form class="name" class:changed={nameChanged} onsubmit={saveName}>
 				<TextField
 					autocomplete="given-name"
 					error={nameError}
@@ -220,9 +220,12 @@
 
 	.name {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: end;
 		gap: var(--spacing-2);
+	}
+
+	.name.changed {
+		grid-template-columns: minmax(0, 1fr) auto;
 	}
 
 	.inputs {

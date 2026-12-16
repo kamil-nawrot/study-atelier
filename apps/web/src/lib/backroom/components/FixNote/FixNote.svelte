@@ -51,31 +51,33 @@
 		{#if missing}
 			<p class="note">
 				<Icon icon={Flag} size="sm" />
-				<span class="text">{missing}</span>
+				<span class="body"><span class="text">{missing}</span></span>
 			</p>
 		{/if}
 		{#each notes as note (note.id)}
 			<div class="note" class:fixed={note.fixed} data-note={note.id}>
 				<Icon icon={note.fixed ? Check : Flag} size="sm" />
-				<span class="text">{note.fixed ? m.backroom.markedFixed : note.text}</span>
-				{#if note.fixed}
-					<TextButton
-						disabled={flags?.busy === note.id}
-						onclick={() => flags && act(note.id, (id) => flags.undo(id))}
-					>
-						{m.backroom.undo}
-					</TextButton>
-				{:else}
-					<TextButton
-						disabled={flags?.busy === note.id}
-						onclick={() => flags && act(note.id, (id) => flags.markFixed(id))}
-					>
-						{m.backroom.markFixed}
-					</TextButton>
-				{/if}
-				{#if flags?.failed?.id === note.id}
-					<span class="error" role="alert">{flags.failed.text}</span>
-				{/if}
+				<span class="body">
+					<span class="text">{note.fixed ? m.backroom.markedFixed : note.text}</span>
+					{#if note.fixed}
+						<TextButton
+							disabled={flags?.busy === note.id}
+							onclick={() => flags && act(note.id, (id) => flags.undo(id))}
+						>
+							{m.backroom.undo}
+						</TextButton>
+					{:else}
+						<TextButton
+							disabled={flags?.busy === note.id}
+							onclick={() => flags && act(note.id, (id) => flags.markFixed(id))}
+						>
+							{m.backroom.markFixed}
+						</TextButton>
+					{/if}
+					{#if flags?.failed?.id === note.id}
+						<span class="error" role="alert">{flags.failed.text}</span>
+					{/if}
+				</span>
 			</div>
 		{/each}
 	</div>
@@ -90,9 +92,8 @@
 
 	.note {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-2) var(--spacing-3);
+		align-items: flex-start;
+		gap: var(--spacing-3);
 		margin: 0;
 		padding: var(--spacing-2) var(--spacing-3);
 		border-left: var(--border-width-button) solid var(--color-highlight);
@@ -114,6 +115,15 @@
 
 	.note.fixed > :global(svg) {
 		color: var(--color-fg-muted);
+	}
+
+	.body {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-2) var(--spacing-3);
+		min-width: 0;
 	}
 
 	.text {
