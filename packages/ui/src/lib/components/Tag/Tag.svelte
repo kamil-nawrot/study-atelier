@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import X from '@lucide/svelte/icons/x';
+	import Icon from '../Icon/Icon.svelte';
 	import { uiMessages } from '../../messages/messages';
 
 	type Props = {
@@ -17,7 +19,7 @@
 	}: Props = $props();
 </script>
 
-<span class="tag">
+<span class="tag" class:removable={onremove !== undefined}>
 	<span class="label">{@render children()}</span>
 	{#if onremove}
 		<button
@@ -25,8 +27,11 @@
 			aria-label={removeLabel}
 			disabled={removeDisabled}
 			onclick={onremove}
-			type="button">×</button
+			title={removeLabel}
+			type="button"
 		>
+			<Icon icon={X} size="sm" />
+		</button>
 	{/if}
 </span>
 
@@ -46,13 +51,19 @@
 		max-width: 100%;
 	}
 
+	.tag.removable {
+		padding: 0 0 0 var(--spacing-2);
+		border: var(--border-width-hairline) solid var(--color-fg-muted);
+		line-height: var(--line-height-sm);
+	}
+
 	.remove {
-		padding: 0;
+		display: grid;
+		place-content: center;
+		padding: var(--spacing-1);
 		border: none;
 		background: none;
 		color: var(--color-fg-muted);
-		font: inherit;
-		line-height: 1;
 		cursor: pointer;
 	}
 

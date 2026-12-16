@@ -28,26 +28,22 @@
 		position: absolute;
 		z-index: 3;
 		display: flex;
-	}
-
-	.stage,
-	.mat {
-		top: var(--spacing-2);
-		left: var(--spacing-2);
 		color: var(--color-stage-fg);
 	}
 
-	.mat {
-		isolation: isolate;
+	.stage {
+		top: var(--spacing-2);
+		left: var(--spacing-2);
 	}
 
-	.mat::before {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: color-mix(in srgb, var(--color-stage-bg) 60%, transparent);
+	.mat {
+		top: var(--spacing-1);
+		left: var(--spacing-1);
+	}
+
+	.mat .icon :global(svg) {
 		clip-path: circle(50%);
-		content: '';
+		background: color-mix(in srgb, var(--color-stage-bg) 60%, transparent);
 	}
 
 	.icon {

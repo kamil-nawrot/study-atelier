@@ -282,6 +282,7 @@
 	header {
 		display: grid;
 		gap: var(--spacing-1);
+		padding-inline: var(--spacing-6);
 	}
 
 	.title {

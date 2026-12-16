@@ -1020,7 +1020,7 @@ export const EXHIBITIONS = [
 		[1, 3, 9]
 	),
 	exhibition(2, 'Portrety kobiet', [textBlock('Notatki w przygotowaniu.')], [9]),
-	exhibition(3, '', [], []),
+	exhibition(3, 'Pejzaż włoski', [], []),
 	exhibition(5, 'Martwa natura w Niderlandach', [textBlock('Szkic wystawy.')], [7]),
 	exhibition(
 		6,

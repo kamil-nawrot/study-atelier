@@ -1417,7 +1417,7 @@ export const pl = {
 		form: {
 			newTitle: 'Nowe pole',
 			editTitle: (name: string): string => `Edytuj pole „${name}”`,
-			description: 'Opis (opcjonalnie)',
+			description: 'Opis',
 			descriptionHint:
 				'Wyjaśnienie, które może w przyszłości pomóc zdecydować, co wpisywać w tym polu.',
 			kind: 'Rodzaj',

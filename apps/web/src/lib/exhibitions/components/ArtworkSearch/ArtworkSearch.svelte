@@ -91,7 +91,7 @@
 						<NoImage />
 					{/if}
 				</span>
-				<span class="title">{artwork.title}</span>
+				<cite class="artwork-title title">{artwork.title}</cite>
 			</button>
 		</li>
 	{/each}

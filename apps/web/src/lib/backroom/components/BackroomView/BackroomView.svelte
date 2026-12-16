@@ -125,6 +125,8 @@
 			<ListTools searchLabel={m.backroom.search} sortLabel="" bind:query>
 				{#snippet actions()}
 					<Button
+						aria-label={m.backroom.fixAll}
+						compact
 						href={(visible[0] ?? shown[0]).entry.path as ResolvedPathname}
 						icon={ListChecks}
 						onclick={() => fix(0, true)}

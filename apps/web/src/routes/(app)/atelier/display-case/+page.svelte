@@ -55,6 +55,12 @@
 		border-bottom: var(--border-width-hairline) solid var(--color-line);
 	}
 
+	@media (max-width: 767.98px) {
+		.lead {
+			display: none;
+		}
+	}
+
 	@media (min-width: 768px) {
 		.intro {
 			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
