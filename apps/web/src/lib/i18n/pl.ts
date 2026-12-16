@@ -1927,246 +1927,6 @@ export const pl = {
 		newRank: 'nowy stopień',
 		newCuriosity: 'nowa ciekawostka',
 		source: 'Źródło',
-		curiosities: {
-			collection: [
-				'Muzeum Ashmolean w Oksfordzie otworzyło się w 1683 roku i od początku wpuszczało zwiedzających spoza uniwersytetu. Uchodzi za jedno z pierwszych publicznych muzeów na świecie.',
-				'„Raj” Tintoretta w Pałacu Dożów w Wenecji ma około 24,5 na 7,6 metra i uważa się go za jeden z największych obrazów na płótnie. Tintoretto malował go w latach 1588–1592 razem z synem Domenikiem i warsztatem.',
-				'Anna Maria Luisa, ostatnia z Medyceuszy, rodu wielkich książąt Toskanii, w „Pakcie rodzinnym” z 1737 roku zapisała zbiory rodu Florencji – pod warunkiem, że nigdy jej nie opuszczą i będą służyć publiczności. W 1769 roku Galerię Uffizi otwarto jako muzeum w dzisiejszym rozumieniu.',
-				'Londyński lekarz Hans Sloane zgromadził jedną z największych prywatnych kolekcji roślin, zwierząt, starożytności i monet, którą zapisał narodowi brytyjskiemu w zamian za 20 000 funtów dla spadkobierców. W roku jego śmierci, 1753, założono British Museum, częściowo po to, żeby ją pomieścić.',
-				'Muzea Kapitolińskie w Rzymie liczą swoje dzieje od 1471 roku, gdy papież Sykstus IV podarował mieszkańcom miasta grupę posągów z brązu. To jedne z najstarszych publicznych muzeów na świecie.',
-				'Prado otwarto w Madrycie 19 listopada 1819 roku jako Królewskie Muzeum Malarstwa i Rzeźby, z 311 obrazami. Dziś ma około 8000 obrazów, z których 1700 wisi w budynku Villanuevy.',
-				'Panel „Sprawiedliwi sędziowie” z XV-wiecznego Ołtarza Gandawskiego braci van Eyck skradziono z katedry św. Bawona w nocy 10 kwietnia 1934 roku i nigdy go nie odnaleziono. W ołtarzu jest dziś kopia, a śledztwo wciąż trwa.',
-				"„Salvator Mundi” przypisywany Leonardowi da Vinci sprzedano w 1958 roku za 45 funtów jako kopię. W 2017 roku w domu aukcyjnym Christie's w Nowym Jorku osiągnął 450,3 miliona dolarów, najwyższą cenę zapłaconą za obraz.",
-				'Największą kradzież dzieł sztuki w historii popełniono 18 marca 1990 roku w Muzeum Isabelli Stewart Gardner w Bostonie: dwaj mężczyźni przebrani za policjantów wynieśli 13 dzieł, wartych dziś ponad 500 milionów dolarów. Puste ramy wciąż wiszą w muzeum.'
-			],
-			eras: [
-				'Antyczne miasto Herkulanum, ukryte pod około 20 metrami materiału wulkanicznego, zaczęto systematycznie badać w 1738 roku na polecenie króla Neapolu Karola Burbona. Żeby dotrzeć do jego ulic, kopano szyby i tunele.',
-				'Gdy w styczniu 1506 roku w winnicy na rzymskim Eskwilinie odkopano marmurową grupę – mężczyznę z dwoma synami w splotach węży morskich – papież Juliusz II wysłał tam Michała Anioła i Giuliana da Sangallo. Sangallo miał od razu rozpoznać „Laokoona”, znanego dotąd tylko z opisu Pliniusza Starszego w I-wiecznej „Historii naturalnej”.',
-				'Jaskinię Lascaux w Dordonii, z około 600 prehistorycznymi malowidłami, odkrył w 1940 roku 18-letni Marcel Ravidat, którego pies Robot natrafił na dziurę pod wywróconym drzewem. Dwutlenek węgla, ciepło i wilgoć od zwiedzających uszkodziły malowidła, więc w 1963 roku jaskinię zamknięto, a od lat 80. ogląda się jej repliki.',
-				'Malowane bizony na sklepieniu jaskini Altamira zauważyła w 1879 roku córka badacza Marcelina Sanza de Sautuoli. Większość uczonych odrzuciła ich prehistoryczny wiek, który uznano dopiero w 1902 roku.',
-				"Terakotową armię, pochowaną przy grobowcu pierwszego cesarza Chin, odkryto w 1974 roku pod Xi'an i odkopano z niej już ponad 1500 figur naturalnej wielkości. Wojownicy byli pierwotnie malowani, ale po wydobyciu z ziemi farba znikała nieraz w ciągu kilku minut."
-			],
-			memory: [
-				'Cyceron opisał legendę o greckim poecie Symonidesie, który wyszedł z sali bankietowej tuż przed zawaleniem się stropu. Ciał gości nie dało się rozpoznać, ale Symonides, idąc w myślach wzdłuż stołu, przypomniał sobie, kto gdzie siedział. Tak miała powstać metoda loci: zapamiętywanie rzeczy przez rozmieszczanie ich obrazów w wyobrażonych miejscach.',
-				'Włoski jezuita Matteo Ricci, słynący z niezwykłej pamięci, napisał w 1596 roku „Zachodnią metodę pamięci”, żeby pomóc Chińczykom w nauce do egzaminów urzędniczych. Metoda polegała na rozmieszczaniu obrazów w wyobrażonych budowlach, a jako obrazy Ricci wybrał chińskie znaki.',
-				'Malarz James Whistler długo przyglądał się nocą Tamizie w Londynie, a potem odwracał się plecami i recytował szczegóły widoku towarzyszowi, który poprawiał jego pomyłki. Swoje „Nokturny”, prawie abstrakcyjne obrazy nocnej rzeki, malował dopiero następnego dnia w pracowni z tego, co zostało mu w pamięci.',
-				'Uczony Aby Warburg od 1924 roku rozkładał na 63 drewnianych tablicach obciągniętych czarnym płótnem 971 reprodukcji dzieł, zestawiając obok siebie obrazy z różnych epok. Chciał pokazać, jak motywy ze starożytności powracają w późniejszej sztuce. Atlasu „Mnemosyne” nie skończył przed śmiercią w 1929 roku, a z tablic zostały tylko czarno-białe fotografie.',
-				'Malarz samouk Franco Magnani wyjechał z toskańskiego Pontito w 1958 roku, mając 24 lata. Później namalował ponad 100 widoków rodzinnej wsi, wszystkie wyłącznie z pamięci.',
-				'Artysta Stephen Wiltshire, u którego w dzieciństwie zdiagnozowano autyzm, po 20 minutach lotu helikopterem nad Nowym Jorkiem narysował panoramę miasta na płótnie długim na około 6 metrów. Nie korzystał przy tym ze zdjęć, tylko z pamięci.',
-				'Wenecki malarz Bernardo Bellotto, zwany Canalettem, namalował dla króla Stanisława Augusta widoki Warszawy, które po 1945 roku posłużyły do odbudowy miasta – razem z tym, co dodał od siebie. Jaszczurki i goryl jedzący banana na dachu Pałacu Branickich nigdy go nie zdobiły, a stoją tam dziś, bo namalował je Bellotto.'
-			],
-			bullseye: [
-				'Na autoportrecie z 1500 roku, który wisi w monachijskiej Alte Pinakothek, Albrecht Dürer umieścił łaciński napis: „Ja, Albrecht Dürer z Norymbergi, przedstawiłem się we właściwych barwach w wieku 28 lat”.',
-				'„Pejzaż” z Gabinetu Rysunków i Rycin Galerii Uffizi, datowany na 5 sierpnia 1473 roku, to pierwsze pewnie datowane dzieło Leonarda da Vinci. Artysta, urodzony w 1452 roku w Vinci, miał wtedy niewiele ponad 20 lat.',
-				'Szwajcarski specjalista od barw Johann Jacob Diesbach uzyskał w Berlinie błękit pruski przypadkiem: próbował zrobić czerwony lak, a wyszedł mu głęboki błękit. Kronika z epoki podaje 1706 jako rok wynalezienia barwnika, a już w 1709 roku Pieter van der Werff użył go w obrazie „Złożenie do grobu”.',
-				'Wolfgang Beltracchi przez 14 lat sprzedawał własne obrazy jako dzieła znanych artystów. Zdradził go „Czerwony obraz z końmi”, rzekomo Heinricha Campendonka z 1914 roku: biel tytanowa w jego farbie w 1914 roku jeszcze nie istniała.',
-				'Mapa Winlandii, którą Uniwersytet Yale ogłosił w 1965 roku jako XV-wieczną, miała dowodzić, że wikingowie dotarli do Ameryki Północnej przed Kolumbem, ale okazała się fałszerstwem z XX wieku. Jej linie i napisy wykonano tuszem z anatazem, formą dwutlenku tytanu stosowaną dopiero od lat 20. XX wieku, choć pergamin pochodzi z lat około 1400–1460.',
-				'Obraz w stylu amerykańskiego malarstwa ludowego, podpisany „Sarah Honn” i datowany „5 maja 1866”, namalowano na XIX-wiecznym płótnie. Zdradził go olej w farbie: nadmiar izotopu węgla powstałego w wyniku prób jądrowych pokazał, że nasiona na ten olej zebrano w latach 1958–1961 albo 1983–1989. Fałszerz Robert Trotter przyznał, że namalował obraz w 1985 roku.'
-			],
-			regular: [
-				'Rzeźbiarz z Norymbergi Wit Stwosz pracował nad ołtarzem dla kościoła Mariackiego w Krakowie, jednym z największych gotyckich ołtarzy na świecie, od 1477 do 1489 roku. Ponad 200 figur wyrzeźbił w drewnie lipowym, konstrukcję zrobiono z dębu, a tło z modrzewia.',
-				"Malarz Jean-Auguste-Dominique Ingres pracował nad obrazem „Źródło” od 1820 do 1856 roku, czyli 36 lat, i skończył go, mając 76 lat. Dziś obraz wisi w Musée d'Orsay.",
-				'Lorenzo Ghiberti, jeden z najważniejszych artystów wczesnego renesansu, pracował ze swoim warsztatem nad pierwszymi brązowymi drzwiami florenckiego baptysterium ponad 20 lat, a nad kolejnymi 27 lat. Te drugie Michał Anioł uznał za godne, by być bramą raju, i tak się je dziś nazywa.',
-				'„Bramę piekieł” państwo francuskie zamówiło u Rodina w 1880 roku do muzeum, które nigdy nie powstało, bo w jego miejscu zaplanowano dworzec. Rodin pracował nad nią latami, ale w brązie odlano ją dopiero po jego śmierci.',
-				'Simon Rodia budował Wieże Watts w Los Angeles przez 33 lata, od 1921 do 1954 roku. Uchodzą za największą budowlę wzniesioną przez jedną osobę, a stalowe pręty łączył drutem i zaprawą, bez spawania.',
-				'Listonosz Ferdinand Cheval potknął się w 1879 roku o kamień dziwnego kształtu i zaczął zbierać kamienie na trasie z listami. Przez 33 lata zbudował z nich Pałac Idealny, a sam doliczył się 93 000 godzin pracy.',
-				'Budowę barcelońskiej Sagrada Família zaczęto w 1882 roku, a rok później przejął ją Antoni Gaudí, który od 1914 roku zajmował się już tylko nią, aż do śmierci w 1926 roku. Za jego życia ukończono jedną wieżę, a zewnętrzną część wieży Jezusa Chrystusa skończono dopiero w lutym 2026 roku.',
-				'Kamień węgielny pod katedrę w Kolonii położono w 1248 roku, a po 1520 roku budowa stanęła na ponad 300 lat. Wznowiono ją w XIX wieku i ukończono w 1880 roku, bardzo dokładnie trzymając się średniowiecznego planu fasady.'
-			],
-			back_from_storage: [
-				'Po kradzieży „Mony Lisy” w 1911 roku poeta Guillaume Apollinaire spędził tydzień w areszcie, bo policja powiązała go z egipskimi figurkami skradzionymi wcześniej z Luwru. Wskazał wtedy na swojego przyjaciela, Pabla Picassa, ale obaj byli niewinni: obraz ukradł pracownik Luwru Vincenzo Peruggia.'
-			],
-			chronicle: [
-				'Paryskie wystawy żyjących artystów nazwano Salonami od sali Luwru, w której je urządzano, czyli Salon Carré. Mimo nazwy sala jest prostokątna, a „carré” oznacza tu tylko, że ma proste kąty.',
-				'Luwr otwarto jako muzeum 10 sierpnia 1793 roku. W tygodniu wpuszczano do niego artystów, którzy przychodzili tam się uczyć, a zwykła publiczność mogła wejść tylko w niedzielę.',
-				'Wystawa Vermeera w Rijksmuseum w 2023 roku zebrała 28 z 37 jego dzieł, więcej niż kiedykolwiek wcześniej. Przez 16 tygodni obejrzało ją 650 000 osób ze 113 krajów, choć muzeum celowo ograniczało liczbę wejść.',
-				'Wystawę skarbów Tutanchamona w British Museum w 1972 roku obejrzało 1 694 117 osób. Kolejka ciągnęła się codziennie od sali na pierwszym piętrze przez całe muzeum aż na chodnik przed budynkiem.',
-				'W oczekiwaniu na wystawę Walentina Sierowa, rosyjskiego portrecisty artystów, arystokratów i carów, w moskiewskiej Galerii Tretiakowskiej w 2016 roku ludzie stali godzinami w kolejce na mrozie. Muzeum wydłużyło godziny otwarcia, w namiotach przy kolejce rozdawano kaszę gryczaną i herbatę, a wystawę obejrzało 440 000 osób.',
-				'Po kradzieży „Mony Lisy” w 1911 roku Luwr zostawił po niej puste miejsce na ścianie. Tłumy przychodziły oglądać samą pustą ścianę, a wśród nich był Franz Kafka ze swoim przyjacielem Maxem Brodem.'
-			],
-			grand_tour: [
-				'Muzeum Chichu na japońskiej wyspie Naoshima zbudowano niemal w całości pod ziemią. Pięć „Nenufarów” Moneta ogląda się tam wyłącznie w świetle dziennym.',
-				'Inhotim w brazylijskim stanie Minas Gerais to jedno z największych muzeów sztuki współczesnej pod gołym niebem. Pawilony i rzeźby stoją w ogrodzie botanicznym, a zwiedzający mogą chodzić po około 140 hektarach.',
-				'Muzeum Zeitz MOCAA w Kapsztadzie urządzono w silosie zbożowym z lat 20. XX wieku. Wycięte w jego środku atrium ma kształt wzorowany na pojedynczym ziarnie kukurydzy, a światło wpada przez rury o średnicy 5,5 metra.',
-				'Cisternerne we Frederiksbergu w Kopenhadze to podziemny zbiornik wody pitnej z lat 1856–1859, dziś przestrzeń sztuki. Co roku wystawę tworzy tam inny artysta albo architekt, a wilgotność wynosi stale prawie 100%.',
-				'Muzeum MONA w Hobart na Tasmanii wykuto w piaskowcowym klifie na nadrzecznej posiadłości Moorilla. Założył je kolekcjoner David Walsh, który majątek zbił na hazardzie.',
-				'Podwodne muzeum MUSA u wybrzeży Cancún i Isla Mujeres w Meksyku to ponad 500 rzeźb naturalnej wielkości na głębokości od 4 do 8 metrów. Rzeźby są sztuczną rafą i odciągają nurków od przeciążonej rafy naturalnej.'
-			],
-			seen_live: [
-				'Do „Mony Lisy” Leonardo wybrał dużą deskę, około 79 na 53 cm, żeby przedstawić modelkę w naturalnej wielkości. W 1956 roku rzucony w dzieło kamień rozbił chroniącą je szybę i lekko uszkodził lewy łokieć.',
-				'„Mleczarka” Vermeera z Rijksmuseum, obraz służącej nalewającej mleko, ma tylko 45,5 na 41 cm. Światło na przedmiotach Vermeer oddał na nim setkami drobnych kolorowych kropek.',
-				'Tkanina z Bayeux, XI-wieczna opowieść o podboju Anglii przez księcia Normandii w 1066 roku, ma prawie 70 metrów długości i tylko 50 cm wysokości. W muzeum w Bayeux ogląda się ją w zaciemnionej sali, w której oświetlone jest wyłącznie samo dzieło.',
-				'„Straż nocną” Rembrandta obcięto w 1715 roku przy przenosinach do amsterdamskiego ratusza, z trzech stron, najbardziej z lewej. Odcięte pasy płótna się nie zachowały, a pełną kompozycję znamy z kopii przypisywanej Gerritowi Lundensowi.',
-				'Wersje „Krzyku” w muzeum MUNCH w Oslo powstały na papierze i tekturze, więc żadna nie może wisieć na stałe. Pokazuje się je na zmianę w ciągu dnia, a dwie pozostałe odpoczywają w tym czasie w ciemności.',
-				'Art Institute of Chicago ma 3 odbitki „Wielkiej fali w Kanagawie” Hokusaia, ale zwykle pokazuje ją tylko przez 3 miesiące co 4 lata. Przez resztę czasu drzeworyt odpoczywa w magazynie.'
-			],
-			timeline: [
-				'Nad lustrem w „Portrecie małżonków Arnolfinich” Jan van Eyck wypisał ozdobnym pismem „Johannes de eyck fuit hic 1434”, czyli „Jan van Eyck był tutaj. 1434”.',
-				'Słoje drewna pozwalają ustalić najwcześniejszy możliwy rok ścięcia drzewa, a więc i powstania deski pod obrazem. Takie badanie 294 obrazów na desce Jordaensa, van Dycka, ich warsztatów i kopistów pokazało, że 71% desek pochodziło z dębu bałtyckiego. Drewno to sprowadzano wtedy z Polski i innych krajów nad Bałtykiem.',
-				'W ostatnim wersie czterowiersza na ramie „Ołtarza gandawskiego” wyróżniono kilka liter. Suma ich wartości jako cyfr rzymskich daje 1432, rok, w którym 6 maja ołtarz ustawiono w katedrze św. Bawona.',
-				'W 1933 roku Metropolitan Museum wystawiło trzy posągi wojowników z terakoty jako dzieła etruskie. W 1961 roku muzeum przyznało, że nie są starożytne, gdy jeden z ich twórców, Alfredo Fioravanti, przyniósł kciuk z wypalonej gliny, który latami trzymał u siebie. Pasował idealnie do dłoni jednego z posągów.',
-				'Malowidło w jaskini Leang Karampuang na Sulawesi ma co najmniej 51 200 lat i przedstawia postaci podobne do ludzi obok świni. Wiek ustalono laserem, badając kryształy węglanu wapnia, które narosły na nim później.'
-			],
-			glossary: [
-				'Nazwa impresjonizmu pochodzi od „Impresji, wschodu słońca” Moneta. Krytycy wyśmiali to dzieło na pierwszej wystawie grupy w Paryżu w 1874 roku, a jego tytuł zrobili obelgą dla całego ruchu.',
-				'Słowo „barok”, którym określa się dramatyczną, pełną rozmachu sztukę XVII wieku, było początkowo pogardliwe. Może pochodzić od portugalskiego „barroco”, czyli perły o nieregularnym kształcie.',
-				'Sfumato to „przydymiona” jakość malarstwa, która rozmywa kontury, tak że postaci wyłaniają się z ciemnego tła. Leonardo da Vinci radził w niedokończonym traktacie o malarstwie malować „bez linii”.',
-				'Nazwa kubizmu wzięła się najpewniej z uwagi krytyka Louisa Vauxcellesa. W 1908 roku napisał o dziełach Braque’a wystawionych w Paryżu, że sprowadzają wszystko do geometrycznych zarysów, do sześcianów.',
-				'Słowo „gotycki” ukuli włoscy pisarze późnego renesansu jako synonim „barbarzyńskiego”. Przypisywali ten styl Gotom, którzy zniszczyli Cesarstwo Rzymskie.',
-				'Groteska, rodzaj ornamentu, wzięła nazwę od włoskiego „grottesco”. Jej wzory podpatrzono w starożytnych dekoracjach odkrytych pod koniec XV wieku w podziemnych salach, czyli grotach, Złotego Domu Nerona w Rzymie. Pod kierunkiem Rafaela ozdobiono nią potem loggie Pałacu Watykańskiego.',
-				'Secesję Włosi nazywali między innymi „Stile Liberty”, od londyńskiego domu towarowego Liberty & Co. Niemcy mówili „Jugendstil”, od monachijskiego pisma „Die Jugend”.'
-			],
-			laurel_skull: [
-				'„Homo bulla”, czyli „człowiek jest bańką”, to starożytne powiedzenie, które w XVI wieku przywrócił Erazm z Rotterdamu w zbiorze przysłów „Adagia”. Bańka jest krucha i piękna tylko przez chwilę, zanim pęknie, dlatego malarze przedstawiali dzieci puszczające bańki, by mówić o kruchości ludzkiego życia.',
-				'Pierwszą drukowaną książką uznaną za księgę symboli był „Emblematum liber” Andrei Alciata, wydany w Augsburgu 28 lutego 1531 roku. Miał 104 emblematy, z czego 97 z drzeworytami, które zamówił humanista Conrad Peutinger. Sam Alciato najpewniej nie miał z tym wydaniem nic wspólnego.',
-				'„Iconologia” Cesarego Ripy, podręcznik symboli dla artystów, opisuje Malarstwo jako kobietę o rozwichrzonych czarnych włosach, z ustami przewiązanymi chustą, bo malarstwo jest nieme, i z maską na złotym łańcuchu. Artemisia Gentileschi namalowała się jako ta alegoria, pomijając knebel. Jej koledzy mężczyźni nie mogli tak utożsamić się z kobiecą personifikacją Malarstwa.',
-				'W XVII wieku jezuitę Athanasiusa Kirchera, jednego z pierwszych badaczy starożytnego Egiptu, uważano za tego, który odczytał hieroglify. W 1650 roku wydał w Rzymie przekład napisów z obelisku, który do dziś stoi na Fontannie Czterech Rzek Berniniego. Przekład był błędny, a hieroglify odczytano naprawdę dopiero 150 lat później.',
-				'Grecki autor Horapollon z Aleksandrii objaśniał w V wieku znaczenia hieroglifów, a według jego dzieła czytano je potem jak szyfr-rebus dla wtajemniczonych, który nie zapisuje mowy. Dopiero w 1822 roku Jean-François Champollion pokazał na imionach Ptolemeusza i Kleopatry, że Egipcjanie zapisywali obce imiona znakami oddającymi dźwięki.',
-				'Niemiecki historyk sztuki Erwin Panofsky w 1934 roku wyemigrował na stałe do Stanów Zjednoczonych. W książce „Studies in Iconology” z 1939 roku oddzielił ikonologię od ikonografii, czyli odczytywania tematów dzieł przez symbole znane z literatury i innych dzieł sztuki.'
-			],
-			own_eye: [
-				'Camera lucida, przyrząd optyczny opatentowany w 1807 roku przez Williama Hyde’a Wollastona, pozwalała rysownikowi widzieć jednocześnie widok i kartkę. Widok nakładał się na papier, więc wystarczyło go obrysować.',
-				'Canaletto długo uchodził za malarza, który rysował Wenecję w plenerze z camera obscura. Badanie jego dopracowanych rysunków w podczerwieni wskazuje jednak, że powstawały w pracowni na podstawie szkiców z natury.',
-				'William Henry Fox Talbot w podróży poślubnej próbował narysować jezioro Como za pomocą camera lucida. Twierdził później, że fotografię wynalazł, bo słabo rysował i go to frustrowało.',
-				'Najstarsza zachowana fotografia wykonana camera obscura to heliografia Niépce’a z 1827 roku. Powstała na cynowej płycie pokrytej światłoczułym bitumem i naświetlała się przez kilka dni.',
-				'Na zdjęciu paryskiego bulwaru, które Daguerre zrobił około 1838 roku, ruchliwa ulica wygląda na pustą, bo naświetlanie trwało 10 minut. Został na nim tylko mężczyzna, który stał w miejscu, bo czyszczono mu buty.'
-			],
-			night_watch: [
-				'„Straż nocna” Rembrandta z 1642 roku pokazuje oddział strzelców, który na rozkaz dowódcy ustawia się do wymarszu. Jej właściwy tytuł to „Kompania strzelców dzielnicy II pod dowództwem kapitana Fransa Banninck Cocqa”, a nazwą „Nachtwacht” określa się ją dopiero od końca XVIII wieku.'
-			],
-			marathon: [
-				'Pejzaż w dolnej części „Nemezis” Dürera rozpoznano jako miasteczko Klausen (Chiusa), które artysta mijał w drodze z Norymbergi do Wenecji. Boginię zbudował według kanonu proporcji Witruwiusza, starożytnego autorytetu, ale celowo nadał jej cięższą i mniej urodziwą sylwetkę.'
-			],
-			mouth_of_truth: [
-				'Pencz pokazał na rycinie legendę o kobiecie oskarżonej o zdradę. Z dłonią w lwiej paszczy przysięgła, że leżała tylko w ramionach męża i błazna. Lew jej nie ugryzł, bo mówiła prawdę, tyle że błazen był jej kochankiem.'
-			],
-			prehistory: [
-				'Do monumentalnych malowideł w jaskini Lascaux wystarczyło kilka krzemieni, bryłki barwnika, kamienie do rozcierania, parę pędzli i tamponów oraz szablony ze skór, choć najczęściej szablonem była ludzka dłoń. Barwnika było w okolicy pod dostatkiem, a rozrabiano go samą wodą.',
-				'W hiszpańskiej jaskini Altamira, zamieszkanej między 36 000 a 13 000 lat temu, największe malowane bizony i konie mają od 125 do 170 cm długości. Ich kontury najpierw ryto i rysowano węglem, a potem wypełniano czerwoną albo żółtawą farbą. Brzuch czy sierść niektórych bizonów podkreślano jeszcze czarną farbą albo kawałkami węgla.',
-				'Pod koniec XIX wieku wątpiono w prehistoryczny wiek malowideł jaskiniowych, bo ówcześni ludzie rzekomo nie umieliby zrobić przenośnej i dość jasnej lampy. W Lascaux znaleziono ich ponad 100: zwykle wapienne płytki z zagłębieniem na paliwo, a jedną wygładzoną, z czerwonego piaskowca, z uchwytem i rytą ozdobą.',
-				'W jaskini Blombos na południowym wybrzeżu RPA znaleziono niemal nienaruszony zestaw do robienia farby sprzed 100 000 lat. Farbę z tartej czerwonej ochry, foczego tłuszczu, mielonej kości, węgla i płynu mieszano i przechowywano w muszlach uchowców, najstarszych znanych pojemnikach.',
-				'Neolityczne posągi ludzi z Ain Ghazal w Jordanii, z lat 6900–5300 p.n.e., modelowano ręcznie z gipsu na szkielecie z wiązek trzciny związanych plecionymi sznurami, dzięki któremu stały. Trzcina zniknęła, zostawiając w gipsie odciski. Powierzchnię wygładzano szpachelką i palcami, a czubek głowy zostawiano chropowaty, bo miała go przykryć peruka.',
-				'Wenus z Willendorfu, kamienna figurka sprzed 30 000 lat znaleziona nad Dunajem, ma półkoliste dołki po grudkach tlenku żelaza, które prawdopodobnie wypadły przy rzeźbieniu. Jeden jest w miejscu pępka, a ślady narzędzia sugerują, że artysta mógł usunąć tę grudkę celowo, a więc od początku wiedział, jak figurka ma wyglądać.'
-			],
-			antiquity: [
-				'Na marmurowych rzeźbach z Partenonu, świątyni Ateny na ateńskim Akropolu, znaleziono ślady farby. Oświetlone czerwonym lub zielonym światłem ziarenka błękitu egipskiego, barwnika z wapna, miedzi i krzemu, świecą w podczerwieni, nawet te najdrobniejsze. Dzięki temu badacze odkryli, że tym błękitem malowano na rzeźbach wzory wełnianych szat i wodę, z której wyłania się Helios, bóg słońca.',
-				'Malowidła ścienne w Pompejach powstawały na mokrym tynku, czyli al fresco. Witruwiusz, żyjący w I wieku p.n.e. autor traktatu „O architekturze”, zalecał wykorzystywanie 6 lub 7 warstw tynku, z mączką marmurową w górnych. Gotowe malowidło pokrywano cienką warstwą wosku, która chroniła kolory, więc można było użyć drogiej czerwieni z cynobru.',
-				'W technice czerwonofigurowej, wynalezionej w Atenach około 530 roku p.n.e., postaci na wazie zostawały w kolorze gliny, a tło pokrywano czarnym szlamem. Czerń powstawała w piecu: bez dostępu powietrza, przy 950°C, szlam spiekał się w błyszczącą powłokę, a po wpuszczeniu powietrza glina wracała do czerwieni.',
-				'Portrety mumii, znajdowane głównie w okolicach Fajum w Egipcie, malowano w I–III wieku na deskach lub całunach, między innymi enkaustyką, czyli farbą z pigmentów i roztopionego wosku pszczelego. Deski wyginano, żeby przylegały do twarzy mumii, więc potrzebne było giętkie drewno: około 70% desek zbadanych przez badaczkę z British Museum to lipa z Europy.',
-				'Mozaikę z Aleksandrem Wielkim, odkrytą w 1831 roku w Domu Fauna w Pompejach, ułożono z ponad 2 milionów tesser, czyli kamyków. Badanie w muzeum w Neapolu wskazuje, że pochodziły z kamieniołomów w Italii, Grecji, Tunezji i na Półwyspie Iberyjskim, w tym kilka odcieni różu prawdopodobnie aż z Portugalii.',
-				'Popiersie Nefertiti, żony faraona Echnatona, wykonane około 1340 roku p.n.e. z wapienia i gipsu, prawdopodobnie nigdy nie opuściło pracowni rzeźbiarza Totmesa. Zapewne służyło za wzór przy rzeźbieniu posągów królowej, co może tłumaczyć, dlaczego nigdy nie wstawiono mu drugiego oka.'
-			],
-			middle_ages: [
-				'Ultramarynę, najsłynniejszy błękit w historii sztuki, uzyskiwano z lapis lazuli, półszlachetnego kamienia wydobywanego w Afganistanie. Najlepsze jej gatunki mogły być warte więcej niż złoto, a zleceniodawcy często płacili za dokładną ilość ultramaryny, jakiej chcieli w obrazie. Nazwa pochodzi od średniowiecznego łacińskiego słowa „ultramarinus”, czyli „zza morza”.',
-				'Księga z Kells, rękopis czterech Ewangelii po łacinie spisany około 800 roku, ma 340 kart z welinu, czyli wyprawionej skóry cielęcej. Tekst przepisało czterech głównych skrybów, a jaskrawą żółć uzyskano z aurypigmentu, czyli żółtego siarczku arsenu.',
-				'Tkanina z Bayeux, opowieść w obrazach i napisach, to w rzeczywistości haft, a nie gobelin: sceny wyszyto wełnianą nicią na 9 zszytych pasach lnianego płótna. Wełnę farbowano roślinami: urzetem na niebiesko, marzanną na czerwono i rezedą na żółto. Część niebieskich motywów wyblakła, bo barwnik nie wniknął w głąb włókien.',
-				'Na panelu witrażowym z lat 1320–1324 z kościoła opactwa Saint-Denis obwódki namalowano związkiem srebra, który po wypaleniu w piecu daje żółtopomarańczowy kolor wnikający w bezbarwne szkło. Po angielsku ta technika to „silver stain” i od niej pochodzi angielska nazwa witrażu, „stained glass”.',
-				'W średniowieczu przy budowie katedry w Canterbury część kamieniarzy dostawała zapłatę od dnia, a część od wykonanej sztuki. Dlatego każdy, kto ociosał kamień, znaczył go swoim znakiem, żeby móc udowodnić, ile mu się należy.',
-				'Atrament żelazowo-galasowy robiono z galasów, czyli narośli na gałązkach i pąkach młodych drzew, w których jaja składa maleńka osa galasówka. Przepis z notatnika z początku XV wieku każe zmieszać z wodą po uncji galasów, gumy i siarczanu żelaza. Świeży atrament jest fioletowoczarny, ale z czasem, gdy żelazo się utlenia, brązowieje jak rdza.'
-			],
-			early_modern: [
-				'Freski na sklepieniu Kaplicy Sykstyńskiej w Rzymie Michał Anioł malował na stojąco, z pędzlem nad głową, a farba i okruchy spadały mu na twarz. Rusztowanie zasłaniało okna, więc pracował przy lampach. Gdy latem 1511 roku zdjęto je z pierwszej połowy i zobaczył ją z dołu, w drugiej namalował większe postaci i czytelniejsze kompozycje.',
-				'Papież Leon X zamówił u Rafaela dla Kaplicy Sykstyńskiej kartony, czyli ogromne projekty arrasów w pełnej skali. Arrasy tkano w Brukseli na krosnach, które dają odwrócony obraz projektu. Kartony pocięto na długie pionowe pasy, zapewne przy wysyłce do Brukseli w 1516 roku, żeby łatwiej je było przenosić i przechowywać.',
-				'Peter Paul Rubens, malarz XVII wieku o ogromnym powodzeniu, miał o wiele za dużo zamówień, by wykonać je sam, więc zbudował dużą pracownię dla uczniów i asystentów. Wstawał o 4 rano i pracował do 17, a przy malowaniu kazał sobie czytać dzieła literatury klasycznej.',
-				'Alchemik Johann Friedrich Böttger był więźniem Augusta Mocnego, elektora Saksonii i króla Polski, który kazał mu najpierw wytworzyć złoto, a potem porcelanę. W 1707 roku Böttger uzyskał czerwoną kamionkę podobną do chińskiej, bardzo poszukiwanej w Europie. Rok później jako pierwszy Europejczyk stworzył twardą porcelanę, taką jak we wschodniej Azji.',
-				'„Nosorożca”, drzeworyt z 1515 roku, Albrecht Dürer wykonał, nigdy wcześniej nie widząc zwierzęcia, a jedynie jego opis i szkic przysłane do Norymbergi. Był to pierwszy od starożytności żywy nosorożec w Europie, który w maju 1515 roku dotarł do Lizbony. Król Portugalii wysłał go w darze papieżowi Leonowi X, ale statek zatonął i nosorożec utonął.',
-				'Akwaforta, technika grafiki, wywodzi się z trawienia ozdób na metalu. Daniel Hopfer z Augsburga, który ozdabiał trawieniem zbroje cesarza Maksymiliana I, był jednym z pierwszych, którzy przenieśli tę technikę do grafiki. Swoje akwaforty robił na płytach stalowych.'
-			],
-			modern: [
-				'Składaną metalową tubkę na farbę opatentował w 1841 roku John Goffe Rand, amerykański portrecista, który mieszkał wtedy w Anglii. Wcześniej malarze trzymali farby w świńskich pęcherzach, które trzeba było przekłuwać strzykawką, a tubka szybko stała się standardem. Na nagrobku Randa na cmentarzu Woodlawn w Bronksie widnieje tubka w reliefie.',
-				'Brązy rzeźbiarza Augusta Rodina wciąż powstają: Muzeum Rodina, które jako jego spadkobierca ma prawa do jego dzieł, nadzoruje odlewy z oryginalnych modeli i form z jego spuścizny. Z jednego dzieła wolno odlać najwyżej 12 brązów, a każdy nowy odlew muszą zatwierdzić dwie komisje ekspertów od rzeźby.',
-				'Georges Seurat namalował „Niedzielne popołudnie na wyspie Grande Jatte” kropkami różnych barw, które według teoretyka barw Michela-Eugène’a Chevreula zlewają się w oku widza. Wypróbował przy tym nową wtedy żółcień cynkową, która okazała się bardzo nietrwała i zbrązowiała. W ciągu kilku lat duże partie obrazu pociemniały.',
-				'Jules Chéret, nazywany „ojcem plakatu”, był pionierem litografii barwnej w plakatach i wyprowadził tę nową formę sztuki na ulice Paryża. W 1866 roku założył własną drukarnię litograficzną. Jego plakaty kabaretów i music-halli były tak lubiane, że podobno wielbiciele zdejmowali je nocą ze ścian do swoich kolekcji.',
-				'Papier collé to odmiana kolażu bliższa rysunkowi niż malarstwu. Pierwszy zastosował ją kubista Georges Braque: rysował na papierze udającym słoje drewna, naklejonym na biały papier. Pablo Picasso brał zamiast niego strony gazety „Le Journal”, a obaj tworzyli tak na przełomie 1912 i 1913 roku.',
-				'Readymade to nazwa, którą Marcel Duchamp nadał dziełom z fabrycznych przedmiotów, jak „Koło rowerowe” z 1913 roku: koło zamocowane na drewnianym stołku. Najgłośniejszy z nich, „Fontannę”, stworzył w 1917 roku w Nowym Jorku: to męski pisuar podpisany fałszywym nazwiskiem i położony na plecach. Przedmioty wybierał, jak mówił, z wizualnej obojętności.'
-			],
-			contemporary: [
-				'Jackson Pollock malował „Number 27, 1950” na dużym płótnie bez blejtramu, przybitym do podłogi, na które kapał, lał i rzucał zwykłą farbę do malowania domów. „Na podłodze czuję się swobodniej” – mówił, bo mógł obejść obraz, pracować z czterech stron i „dosłownie być w obrazie”.',
-				'Andy Warhol od 1962 roku tworzył prace sitodrukiem fotograficznym: wybrane zdjęcie wysyłał do komercyjnej wytwórni sit, a gotowe sito wracało do Factory, jego pracowni w Nowym Jorku. „Każdy z moich asystentów, a właściwie ktokolwiek, odtworzy ten wzór tak dobrze jak ja” – mówił w 1969 roku.',
-				'Malarz Yves Klein szukał spoiwa, czyli substancji wiążącej sproszkowany pigment w farbę, bo tradycyjne przygaszały jego błękit po wyschnięciu. Z paryskim kupcem farb Édouardem Adamem wybrał syntetyczną żywicę Rhodopas M. Przepis na tę farbę, nazwaną International Klein Blue, zarejestrował w 1960 roku, ale samego koloru nie opatentował, bo według francuskiego prawa barwa nie może mieć właściciela.',
-				'Yayoi Kusama z japońskiego Matsumoto zbudowała w 1965 roku w Nowym Jorku swój pierwszy „Infinity Mirror Room”: pokój wyłożony lustrami, które odbijały widza w nieskończoność. Na podłodze stało kilkaset fallicznych wypustek z tkaniny w czerwone i białe grochy, wypchanych watą, a Kusama szyła je przez kilka lat.',
-				'Rekina w formaldehydzie, „Fizyczną niemożliwość śmierci w umyśle żyjącego”, kolekcjoner Charles Saatchi zamówił u artysty Damiena Hirsta w 1991 roku za 50 000 funtów. Hirst użył 5-procentowego roztworu, a według kuratora zbiorów ryb z Muzeum Historii Naturalnej nie wstrzyknął formaldehydu w głębokie tkanki, przez co rekin nieco zmienił kształt.',
-				'W 1995 roku artyści Christo i Jeanne-Claude owinęli berliński Reichstag 100 000 metrami kwadratowymi tkaniny pokrytej aluminium i 15 kilometrami niebieskiej liny. Zasłaniając budynek, chcieli odsłonić to, co w jego architekturze najważniejsze: konstrukcję i proporcje. Zgodę dostali dopiero po zjednoczeniu Niemiec, a dzieło za około 15 milionów dolarów sfinansowali sami.'
-			],
-			pinacotheca: [
-				'Przy szufladach z owadami w gabinecie Levinusa Vincenta, kupca tkanin, pracowała jego żona Joanna van Breda, chwalona za ich artyzm; porównywano je do wzorów haftu. Na rycinie otwierającej katalog ich zbiorów kobieta uosabiająca Haft wyszywa igłą wzór w jednej z szuflad. Naprzeciw niej postać Malarstwa trzyma pędzel, wzór i drugą szufladę.'
-			],
-			vasari_lives: [
-				'„Żywoty najwybitniejszych malarzy, rzeźbiarzy i architektów” Giorgia Vasariego, zbiór biografii artystów, ukazały się po raz pierwszy w 1550 roku. W drugim wydaniu z 1568 roku Vasari dodał portrety artystów, jedne z pierwszych przykładów takich wizerunków. Książka do dziś jest jednym z najważniejszych źródeł do badań nad artystami tamtej epoki.',
-				'W katalogu grafik Rembrandta z 1751 roku, opracowanym przez Edme-François Gersainta, jego akwaforta z 1636 roku figuruje jako portret Menasseha ben Izraela, autora książki „Piedra Gloriosa”. Kolejni autorzy katalogów powtarzali to bez sprawdzania, choć badacze od dawna twierdzą, że to wcale nie on.',
-				'Johannes Vermeer, nazywany Sfinksem z Delftu, pozostawił po sobie wyjątkowo mało dzieł: Rijksmuseum liczy jego dorobek na 37 obrazów. Na wystawę w 2023 roku muzeum zgromadziło co najmniej 28 z nich, wypożyczonych z Europy, Stanów Zjednoczonych i Japonii.',
-				'Muzeum Wiktorii i Alberta w Londynie przechowuje pięć notesów Leonarda da Vinci, oprawionych w trzy tomy nazywane Kodeksem Forstera. Między zapisanymi pismem lustrzanym notatkami o geometrii, ciężarach i hydraulice są w nich szkice końskich nóg i notatki związane zapewne z „Ostatnią Wieczerzą”.',
-				'Pablo Picasso to według Księgi rekordów Guinnessa najpłodniejszy malarz w historii. W ciągu 75 lat pracy stworzył około 13 500 obrazów i projektów, 100 000 grafik, 34 000 ilustracji książkowych oraz 300 rzeźb i ceramik.'
-			],
-			boncompagni_academy: [
-				'W 1546 roku florencki uczony Benedetto Varchi zapytał najwybitniejszych artystów, która sztuka jest wyższa: malarstwo czy rzeźba, i ten spór nazwano paragone. Bronzino w niedokończonej odpowiedzi bronił malarstwa: według niego umie ono oddać trójwymiarowość rzeźby, a przy tym naśladować naturę tak, jak rzeźba nie potrafi.',
-				'W 1563 roku książę Kosma I Medyceusz zatwierdził statut florenckiej Akademii Sztuki Rysunku, którą wymyślił Giorgio Vasari. Na pierwszym zebraniu 70 osób ogłosiło Michała Anioła „Ojcem i Mistrzem tych trzech sztuk”, a młodsi artyści protestowali, bo nie przyjęto ich do grona pierwszych akademików.',
-				'Gdy w 1768 roku powstała londyńska Royal Academy, jej statut wprost wykluczał z członkostwa rytowników. Francesco Bartolozzi, przez blisko 40 lat rytownik króla, był jednak ceniony tak wysoko, że zrobiono dla niego wyjątek i przyjęto go do Akademii jako malarza.',
-				'Od 1912 do 1948 roku na igrzyskach olimpijskich przyznawano medale także za architekturę, literaturę, muzykę, malarstwo i rzeźbę, za dzieła poświęcone sportowi. W 1912 roku złoto za rzeźbę zdobył Amerykanin Walter Winans, cztery lata wcześniej mistrz olimpijski w strzelaniu. Brąz w 1932 roku dostał projekt Stadionu Olimpijskiego we Wrocławiu.',
-				'Po Wielkiej Wystawie w 1851 roku za 5000 funtów rządowej dotacji kupiono wybór wystawionych przedmiotów. Stały się zaczątkiem otwartego w 1852 roku Muzeum Wyrobów, które miało uczyć projektantów, producentów i publiczność sztuki i wzornictwa. W 1899 roku dostało nazwę Muzeum Wiktorii i Alberta.',
-				'W 1852 roku V&A jako jedno z pierwszych muzeów zaczęło kupować do zbiorów fotografie, a w 1858 urządziło swoją pierwszą wystawę fotografii. Dziś ma około 800 000 zdjęć, jedną z najważniejszych kolekcji na świecie.'
-			],
-			vault_cobweb: [
-				'„Chrzest Chrystusa” z Uffizi powstał około 1470–1475 roku w pracowni Andrei del Verrocchia. Według Giorgia Vasariego pomagał mu młody uczeń, Leonardo, który anioła po lewej namalował tak zręcznie, że zdenerwował starszego mistrza. Dziś badacze przypisują Leonardowi także pejzaż, złote światło i postać Chrystusa.',
-				'Peter Paul Rubens dostawał o wiele za dużo zamówień, by wykonać je sam, więc zbudował dużą pracownię dla uczniów i pomocników. Jego warsztat wytworzył oszałamiającą liczbę dzieł: w latach 30. XVII wieku sam król Hiszpanii Filip IV zamówił u niego ponad 80 obrazów.',
-				'W 1634 roku Rembrandt namalował dla świeżo poślubionych Martena Soolmansa i Oopjen Coppit parę portretów, jedyne pendanty w tak monumentalnym formacie w swoim dorobku. W 2016 roku Holandia i Francja kupiły je wspólnie, a muzea umówiły się, że obrazy zawsze będą pokazywane razem, na zmianę w Rijksmuseum i w Luwrze.',
-				'Luwr jest ostatnim muzeum, które ma biuro kopistów; działa ono od otwarcia muzeum w 1793 roku. Kopiowanie dzieł innych było szkołą wielu mistrzów, od Matisse’a po Picassa.',
-				'Leonardo namalował „Madonnę w grocie” dwa razy: pierwsza wersja jest w Luwrze, druga w National Gallery. Nie wiadomo na pewno dlaczego. Być może sprzedał pierwszy obraz komuś innemu, gdy mediolańskie bractwo, które go zamówiło, nie chciało dopłacić za droższe materiały.',
-				'Vincent van Gogh zebrał razem z bratem Theo setki japońskich drzeworytów. W 1887 roku skopiował z jednego z nich kwitnący sad śliwowy Hiroshigego, ale czarny i szary pień drzewa zamienił na czerwony i niebieski, a pomarańczowe ramki z japońskimi znakami dodał tylko dla ozdoby.',
-				'Jan Brueghel starszy i Peter Paul Rubens przyjaźnili się i malowali razem na jednym obrazie: Brueghel pejzaże i dworskie sceny, Rubens postacie. Tak powstał cykl „Pięć zmysłów” w Prado, jedna z ich najbardziej udanych współprac: w dworskie sceny Brueghla Rubens wstawił alegorie zmysłów.'
-			],
-			van_eyck_easel: [
-				'Rycina pokazuje wyidealizowaną pracownię Jana van Eycka, któremu Stradanus za Giorgiem Vasarim przypisał wynalezienie farby olejnej. To nieprawda: Vasari nazwał van Eycka człowiekiem, który „lubował się w alchemii”, i liczył, że taki wynalazek sprowadzi sztukę niderlandzką do poziomu rzemiosła.'
-			],
-			hortus_cliffortianus: [
-				'Muzeum Ennigaldi, córki babilońskiego króla Nabonida i arcykapłanki boga księżyca, powstało w Ur około 530 roku p.n.e. i uchodzi za najstarsze na świecie. W 1925 roku Leonard Woolley rozpoznał je po etykietach: przy każdym przedmiocie leżał gliniany cylinder z napisami w czterech językach, objaśniającymi przedmiot i jego historię.',
-				'Portret matki Jamesa Whistlera, amerykańskiego malarza dzielącego karierę między Londyn i Paryż, ma podwójny tytuł: „Aranżacja w szarości i czerni nr 1” i „Portret matki artysty”. Wkrótce potem Whistler dawał swoim obrazom już tylko muzyczne podtytuły, bo ważniejsza była dla niego harmonia niż temat.',
-				'Poradnik pisania tekstów w Muzeum Wiktorii i Alberta zaleca, by zwykła etykieta dzieła miała 50–60 słów, a jej pierwsze zdanie w miarę możliwości mniej niż 16. Powód: według Getty Museum zwiedzający bez przygotowania patrzy na obiekt krócej niż 30 sekund, więc najważniejsza informacja musi paść od razu.',
-				'Iconclass, system klasyfikacji tego, co przedstawiają obrazy, wymyślił Henri van de Waal, profesor historii sztuki na uniwersytecie w Lejdzie, który pracował nad nim od lat 40. XX wieku. Dziś wiele muzeów i bibliotek opisuje nim tematy dzieł w swoich zbiorach.',
-				'Melvil Dewey od 1873 roku pracował w bibliotece Amherst College nad systemem porządkowania książek i katalogów kartkowych. Pierwsze wydanie jego klasyfikacji z 1876 roku liczyło mniej niż 50 stron, a 23. wydanie z 2011 roku ma cztery tomy. Sama Biblioteka Kongresu z tego systemu nie korzysta.',
-				'W marcu 2021 roku Luwr po raz pierwszy udostępnił w sieci całą swoją kolekcję. Jego nowa baza miała na start ponad 482 000 wpisów, również o dziełach z magazynów i tych wypożyczonych na długo innym instytucjom we Francji.'
-			],
-			trevi_fountain: [
-				'Fontanna di Trevi to wylot akweduktu Aqua Virgo, który Agryppa, zięć cesarza Augusta, otworzył w 19 roku p.n.e. Według legendy nazwę dała mu dziewczyna, która wskazała źródła żołnierzom szukającym wody. To jedyny z jedenastu głównych akweduktów starożytnego Rzymu, który działa nieprzerwanie do dziś.'
-			],
-			seven_league_boots: [
-				'W baśni Charles’a Perraulta buty olbrzyma były zaczarowane: rosły i malały, dopasowując się do nóg tego, kto je włożył. Według jednego z dwóch zakończeń Tomcio został w nich królewskim gońcem i jeszcze tego samego wieczoru przyniósł królowi wieści od armii oddalonej o dwieście mil.'
-			],
-			pilgrim_shell: [
-				'Pielgrzymi kupowali w sanktuarium w Composteli prawdziwe muszle przegrzebków i przypinali je do toreb. Gdy chętnych przybyło więcej, niż było muszli, zaczęto sprzedawać metalowe odznaki, a w XIII wieku w Composteli pracowało 100 wytwórców z licencją. Nikt nie wie na pewno, dlaczego muszla stała się znakiem świętego Jakuba.'
-			],
-			crystal_palace: [
-				'Na Wielką Wystawę w 1851 roku 5000 robotników w pięć miesięcy zbudowało w londyńskim Hyde Parku szklany Kryształowy Pałac. Gmach był tak duży, że w środku znalazły się drzewa parku. 14 000 wystawców pokazało w nim 100 000 przedmiotów z całego świata, które obejrzało sześć milionów ludzi.',
-				'Udział w paryskim Salonie, wystawie z jury, decydował o karierze artysty. Gdy artyści zarzucili jury, że odrzuca dzieła niezgodne z akademickim wzorem, cesarz Napoleon III zorganizował w 1863 roku pierwszy Salon Odrzuconych dla prac, których jury nie przyjęło. Pokazano tam wiele dzieł artystów, których później łączono z impresjonizmem.',
-				'Białe ściany galerii to wynalazek dopiero początku XX wieku, gdy sztuka stawała się coraz bardziej abstrakcyjna. Artyści De Stijl i Bauhausu chcieli, by nic nie odciągało uwagi od dzieł, a gładka biel dodatkowo je obramowywała. Tak powstał „biały sześcian”: prosta sala o białych ścianach, zwykle oświetlona z sufitu.',
-				'W 1969 roku Harald Szeemann pokazał w Kunsthalle w Bernie wystawę „When Attitudes Become Form”, która przeszła do historii dzięki jego radykalnemu podejściu: sama wystawa, czyli dobór dzieł i ich zestawienie, była jego wypowiedzią. W 2013 roku Fondazione Prada odtworzyła ją w Wenecji, wstawiając białe sale Kunsthalle w pełnej skali do zdobionych freskami wnętrz zabytkowego pałacu.',
-				'Wieża Eiffla miała być w Paryżu tylko gościem: trzystumetrową konstrukcję postawiono na wystawę światową w 1889 roku z myślą, że postoi 20 lat. Zamiast zniknąć razem z wystawą, została na stałe i stała się symbolem Paryża i całej Francji.'
-			],
-			lenoir_chapel: [
-				'Muzeum Zabytków Francuskich Alexandre’a Lenoira, otwarte w Paryżu w 1795 roku, było drugim muzeum narodowym Francji po Luwrze i przyczyniło się do narodzin pojęcia dziedzictwa. Zamknięto je w 1816 roku, a zbiory rozproszyły się: dziś są m.in. w Luwrze, bazylice Saint-Denis i katedrze Notre-Dame, a za granicą najwięcej w Metropolitan Museum.'
-			],
-			kircher_ark: [
-				'Jezuita Athanasius Kircher, zwany „mistrzem stu sztuk”, uważał, że Noe zabrał do arki tylko pierwotne rodzaje zwierząt, a resztę dały po potopie krzyżówki. Muła nie ratował, a na żyrafę miały wystarczyć dwa lamparty i dwa wielbłądy. Nad arką napisał, że ma ona nawet wolne stajnie dla tych, którzy wątpią w jej pojemność.'
-			],
-			figure_alphabet: [
-				'O Mistrzu E.S. wiadomo niewiele, a przydomek zawdzięcza inicjałom, które pojawiają się na jego późniejszych pracach. Na to, że był z wykształcenia złotnikiem, wskazują punce – złotnicze narzędzia wbijane młotkiem w płytę, którymi wybijał wzory drobnych kwiatków i kółek. Jego figuralny alfabet przetrwał w 23 rzadkich, pojedynczych odbitkach.'
-			],
-			pelican_serpent: [
-				'Rycina to dwunasta z szesnastu scen o Cudzie amsterdamskim z 15 marca 1345 roku, kiedy w płomieniach paleniska znaleziono nietkniętą hostię. Dwa wiersze pod nią, po łacinie i po niderlandzku, stawiają obok siebie miedzianego węża i pelikana karmiącego pisklęta krwią: oba mówią o tej samej ofierze Chrystusa.'
-			],
-			candle_moths: [
-				'Rycina Vincenta Laurensza van der Vinne ilustruje „Leerzaame zinnebeelden” Adriaana Spinnikera, zbiór pouczających emblematów wydany w Haarlemie i Amsterdamie w 1714 roku. Owady, które giną od żaru i w wosku świecy, są w nim obrazem ludzi lekceważących ostrzeżenia, którzy przepadają przez marne, ziemskie życie.'
-			],
-			amateur_magnifier: [
-				'Daumier wracał do paryskich znawców sztuki i kilkanaście lat później: w serii akwarel pokazał kolekcjonerów, którzy z bliska studiują dzieła. Akwarele robił głównie dla kolekcjonerów swoich prac, więc te obrazki trafiały, nieco ironicznie, do tych samych ludzi, których przedstawiały.'
-			],
-			giotto_fly: [
-				'Giorgio Vasari, by wysławić nowatorską sztukę Giotta, pisze, że malarz potrafił odręcznie narysować idealne koło. Opowiada też, że Giotto jako uczeń namalował na obrazie swojego mistrza Cimabuego muchę, żeby z niego zakpić, a Cimabue próbował ją potem odgonić z deski.'
-			],
-			covenant_tablets: [
-				'Mojżesz w dawnej sztuce europejskiej często ma na głowie rogi. Zwyczaj ten zaczął się w XII wieku od złego odczytania Księgi Wyjścia (34,30): hebrajskie słowo oznaczające promienie światła, bijące od twarzy Mojżesza schodzącego z Synaju, przetłumaczono tak, jakby jego twarz była „rogata”.'
-			]
-		},
 		ranks: {
 			masculine: [
 				'Zwiedzający',
@@ -2212,259 +1972,139 @@ export const pl = {
 		recoloured: 'kolory zmienione',
 		exhibits: {
 			collection: {
-				name: 'Gabinet Olego Worma',
-				about:
-					'Frontyspis księgi „Musei Wormiani Historia” z 1655 roku pokazuje kopenhaski gabinet osobliwości Olego Worma, jeden z pierwowzorów muzeum.',
 				count: counter('dzieł w atelier')
 			},
 			eras: {
-				name: 'Świątynia della Tosse',
-				about:
-					'Giovanni Battista Piranesi wyrył wnętrze ruin świątyni della Tosse pod Tivoli, jednej z wielu starożytnych budowli, które utrwalał na rycinach.',
 				count: counter('epok w Twoich dziełach')
 			},
 			prehistory: {
-				name: 'Schronisko w La Madeleine',
-				about:
-					"Émile Bayard narysował do „L'Homme primitif” Louisa Figuiera z 1870 roku rodzinę z epoki renifera, nazywanej dziś magdalenem od schroniska skalnego La Madeleine w Dordonii.",
 				count: counter('dzieł z prehistorii')
 			},
 			antiquity: {
-				name: 'Armarium Rzymianina',
-				about:
-					"Jules Férat narysował do „Les Merveilles de l'industrie” Louisa Figuiera domową bibliotekę Rzymianina, który czyta zwój przy armarium, szafie na zwoje.",
 				count: counter('dzieł ze starożytności')
 			},
 			middle_ages: {
-				name: 'Turniej w Chauvency',
-				about:
-					'Rycina z książki Paula Lacroix z 1870 roku według miedziorytu z 1573 roku pokazuje alegoryczną walkę rycerzy na koniach, jakie toczono choćby na sześciodniowym turnieju w Chauvency w 1285 roku.',
 				count: counter('dzieł ze średniowiecza')
 			},
 			early_modern: {
-				name: 'Drukarnia Gutenberga',
-				about:
-					'Leo Reiffenstein narysował w 1881 roku dla „Die Gartenlaube” Gutenberga, który pokazuje Johannowi Fustowi pierwsze wydrukowane arkusze.',
 				count: counter('dzieł z nowożytności')
 			},
 			modern: {
-				name: 'Parowóz Pacific Railroad',
-				about:
-					"Alphonse de Neuville i Léon Benett zilustrowali w „W 80 dni dookoła świata” Juliusza Verne'a parowóz Pacific Railroad, który w Nevadzie przez trzy godziny czekał, aż tory przekroczy stado bizonów.",
 				count: counter('dzieł z nowoczesności')
 			},
 			contemporary: {
-				name: 'Pocisk z Columbiady',
-				about:
-					"Henri de Montaut zilustrował w „Z Ziemi na Księżyc” Juliusza Verne'a pocisk przywieziony na Stone's Hill na Florydzie, skąd miała go wystrzelić w stronę Księżyca armata Columbiada.",
 				count: counter('dzieł ze współczesności')
 			},
 			memory: {
-				name: 'Pracownia Świętego Hieronima',
-				about:
-					'Albrecht Dürer wyrył w 1514 roku świętego Hieronima pogrążonego w lekturze w zacisznej pracowni.',
 				count: counter('dzieł utrwalonych w pamięci')
 			},
 			bullseye: {
-				name: 'Strzała putta',
-				about:
-					'Amsterdamski rytownik Reinier Vinkeles wyrył postać putta, który ogląda strzałę wbitą w sam środek tarczy.',
 				count: counter('perfekcyjnych datowań dzieł')
 			},
 			regular: {
-				name: 'Klepsydra melancholii',
-				about:
-					'Klepsydra zdobi ścianę w „Melancholii I”, miedziorycie Albrechta Dürera z 1514 roku.',
 				count: counter('dni w najdłuższej serii powtórek')
 			},
 			back_from_storage: {
-				name: 'Uśmiech Mony Lisy',
-				about:
-					'Luigi Calamatta wyrył w 1857 roku „Mona Lisę” na podstawie dzieła Leonarda – obraz, który zniknął z Luwru w 1911 roku i wrócił tam po ponad dwóch latach.',
 				hint: 'Zdarza się, że dzieło wypada z pamięci, a potem do niej wraca.',
 				awarded: 'Za dzieło zapomniane i utrwalone na nowo.'
 			},
 			chronicle: {
-				name: 'Salon w Luwrze',
-				about:
-					'Pietro Antonio Martini wyrył paryski Salon w Luwrze w 1787 roku, gdzie obrazy wisiały od podłogi aż po sufit.',
 				count: counter('odwiedzonych miejsc')
 			},
 			grand_tour: {
-				name: 'Globus podróżnika',
-				about:
-					'Plansza „Sphaerarum artificialium typica repraesentatio” przedstawia globus ziemski, globus nieba i sferę armilarną.',
 				count: counter('odwiedzonych krajów')
 			},
 			seen_live: {
-				name: 'Teleskop Mathieu Laensbergha',
-				about:
-					'Plansza z pisma „L’Artiste” pokazuje przy teleskopie Mathieu Laensbergha, zmyślonego astrologa, którego imieniem podpisywano almanachy z Liège.',
 				count: counter('dzieł zobaczonych na żywo')
 			},
 			timeline: {
-				name: 'Praski orloj',
-				about:
-					'Rycina z 1837 roku pokazuje praski orloj, zegar astronomiczny, który odmierza czas na Starym Mieście od 1410 roku.',
 				count: counter('wydarzeń w Kalendarium')
 			},
 			glossary: {
-				name: 'Biblioteka w Lejdzie',
-				about:
-					'Rycina z 1610 roku pokazuje bibliotekę uniwersytetu w Lejdzie, w której księgi przykuwano łańcuchami do pulpitów.',
 				count: counter('pojęć w Słowniczku')
 			},
 			laurel_skull: {
-				name: 'Czaszka zwycięzcy',
-				about:
-					'Na mezzotincie wydanej przez Gerarda Valcka czaszka w laurowym wieńcu leży na nutach obok zgaszonej świecy, a wiersz pod nią przypomina, że przed Śmiercią ustąpi każdy zwycięzca.',
 				count: counter('symboli wskazanych na dziełach')
 			},
 			own_eye: {
-				name: 'Camera obscura z Encyklopedii',
-				about:
-					'Plansza z „Encyklopedii” Diderota i d’Alemberta pokazuje ciemnię optyczną, dzięki której na długo przed fotografią artyści przenosili na papier krajobrazy i budowle.',
 				count: counter('dodanych przez Ciebie zdjęć')
 			},
 			crystal_palace: {
-				name: 'Kryształowy Pałac',
-				about:
-					'Charles Burton przedstawił w 1851 roku transept Kryształowego Pałacu w londyńskim Hyde Parku, szklanego gmachu zbudowanego na Wielką Wystawę.',
 				count: counter('wystaw z co najmniej 5 dziełami')
 			},
 			lenoir_chapel: {
-				name: 'Kaplica Lenoira',
-				about:
-					'Jean-Baptiste Réville i Jacques Lavallée wyryli w 1816 roku salę wprowadzającą paryskiego Muzeum Zabytków Francuskich, w której Alexandre Lenoir zebrał rzeźby ze wszystkich epok.',
 				hint: 'Dobra opowieść nie pomija żadnego rozdziału.',
 				awarded: 'Za wystawę z dziełami wszystkich sześciu epok.'
 			},
 			kircher_ark: {
-				name: 'Arka Kirchera',
-				about:
-					'Athanasius Kircher w księdze „Arka Noego” (Amsterdam, 1675) pokazał, jak zwierzęta parami wchodzą do arki.',
 				hint: 'Mają rozmach, kuratorzy.',
 				awarded: 'Za wystawę ze wszystkimi rodzajami bloków.'
 			},
 			night_watch: {
-				name: 'Straż nocna',
-				about:
-					'William Unger wyrył w XIX wieku „Straż nocną” na podstawie obrazu Rembrandta z 1642 roku.',
 				hint: 'Niektórzy uczą się wtedy, gdy muzea są od dawna zamknięte.',
 				awarded: 'Za powtórkę między północą a czwartą rano.'
 			},
 			marathon: {
-				name: 'Puchar Nemezis',
-				about:
-					'Na miedziorycie Albrechta Dürera z początku XVI wieku bogini Nemezis szybuje nad światem z pucharem w dłoni.',
 				hint: 'Bogowie przyglądają się tym, którzy nie wiedzą, kiedy przestać.',
 				awarded: 'Za tysiąc dzieł w powtórkach swobodnych jednego dnia.'
 			},
 			mouth_of_truth: {
-				name: 'Paszcza prawdy',
-				about:
-					'Georg Pencz wyrył w latach 1533–1534 kobietę, która przysięga na swoją niewinność z dłonią w paszczy kamiennego lwa.',
 				hint: 'Lew nie gryzie tych, którzy mają coś do powiedzenia.',
 				awarded: 'Za pierwszy zgłoszony pomysł.'
 			},
 			pinacotheca: {
-				name: 'Pinakoteka motyli',
-				about:
-					'Plansza z katalogu Levinusa Vincenta z 1719 roku pokazuje szuflady jego haarlemskiego gabinetu, w których owady przypinano drobnymi szpilkami według wzoru rozrysowanego na siatce.',
 				hint: 'Motyle nie odlecą, jeśli tylko dobrze je przyszpilić.',
 				awarded: 'Za komplet pinezek na jednym obrazie.'
 			},
 			vasari_lives: {
-				name: 'Księga Vasariego',
-				about:
-					'Strona tytułowa drugiego wydania „Żywotów” Giorgia Vasariego, wydrukowanego we Florencji w 1568 roku razem z drzeworytowymi portretami artystów.',
 				count: counter('autorów z co najmniej 10 dziełami')
 			},
 			boncompagni_academy: {
-				name: 'Akademia Boncompagniego',
-				about:
-					'Cornelis Cort wyrył w 1578 roku w Rzymie pracownię, w której obok siebie pracują rzeźbiarze, malarze, rysownicy, architekci i rytownicy.',
 				count: counter('typów dzieł w atelier')
 			},
 			vault_cobweb: {
-				name: 'Sieć Arachne',
-				about:
-					'Na drzeworycie według Hansa Weiditza do niemieckiego wydania Cycerona pajęczyna rozpięta pod sklepieniem łowi muchy i większe owady.',
 				count: counter('powiązań między dziełami i autorami')
 			},
 			van_eyck_easel: {
-				name: 'Sztaluga van Eycka',
-				about:
-					'Na miedziorycie z warsztatu Philipsa Galle’a według Stradanusa Jan van Eyck maluje farbą olejną świętego Jerzego, a uczniowie wokół ucierają farby i ćwiczą rysunek.',
 				hint: 'Każdy mistrz był kiedyś czyimś uczniem.',
 				awarded: 'Za mistrza, jego ucznia i ucznia jego ucznia w atelier.'
 			},
 			hortus_cliffortianus: {
-				name: 'Ogród Clifforta',
-				about:
-					'Jan Wandelaar wyrył w 1738 roku frontyspis „Hortus Cliffortianus”, katalogu roślin z ogrodu George’a Clifforta opisanego przez Karola Linneusza.',
 				count: counter('opisanych wartości w Kartotece')
 			},
 			trevi_fountain: {
-				name: 'Fontanna di Trevi',
-				about:
-					'Giovanni Battista Piranesi wyrył Fontannę di Trevi około 1751 roku, jedenaście lat przed jej ukończeniem, z posągiem Oceana w centralnej niszy.',
 				hint: 'Prawdziwy wielbiciel zawsze wraca do źródła.',
 				awarded: 'Za dzieło zobaczone na żywo dwa razy, w odstępie co najmniej 30 dni.'
 			},
 			seven_league_boots: {
-				name: 'Siedmiomilowe buty',
-				about:
-					'Na drzeworycie według Gustave’a Doré z 1862 roku Tomcio Paluch ściąga śpiącemu olbrzymowi siedmiomilowe buty.',
 				hint: 'Olbrzymowi wystarczy jeden krok, sprytnemu – jeden dzień.',
 				awarded: 'Za trzy muzea odwiedzone jednego dnia.'
 			},
 			pilgrim_shell: {
-				name: 'Muszla pielgrzyma',
-				about:
-					'Na kopii akwaforty Jacques’a Callota dwoje pielgrzymów w kapeluszach z muszlą świętego Jakuba stoi w środku rymowanego przewodnika z Paryża do Santiago de Compostela.',
 				hint: 'Marzenie, które ma adres, łatwiej spełnić.',
 				awarded: 'Za dzieło zobaczone na żywo po tym, jak trafiło na listę do zobaczenia.'
 			},
 			figure_alphabet: {
-				name: 'Alfabet Mistrza E.S.',
-				about:
-					'Israhel van Meckenem wyrył w ostatniej tercji XV wieku literę A z figuralnego alfabetu Mistrza E.S., ułożoną z lwa, psów, ptaków i człowieka.',
 				hint: 'Sztukę warto zgłębiać od A do Z.',
 				awarded: 'Za pojęcia w Słowniczku na każdą literę alfabetu.'
 			},
 			pelican_serpent: {
-				name: 'Gniazdo Nechusztana',
-				about:
-					'Na rycinie Boëtiusa Bolswerta z 1639 roku pelikan karmi pisklęta własną krwią u stóp krzyża, na którym wije się miedziany wąż.',
 				hint: 'Jak gołąb niosący gałązkę oliwną.',
 				awarded: 'Za dwa różne symbole o tym samym znaczeniu, wskazane na dwóch dziełach.'
 			},
 			candle_moths: {
-				name: 'Nocny lichtarz',
-				about:
-					'Vincent Laurensz. van der Vinne wytrawił w 1714 roku świecę, do której płomienia zlatują się owady, a te, które zginęły, leżą w wosku i na ziemi.',
 				hint: 'Po zmroku światło przyciąga najmocniej.',
 				awarded: 'Za zapalenie światła w środku nocy.'
 			},
 			amateur_magnifier: {
-				name: 'Soczewka znawcy',
-				about:
-					'Honoré Daumier narysował w 1847 roku dla „Le Charivari” znawcę, który ogląda obraz przez lupę, podczas gdy jego towarzysz rozgląda się po sali.',
 				hint: 'Kto patrzy z bliska, nie patrzy na zegarek.',
 				awarded: 'Za godzinę spędzoną z jednym dziełem.'
 			},
 			giotto_fly: {
-				name: 'Mucha Giotta',
-				about:
-					'Robert Hooke w „Mikrografii” (Londyn, 1665) pokazał muchę plujkę powiększoną pod mikroskopem.',
 				hint: 'Kolekcja taka, że mucha nie siada. Zazwyczaj.',
 				awarded: 'Za muchę, która jednak usiadła.'
 			},
 			covenant_tablets: {
-				name: 'Tablice przymierza',
-				about:
-					'Johann Sadeler wyrył w 1575 roku według Crispijna van den Broecka Mojżesza z tablicami prawa, a w tle Izraelitów tańczących wokół złotego cielca.',
 				hint: 'Ignorantia iuris nocet, lectio certa prodest.',
 				awarded: 'Za przeczytanie tego, co wszyscy tylko akceptują.'
 			}

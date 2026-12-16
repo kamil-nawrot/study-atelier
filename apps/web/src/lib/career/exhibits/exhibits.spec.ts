@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
 import type { UnlockedTier } from '#lib/career/types/unlocked-tier.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import {
 	hasNewTier,
 	isHidden,
@@ -18,6 +19,7 @@ function exhibit(overrides: Partial<Exhibit> = {}): Exhibit {
 		value: 24,
 		thresholds: [1, 10, 50, 100],
 		tiers: [],
+		texts: sampleExhibitTexts('collection'),
 		...overrides
 	};
 }
@@ -30,7 +32,7 @@ const unlocked = (tier: number, seen = true): UnlockedTier => ({
 });
 
 describe('exhibits', () => {
-	it('joins the counted exhibits with their unlocked tiers', () => {
+	it('joins the counted exhibits with their unlocked tiers and texts', () => {
 		expect(
 			withTiers(
 				[
@@ -42,7 +44,8 @@ describe('exhibits', () => {
 						thresholds: [1, 10]
 					}
 				],
-				[unlocked(1), { ...unlocked(1), exhibit: 'eras' }]
+				[unlocked(1), { ...unlocked(1), exhibit: 'eras' }],
+				{ collection: sampleExhibitTexts('collection'), eras: sampleExhibitTexts('eras') }
 			)
 		).toEqual([
 			{
@@ -51,9 +54,20 @@ describe('exhibits', () => {
 				hidden: false,
 				value: 24,
 				thresholds: [1, 10],
-				tiers: [unlocked(1)]
+				tiers: [unlocked(1)],
+				texts: sampleExhibitTexts('collection')
 			}
 		]);
+	});
+
+	it('names an exhibit without published texts by its code', () => {
+		expect(
+			withTiers(
+				[{ exhibit: 'eras', room: 'era_enfilade', hidden: false, value: 1, thresholds: [2] }],
+				[],
+				{}
+			)[0].texts
+		).toEqual({ name: 'eras', about: '', curiosities: [] });
 	});
 
 	it('keeps a tier unlocked after the count fell below it', () => {

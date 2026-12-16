@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
 import type { UnlockedTier } from '#lib/career/types/unlocked-tier.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import {
 	hasNewInRoom,
 	intoRooms,
@@ -22,6 +23,7 @@ function exhibit(overrides: Partial<Exhibit> = {}): Exhibit {
 		value: 12,
 		thresholds: [1, 10, 50],
 		tiers: [],
+		texts: sampleExhibitTexts('collection'),
 		...overrides
 	};
 }

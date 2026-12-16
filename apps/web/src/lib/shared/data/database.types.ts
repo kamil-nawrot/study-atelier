@@ -9,6 +9,19 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      admins: {
+        Row: {
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          user_id: string;
+        };
+        Update: {
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       announcements: {
         Row: {
           body: string;
@@ -712,6 +725,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      exhibit_curiosities: {
+        Row: {
+          exhibit: string;
+          source: string;
+          text: string;
+          tier: number;
+          version: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          exhibit: string;
+          source: string;
+          text: string;
+          tier: number;
+          version: string;
+        };
+        Update: {
+          exhibit?: string;
+          source?: string;
+          text?: string;
+          tier?: number;
+          version?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exhibit_curiosities_exhibit_version_fkey";
+            columns: ["exhibit", "version"];
+            isOneToOne: false;
+            referencedRelation: "exhibit_texts";
+            referencedColumns: ["exhibit", "version"];
+          },
+        ];
+      };
       exhibit_rooms: {
         Row: {
           code: string;
@@ -727,6 +773,36 @@ export type Database = {
           position?: number;
         };
         Relationships: [];
+      };
+      exhibit_texts: {
+        Row: {
+          about: string;
+          exhibit: string;
+          name: string;
+          version: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          about: string;
+          exhibit: string;
+          name: string;
+          version: string;
+        };
+        Update: {
+          about?: string;
+          exhibit?: string;
+          name?: string;
+          version?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exhibit_texts_exhibit_fkey";
+            columns: ["exhibit"];
+            isOneToOne: false;
+            referencedRelation: "exhibits";
+            referencedColumns: ["code"];
+          },
+        ];
       };
       exhibit_tiers: {
         Row: {
@@ -2260,6 +2336,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string[];
       };
+      discard_exhibit_draft: {
+        Args: { exhibit_code: string };
+        Returns: undefined;
+      };
       duplicate_candidates: {
         Args: { title: string };
         Returns: {
@@ -2286,6 +2366,7 @@ export type Database = {
       };
       flag_count: { Args: Record<PropertyKey, never>; Returns: number };
       import_atelier: { Args: { payload: Json }; Returns: Json };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       keep_alive: { Args: Record<PropertyKey, never>; Returns: string };
       learner_points: { Args: Record<PropertyKey, never>; Returns: number };
       mastered_artworks: { Args: { artwork_ids: string[] }; Returns: number };
@@ -2347,6 +2428,7 @@ export type Database = {
           period_id: string;
         }[];
       };
+      publish_exhibit: { Args: { exhibit_code: string }; Returns: undefined };
       record_extra_review: {
         Args: {
           answer: Json;

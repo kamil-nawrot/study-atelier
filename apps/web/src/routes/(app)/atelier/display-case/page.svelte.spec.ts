@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { m } from '#lib/i18n/i18n.ts';
 import { career } from '#lib/career/career-state/career-state.svelte.ts';
 import { testSession } from '#lib/testing/auth/auth.ts';
+import { sampleExhibitTexts } from '#lib/testing/exhibit-texts/exhibit-texts.ts';
 import type { Exhibit } from '#lib/career/types/exhibit.ts';
 import DisplayCasePage from './+page.svelte';
 
@@ -43,9 +44,18 @@ const exhibits: Exhibit[] = [
 		hidden: false,
 		value: 24,
 		thresholds: [1, 10, 50],
-		tiers: [{ exhibit: 'collection', tier: 1, unlockedAt: new Date(2026, 9, 1) }]
+		tiers: [{ exhibit: 'collection', tier: 1, unlockedAt: new Date(2026, 9, 1) }],
+		texts: sampleExhibitTexts('collection')
 	},
-	{ code: 'marathon', room: 'reading_room', hidden: true, value: 0, thresholds: [1000], tiers: [] }
+	{
+		code: 'marathon',
+		room: 'reading_room',
+		hidden: true,
+		value: 0,
+		thresholds: [1000],
+		tiers: [],
+		texts: sampleExhibitTexts('marathon')
+	}
 ];
 
 function renderDisplayCase(error?: string): void {
