@@ -46,6 +46,39 @@ begin
 
   assert (select count(*) from public.exhibit_texts where version = 'draft') = 2,
     'an admin does not read the drafts';
+
+  update public.exhibit_texts set about = 'Changed draft about' where exhibit = 'collection' and version = 'draft';
+  assert found, 'an admin does not change a draft';
+  update public.exhibit_texts set about = 'Draft about' where exhibit = 'collection' and version = 'draft';
+
+  begin
+    insert into public.exhibit_texts (exhibit, version, name, about)
+      values ('memory', 'published', 'Forged', 'Forged');
+    raise exception 'an admin writes published exhibit texts directly';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    insert into public.exhibit_curiosities (exhibit, version, tier, text, source)
+      values ('memory', 'published', 8, 'Forged', 'https://example.org/forged');
+    raise exception 'an admin adds a published curiosity directly';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    update public.exhibit_texts set version = 'published' where exhibit = 'collection' and version = 'draft';
+    raise exception 'an admin turns a draft into the published texts without publishing';
+  exception when insufficient_privilege then null;
+  end;
+
+  update public.exhibit_texts set name = 'Forged' where exhibit = 'memory' and version = 'published';
+  assert not found, 'an admin changes the published texts directly';
+  update public.exhibit_curiosities set text = 'Forged' where exhibit = 'eras' and version = 'published';
+  assert not found, 'an admin changes a published curiosity directly';
+  delete from public.exhibit_curiosities where exhibit = 'eras' and version = 'published';
+  assert not found, 'an admin deletes a published curiosity directly';
+  delete from public.exhibit_texts where exhibit = 'memory' and version = 'published';
+  assert not found, 'an admin deletes the published texts directly';
 end;
 $$;
 

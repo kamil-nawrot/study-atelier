@@ -96,7 +96,7 @@ do $$
 declare
   owner_rule constant text := '(owner_id = ( SELECT auth.uid() AS uid))';
   folder_rule constant text := '(storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text';
-  admin_rule constant text := '( SELECT is_admin() AS is_admin)';
+  admin_draft_rule constant text := '((version = ''draft''::text) AND ( SELECT is_admin() AS is_admin))';
   covered constant text[] := array[
     'keep_alive', 'value_usage', 'card_index', 'period_era_usage', 'style_period_usage', 'merge_category_values',
     'set_period_eras', 'set_style_periods', 'delete_unused_value', 'value_page_content', 'save_era_details',
@@ -129,7 +129,8 @@ begin
         format('the policy "%s" on %s does not keep rows to their owner', policy.policyname, policy.table_name);
     else
       assert policy.cmd = 'SELECT'
-        or (coalesce(policy.qual, admin_rule) = admin_rule and coalesce(policy.with_check, admin_rule) = admin_rule),
+        or (coalesce(policy.qual, admin_draft_rule) = admin_draft_rule
+          and coalesce(policy.with_check, admin_draft_rule) = admin_draft_rule),
         format('the policy "%s" lets learners change the shared table %s', policy.policyname, policy.table_name);
     end if;
   end loop;
@@ -196,7 +197,10 @@ begin
       or routine.proname = 'keep_alive',
       format('anon can execute %s', routine.signature);
     assert not routine.prosecdef
-      or routine.proname in ('import_atelier', 'delete_account', 'storage_has_room', 'unlock_exhibits')
+      or routine.proname in (
+        'import_atelier', 'delete_account', 'storage_has_room', 'unlock_exhibits', 'publish_exhibit',
+        'discard_exhibit_draft'
+      )
       or not has_function_privilege('authenticated', routine.signature, 'execute'),
       format('authenticated can execute the security definer function %s', routine.signature);
   end loop;

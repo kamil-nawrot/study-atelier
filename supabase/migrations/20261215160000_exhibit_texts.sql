@@ -50,39 +50,39 @@ create policy "Signed-in users read published exhibit texts"
   on public.exhibit_texts for select to authenticated
   using (version = 'published' or (select public.is_admin()));
 
-create policy "Admins add exhibit texts"
+create policy "Admins add drafts of exhibit texts"
   on public.exhibit_texts for insert to authenticated
-  with check ((select public.is_admin()));
+  with check (version = 'draft' and (select public.is_admin()));
 
-create policy "Admins change exhibit texts"
+create policy "Admins change drafts of exhibit texts"
   on public.exhibit_texts for update to authenticated
-  using ((select public.is_admin()))
-  with check ((select public.is_admin()));
+  using (version = 'draft' and (select public.is_admin()))
+  with check (version = 'draft' and (select public.is_admin()));
 
-create policy "Admins delete exhibit texts"
+create policy "Admins delete drafts of exhibit texts"
   on public.exhibit_texts for delete to authenticated
-  using ((select public.is_admin()));
+  using (version = 'draft' and (select public.is_admin()));
 
 create policy "Signed-in users read published exhibit curiosities"
   on public.exhibit_curiosities for select to authenticated
   using (version = 'published' or (select public.is_admin()));
 
-create policy "Admins add exhibit curiosities"
+create policy "Admins add drafts of exhibit curiosities"
   on public.exhibit_curiosities for insert to authenticated
-  with check ((select public.is_admin()));
+  with check (version = 'draft' and (select public.is_admin()));
 
-create policy "Admins change exhibit curiosities"
+create policy "Admins change drafts of exhibit curiosities"
   on public.exhibit_curiosities for update to authenticated
-  using ((select public.is_admin()))
-  with check ((select public.is_admin()));
+  using (version = 'draft' and (select public.is_admin()))
+  with check (version = 'draft' and (select public.is_admin()));
 
-create policy "Admins delete exhibit curiosities"
+create policy "Admins delete drafts of exhibit curiosities"
   on public.exhibit_curiosities for delete to authenticated
-  using ((select public.is_admin()));
+  using (version = 'draft' and (select public.is_admin()));
 
 revoke all on public.exhibit_texts, public.exhibit_curiosities from anon, authenticated;
 grant select, delete on public.exhibit_texts, public.exhibit_curiosities to authenticated;
-grant insert (exhibit, version, name, about), update (version, name, about)
+grant insert (exhibit, version, name, about), update (name, about)
   on public.exhibit_texts to authenticated;
 grant insert (exhibit, version, tier, text, source), update (tier, text, source)
   on public.exhibit_curiosities to authenticated;
@@ -90,11 +90,11 @@ grant insert (exhibit, version, tier, text, source), update (tier, text, source)
 create function public.publish_exhibit(exhibit_code text)
 returns void
 language plpgsql
-security invoker
+security definer
 set search_path = ''
 as $$
 begin
-  if not public.is_admin() then
+  if not (select public.is_admin()) then
     raise exception 'only an admin publishes exhibit texts' using errcode = '42501';
   end if;
   if not exists (
@@ -112,11 +112,11 @@ $$;
 create function public.discard_exhibit_draft(exhibit_code text)
 returns void
 language plpgsql
-security invoker
+security definer
 set search_path = ''
 as $$
 begin
-  if not public.is_admin() then
+  if not (select public.is_admin()) then
     raise exception 'only an admin discards exhibit drafts' using errcode = '42501';
   end if;
   delete from public.exhibit_texts where exhibit = exhibit_code and version = 'draft';
