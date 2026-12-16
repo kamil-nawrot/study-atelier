@@ -143,11 +143,47 @@ Every learner-owned row is protected by Row Level Security on `owner_id`. An art
 2. The cities are derived in the browser (`#lib/map/map-cities/map-cities.ts`): each place with a point and artworks joins the nearest town within 40 km; the artworks are matched to places by name, like the wall filter.
 3. Setting a position first looks the name up in the starter list by name and by alias (`matchMuseums`, the list read once by `loadMuseumPlaces`, which already carries the Wikidata id and the point), then, when fewer than three entries match, searches Wikidata with one SPARQL query per name (`searchWikidataPlaces` in `#lib/images/wikidata-places/wikidata-places.ts`): entity search in Polish for the part of the name before a comma, then the whole name, keeping items with a point (P625), three at most. `set_place_point` writes the point and the id, or removes them, in one call; a click on the map writes a point without an id. The position is edited only in the edit form of a place (`PlaceField`), saved with it, and shown read-only beside the text on the place page (`PlacePosition`).
 
+### MCP endpoint
+
+Claude reaches the app as a custom connector of claude.ai through `/mcp`, served by the worker of the Pages project ([ADR-0358](../decisions/0358-edit-curated-content-in-an-admin-area-and-through-mcp-without-a-release.md), [ADR-0359](../decisions/0359-serve-mcp-from-the-app-worker-with-the-mcp-sdk-and-supabase-oauth.md), proposed). Supabase Auth of the same environment is the OAuth 2.1 server; the app only serves the metadata, the consent page and the endpoint. The code is in `#lib/mcp`.
+
+```mermaid
+sequenceDiagram
+    participant C as claude.ai
+    participant W as App worker
+    participant A as Supabase Auth
+    participant B as Browser (app)
+    participant D as PostgREST
+    C->>W: POST /mcp without a token
+    W-->>C: 401, WWW-Authenticate resource_metadata
+    C->>W: GET /.well-known/oauth-protected-resource/mcp
+    W-->>C: resource /mcp, authorization server SUPABASE_URL/auth/v1
+    C->>A: authorization server metadata, dynamic client registration
+    C->>A: /auth/v1/oauth/authorize with PKCE
+    A->>B: /oauth/consent?authorization_id=…
+    B->>A: getAuthorizationDetails, approveAuthorization
+    A-->>C: auth_callback with the code
+    C->>A: /auth/v1/oauth/token
+    C->>W: POST /mcp with the access token
+    W->>A: GET /auth/v1/user
+    W->>D: is_admin() as the user
+    W->>D: read as the user, under RLS
+    W-->>C: MCP result
+```
+
+1. `/mcp` answers `GET`, `POST` and `DELETE` (`serveMcp` in `#lib/mcp/mcp-server/mcp-server.ts`). Without a token, or with one Supabase Auth refuses, it returns `401` with `resource_metadata` pointing at `/.well-known/oauth-protected-resource/mcp`; when Supabase Auth fails or does not answer, `500`.
+2. The metadata names `<origin>/mcp` as the resource and `<SUPABASE_URL>/auth/v1` as the only authorization server (`#lib/mcp/protected-resource/protected-resource.ts`). claude.ai reads the authorization server metadata from Supabase, registers itself as a client and signs in with PKCE.
+3. Supabase sends the browser to the app's consent page `/oauth/consent?authorization_id=…` (`ConsentView` in `#lib/mcp`). A signed-out user goes to `/sign-in?authorization_id=…` first and comes back after signing in. A request the user has already approved returns to claude.ai at once; otherwise the page names the client, the account and the host it returns to, and "Zezwól" or "Odmów" sends the decision to Supabase and follows the returned URL.
+4. With the access token, each MCP request is checked with `GET /auth/v1/user` (`#lib/mcp/token-verifier/token-verifier.ts`), and a new MCP server answers it statelessly. A tool reads PostgREST with the same token, so RLS applies as for the user in the app; the secret key is never used.
+5. Only admins use `/mcp`: after the token check, `is_admin()` is called with the same token under RLS (`#lib/mcp/admin-data/admin-data.ts`). A valid token of a user who is not an admin gets `403`; a failed check, `500`.
+6. Tools: `list_exhibits` lists the code, the published name, the room, the position and the `hidden` flag of each exhibit (`#lib/mcp/exhibits-data/exhibits-data.ts`).
+
 ## 7. Deployment view
 
 - The web app is a SvelteKit build for Cloudflare Pages, project `study-atelier`.
 - GitHub Actions ([`ci.yml`](../../.github/workflows/ci.yml)) runs lint, type check, unit and component tests and the build, keeps the build, and after a push to `develop` or `main` deploys it with Wrangler in the `deploy` job once the `database` job has applied the migrations ([ADR-0011](../decisions/0011-deploy-from-github-actions.md), [ADR-0284](../decisions/0284-apply-the-migrations-before-deploying-the-app.md)). To save free runner minutes, the [UI library](../../.github/workflows/ui.yml) and [migrations](../../.github/workflows/migrations.yml) checks run on a pull request only when it touches their files, and a change to documentation alone starts no CI; every push to `develop` and `main` runs all checks. When GitHub loses a push event, as after a failed merge, `ci.yml` can be started by hand on `develop` or `main` (`gh workflow run ci.yml --ref develop`), with the same jobs as a push; started on another branch it runs nothing.
 - The worker of the Pages project also serves `/api/image-proxy`, which lets the browser read the colours of linked images from hosts without CORS ([ADR-0223](../decisions/0223-read-colours-of-linked-images-through-an-image-proxy.md)).
+- The same worker serves the MCP endpoint `/mcp` and its metadata `/.well-known/oauth-protected-resource/mcp` ([MCP endpoint](#mcp-endpoint)).
 - The same workflow checks `packages/ui` and builds its Storybook without deploying it ([ADR-0013](../decisions/0013-component-library-with-storybook.md)).
 
 | Trigger           | Deployment                                   |

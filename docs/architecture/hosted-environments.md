@@ -140,7 +140,7 @@ Measured on 2026-10-27 (ATL-334), with about 36,000 artworks in all:
 
 Every read uses an index that starts with `owner_id` or with the id of the artwork; no plan scans another learner's rows, and every policy calls `(select auth.uid())`. `review_session` grows with the size of one atelier, not with the number of accounts. Deleting an account runs one foreign key check per deleted row, which is fine once per account.
 
-Cloudflare runs the Pages worker only for a full page load: the app has no server `load` and no `+server` routes, and `/_app/immutable/*` and `/_app/version.json` are static files outside the worker. The Free plan allows 100,000 worker requests a day, that is about 100,000 page loads; navigation inside the app, polling for a new version and the images do not count.
+Cloudflare runs the Pages worker for a full page load and for the server routes, `/api/image-proxy` and the MCP endpoint (`/mcp` and its metadata); the app has no server `load`, and `/_app/immutable/*` and `/_app/version.json` are static files outside the worker. The Free plan allows 100,000 worker requests a day, that is about 100,000 page loads; navigation inside the app, polling for a new version and the images do not count. Every MCP request of claude.ai counts and also calls Supabase Auth and `is_admin()` once each.
 
 Own images: signed URLs live for 24 hours and are kept on the device, and files uploaded since ATL-334 carry `Cache-Control: max-age=31536000`, so the wall downloads each of them at most once a day per device ([ADR-0141](../decisions/0141-cache-own-images-for-a-day-on-the-device.md)). Files uploaded before keep the one-hour header of Supabase's default; they are cached for an hour within the day and need no change.
 

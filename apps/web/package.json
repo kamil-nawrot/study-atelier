@@ -52,6 +52,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
+		"@modelcontextprotocol/server": "2.5.0",
 		"@sentry/svelte": "11.7.0",
 		"@supabase/supabase-js": "2.117.2",
 		"@tiptap/core": "^3.31.4",
