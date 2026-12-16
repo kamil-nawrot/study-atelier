@@ -82,7 +82,9 @@
 	legend {
 		margin-bottom: var(--spacing-2);
 		padding: 0;
+		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-medium);
+		line-height: var(--line-height-sm);
 	}
 
 	.tags {

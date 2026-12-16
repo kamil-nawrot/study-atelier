@@ -22,33 +22,46 @@
 </script>
 
 <span class={['meta-line', className]} {...rest}>
-	{#each shown as part, index (index)}
-		{#if index > 0}
-			{SPACE}<span class="separator" aria-hidden="true">·</span>{SPACE}
-		{/if}
-		<span class="part">
-			{#if typeof part === 'string'}
-				{part}
-			{:else}
-				{@render part()}
-			{/if}
-		</span>
-	{/each}
+	<span class="parts">
+		{#each shown as part, index (index)}
+			{#if index > 0}{SPACE}{/if}<span class="part"
+				>{#if index > 0}<span class="separator" aria-hidden="true">·{SPACE}</span
+					>{/if}{#if typeof part === 'string'}{part}{:else}{@render part()}{/if}</span
+			>
+		{/each}
+	</span>
 </span>
 
 <style>
 	.meta-line {
+		--meta-separator: calc(2 * var(--spacing-2) + 0.3em);
+
 		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		max-width: 100%;
+		max-width: calc(100% + var(--spacing-1));
+		margin-inline-start: calc(-1 * var(--spacing-1));
+		padding-inline-start: var(--spacing-1);
+		overflow-x: clip;
 	}
 
-	.separator {
-		padding-inline: var(--spacing-2);
+	.parts {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		min-width: 0;
+		margin-inline-start: calc(-1 * var(--meta-separator));
 	}
 
 	.part {
 		min-width: 0;
+	}
+
+	.part:first-child {
+		padding-inline-start: var(--meta-separator);
+	}
+
+	.separator {
+		display: inline-block;
+		width: var(--meta-separator);
+		text-align: center;
 	}
 </style>

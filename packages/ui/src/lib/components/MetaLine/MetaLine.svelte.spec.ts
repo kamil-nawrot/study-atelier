@@ -14,7 +14,7 @@ describe('MetaLine', () => {
 			.toHaveTextContent(/^Leonardo da Vinci · ok\. 1503$/);
 		const separators = document.querySelectorAll('[aria-hidden="true"]');
 		expect(separators).toHaveLength(1);
-		expect(separators[0]?.textContent).toBe('·');
+		expect(separators[0]?.textContent?.trim()).toBe('·');
 	});
 
 	it('splits a text at its separators and leaves out empty parts', async () => {

@@ -44,14 +44,18 @@
 	}: Props = $props();
 
 	const text = $derived(section.meaning.text);
+	const lastSpace = $derived(text.lastIndexOf(' ') + 1);
 </script>
 
 <section class="meaning" aria-labelledby="meaning-{section.meaning.id}">
 	<div class="head">
 		<h2 id="meaning-{section.meaning.id}">
 			<span class="number">{number}</span>
-			<span class="text">{text}</span>
-			<Count value={section.details.length} />
+			<span class="text"
+				>{text.slice(0, lastSpace)}<span class="last"
+					>{text.slice(lastSpace)}<Count value={section.details.length} /></span
+				></span
+			>
 		</h2>
 		{#if reordering && onmove}
 			<span class="arrows">
@@ -123,8 +127,16 @@
 	}
 
 	.text {
-		padding-right: var(--spacing-2);
 		font-style: italic;
+	}
+
+	.last {
+		white-space: nowrap;
+	}
+
+	.last > :global(*) {
+		margin-left: var(--spacing-2);
+		vertical-align: middle;
 	}
 
 	.arrows {

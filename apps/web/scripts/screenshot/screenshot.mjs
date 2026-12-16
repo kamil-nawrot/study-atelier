@@ -373,7 +373,6 @@ function reviewSession({
 	const items = (freeRound === undefined ? [...due, ...fresh] : free).map((row, slot) => {
 		const card = cardOf(row);
 		const pinQuiz = form === 'flashcards' ? undefined : pinQuizFor(row);
-		if (pinQuiz) return pinQuiz;
 		if (form !== 'flashcards' && card?.state === 2 && card.stability >= 7) {
 			settled += 1;
 			if (settled % 3 === 0) return { artwork_id: row.id, mode: 'quiz_typed', options: [] };
@@ -381,6 +380,7 @@ function reviewSession({
 				form === 'mixed' && kind !== 'style' ? quizFor(row, 'quiz_style', pool) : undefined;
 			if (settled % 3 === 1 && options) return { artwork_id: row.id, mode: 'quiz_style', options };
 		}
+		if (pinQuiz) return pinQuiz;
 		const modes =
 			form === 'flashcards'
 				? []
@@ -932,9 +932,14 @@ async function mockSupabase(context) {
 		}
 		if (url.pathname === '/rest/v1/rpc/note_gap_artwork') {
 			const excluded = request.postDataJSON()?.excluded ?? [];
-			const row = ARTWORKS.find((artwork) => hasImage(artwork) && !excluded.includes(artwork.id));
 			const notes = 'Apsyda zamyka nawę od wschodu.\n\nNad ołtarzem głowica z szerokim abakusem.';
-			return json(route, row ? { id: row.id, notes } : null);
+			const rows = ARTWORKS.filter(
+				(artwork) => hasImage(artwork) && !excluded.includes(artwork.id)
+			);
+			return json(
+				route,
+				rows.slice(0, 3).map((row) => ({ id: row.id, notes }))
+			);
 		}
 		if (url.pathname === '/rest/v1/rpc/collection_statistics') {
 			return json(route, collectionStatistics());
@@ -948,6 +953,12 @@ async function mockSupabase(context) {
 			return json(route, reviewSession(request.postDataJSON() ?? {}));
 		}
 		if (url.pathname === '/rest/v1/rpc/confused_pairs') return json(route, CONFUSED_PAIRS);
+		if (url.pathname === '/rest/v1/rpc/extra_round') {
+			const terms = GLOSSARY_ENTRIES.filter((entry) => entry.definition)
+				.slice(0, 6)
+				.map((entry) => ({ id: entry.id, card: null }));
+			return json(route, { terms, symbols: [], events: [] });
+		}
 		if (url.pathname === '/rest/v1/rpc/save_flag') return json(route, true);
 		if (url.pathname === '/rest/v1/rpc/flag_count') return json(route, LEARNER_FLAGS.length);
 		if (url.pathname === '/rest/v1/learner_flags') {

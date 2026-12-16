@@ -156,6 +156,7 @@
 				error={nameError}
 				label={m.common.name}
 				maxlength={FIELD_NAME_MAX_LENGTH}
+				required
 				bind:value={draft.name}
 			/>
 			<TextField

@@ -62,5 +62,10 @@
 		header {
 			display: none;
 		}
+
+		header + :global(section) {
+			padding-block-start: 0;
+			border-block-start: none;
+		}
 	}
 </style>
