@@ -14,7 +14,7 @@ export const pl = {
 		email: 'E-mail',
 		password: 'Hasło',
 		network:
-			'Nie udało się połączyć z serwerem. Sprawdź połączenie z internetem i spróbuj jeszcze raz.',
+			'Nie udało się połączyć z serwerem. Sprawdź swoje połączenie z internetem i spróbuj jeszcze raz.',
 		unexpectedError: 'Coś poszło nie tak. Spróbuj jeszcze raz za chwilę.'
 	},
 	validation: {
