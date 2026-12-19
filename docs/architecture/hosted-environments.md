@@ -15,7 +15,7 @@ Production is served at `https://studyatelier.art` ([ADR-0136](../decisions/0136
 - Rules, Redirect Rules: `www to root` sends `www.studyatelier.art` with a 301 to `https://studyatelier.art` with the same path and query.
 - Bulk Redirects (account level): `study-atelier.pages.dev` redirects with a 301 to `https://studyatelier.art`, keeping the path and query, without subdomains, so `develop.study-atelier.pages.dev` is untouched.
 - Supabase production, Authentication, URL Configuration: Site URL `https://studyatelier.art`, redirect URL `https://studyatelier.art/**`.
-- Email Routing: `kontakt@studyatelier.art` is forwarded to the owner's Gmail.
+- Email Routing: `kontakt@studyatelier.art` is forwarded to the owner's Gmail. `admin@studyatelier.art` is forwarded to the owner too; it is the email of the separate admin account that signs in to `/mcp` ([runbook](runbook.md#mcp-connector-in-claudeai)).
 
 DNS records of `studyatelier.art` besides those Pages adds:
 

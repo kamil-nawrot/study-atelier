@@ -176,7 +176,10 @@ sequenceDiagram
 3. Supabase sends the browser to the app's consent page `/oauth/consent?authorization_id=…` (`ConsentView` in `#lib/mcp`). A signed-out user goes to `/sign-in?authorization_id=…` first and comes back after signing in. A request the user has already approved returns to claude.ai at once; otherwise the page names the client, the account and the host it returns to, and "Zezwól" or "Odmów" sends the decision to Supabase and follows the returned URL.
 4. With the access token, each MCP request is checked with `GET /auth/v1/user` (`#lib/mcp/token-verifier/token-verifier.ts`), and a new MCP server answers it statelessly. A tool reads PostgREST with the same token, so RLS applies as for the user in the app; the secret key is never used.
 5. Only admins use `/mcp`: after the token check, `is_admin()` is called with the same token under RLS (`#lib/mcp/admin-data/admin-data.ts`). A valid token of a user who is not an admin gets `403`; a failed check, `500`.
-6. Tools: `list_exhibits` lists the code, the published name, the room, the position and the `hidden` flag of each exhibit (`#lib/mcp/exhibits-data/exhibits-data.ts`).
+6. Tools, registered in `#lib/mcp/mcp-server/mcp-server.ts` and `#lib/mcp/exhibit-tools/exhibit-tools.ts`; their descriptions tell Claude that the texts are Polish and that the owner publishes in `/admin`:
+   - `list_exhibits` lists the code, the published name, the room, the position, the `hidden` flag and whether a draft exists for each exhibit (`#lib/mcp/exhibits-data/exhibits-data.ts`).
+   - `get_exhibit` reads one exhibit by its code: its number of tiers, its published texts and its draft, if any, each with the name, the description and the curiosities with their tier, text and source. An unknown code is a tool error.
+   - `save_exhibit_draft` writes the whole draft of one exhibit (`#lib/mcp/exhibit-texts-data/exhibit-texts-data.ts`). It first checks the input against the constraints of the tables (`#lib/mcp/exhibit-draft/exhibit-draft.ts`) and lists every problem, then calls `save_exhibit_draft`, a `security invoker` function that replaces the draft and its curiosities in one transaction under the draft-only RLS. Texts equal to the published version write nothing. No tool publishes or discards a draft.
 
 ## 7. Deployment view
 
