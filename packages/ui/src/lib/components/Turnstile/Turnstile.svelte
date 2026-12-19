@@ -1,14 +1,13 @@
 <script lang="ts">
-	import { TURNSTILE_SITE_KEY } from '$app/env/public';
-	import { locale } from '#lib/i18n/i18n.ts';
-	import { loadTurnstile, pageTheme, type TurnstileApi } from '#lib/auth/turnstile/turnstile.ts';
+	import { loadTurnstile, pageTheme, type TurnstileApi } from '../../turnstile/turnstile';
 
 	type Props = {
 		sitekey?: string;
+		language?: string;
 		timeout?: number;
 	};
 
-	let { sitekey = TURNSTILE_SITE_KEY, timeout = 15000 }: Props = $props();
+	let { sitekey, language = 'auto', timeout = 15000 }: Props = $props();
 
 	const RETRY_MS = 1500;
 
@@ -42,7 +41,7 @@
 					appearance: 'interaction-only',
 					size: 'flexible',
 					theme: pageTheme(),
-					language: locale,
+					language,
 					callback: (value) => {
 						token = value;
 						failed = false;

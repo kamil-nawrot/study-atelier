@@ -1,6 +1,6 @@
 # 0358. Edit curated content in an admin area and through MCP without a release
 
-- Status: accepted
+- Status: accepted; the admin area as a route of the learner app is superseded by [0361](0361-build-the-admin-panel-as-a-separate-app.md)
 - Date: 2026-12-15
 
 ## Context and problem statement

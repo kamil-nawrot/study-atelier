@@ -2,12 +2,12 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { Alert, Button, Form, TextField } from '@study-atelier/ui';
+	import { Alert, Button, Form, TextField, Turnstile } from '@study-atelier/ui';
 	import { accountDeleted } from '#lib/auth/account-deleted/account-deleted.svelte.ts';
 	import { sessionEnded } from '#lib/auth/expired-session/expired-session.svelte.ts';
 	import { signIn } from '#lib/auth/account-data/account-data.ts';
 	import AuthLayout from '#lib/auth/components/AuthLayout/AuthLayout.svelte';
-	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
+	import { turnstileProps } from '#lib/auth/turnstile/turnstile.ts';
 	import { validateEmail, validateRequiredPassword } from '#lib/auth/validation/validation.ts';
 	import { m } from '#lib/i18n/i18n.ts';
 	import { afterSignInPath } from '#lib/mcp/consent-paths/consent-paths.ts';
@@ -71,7 +71,7 @@
 				<a class="caption" href={resolve('/(auth)/forgot-password')}>{m.signIn.forgotPassword}</a>
 			{/snippet}
 		</TextField>
-		<Turnstile bind:this={turnstile} />
+		<Turnstile {...turnstileProps} bind:this={turnstile} />
 		<Button disabled={submitting} fullWidth type="submit" variant="primary">
 			{submitting ? m.signIn.submitting : m.signIn.submit}
 		</Button>

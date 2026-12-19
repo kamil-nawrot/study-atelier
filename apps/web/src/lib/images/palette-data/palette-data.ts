@@ -1,6 +1,6 @@
 import type { ArtworkImageInput } from '#lib/catalogue/types/artwork-image-input.ts';
 import type { PaletteColour } from '#lib/catalogue/types/palette-colour.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
 
 type SourceColumn = 'source_image_file' | 'own_image_path' | 'own_image_url' | 'album_image_path';

@@ -1,6 +1,6 @@
 import { m } from '#lib/i18n/i18n.ts';
 import { removeOwnImage } from '#lib/images/own-image-data/own-image-data.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { failureMessage } from '#lib/auth/expired-session-data/expired-session-data.ts';
 import { cacheKeys, forgetCached } from '#lib/shared/data/data-cache/data-cache.ts';
 import { checkCommonsImages } from '#lib/images/broken-images/broken-images.ts';

@@ -119,6 +119,13 @@ Inside a module (example: `wall`):
 - A view takes its narrowing parameter to the database ([ADR-0167](../decisions/0167-load-the-whole-collection-only-in-views-that-show-it.md)): a view that shows a few rows asks for those rows by id, value, term or phrase, and never loads the whole collection, the card index or every note to filter them in the browser. The whole collection is loaded only by the views that show all of it: the wall, the timeline, the review, the chronicle and the map. A fetch of one row by id may run when the learner hovers or opens something, such as a glossary definition on its card; a fetch that filters in the app may not.
 - Files in `routes/` connect pieces: they read data, call module functions and render components. Logic (Supabase calls, validation, mapping, formatting) lives in `lib/<module>`. When the script of a page grows past about 80 lines, its logic moves into a view component of its module, with a state class when the component's script would pass 200 lines, and the page keeps `load`, `snapshot`, navigation and the snippets it hands to `AtelierLayout`. The wall is the example: `routes/(app)/atelier/+page.svelte` creates a `WallView` (`wall/wall-view/wall-view.svelte.ts`) and renders `WallTools` in the bar, the filter panel, the period strip and `WallPage` inside the layout.
 
+## Admin app and shared packages
+
+- `apps/admin`, the admin panel ([ADR-0361](../decisions/0361-build-the-admin-panel-as-a-separate-app.md)), follows the web app layout above with the same lint, limits and dependency rules (`pnpm lint` in `apps/admin`): `routes/` with the groups `(auth)` (sign-in) and `(admin)` (the sections, behind the admin check), `lib/shared/` with its own Supabase client, `lib/i18n/` with its own dictionary, `lib/auth/` for sign-in, the session and the admin check, and `lib/shell/` for `AdminLayout`, the side rail and the bottom bar, imported only from `routes/`. A section's page renders inside `AdminLayout`; each new section gets a module named like it (`exhibits`, `feedback`, `announcements`).
+- The panel imports nothing from `apps/web` and the learner app nothing from the panel. Code both need moves into a package, only once the second app needs it, in the same pull request that switches the first app to it.
+- `packages/database` holds the generated `database.types.ts`, `createDatabaseClient` and the session helpers. It knows nothing of SvelteKit: each app passes its own environment values and client, so only `*-data.ts` files of the apps reach Supabase. Its files follow the folder rule (`src/client/client.ts`) and are imported by path, `@study-atelier/database/client.ts`.
+- `packages/ui` serves both apps: the Turnstile widget (`Turnstile` with the `sitekey` and `language` an app passes, in `apps/web` and `apps/admin` through `turnstileProps` of `lib/auth/turnstile/turnstile.ts`) and the Polish texts of the library, `polishUiMessages` from `@study-atelier/ui/polish-ui-messages`, which each app's dictionary takes as its `ui`. The texts have their own entry so that the Playwright specs, which read the dictionary, load no Svelte file.
+
 ## Size limits
 
 | What                                | Limit     |
@@ -174,7 +181,7 @@ Inside a module (example: `wall`):
 
 ## Imports
 
-- Code in `apps/web` imports from another folder through `#lib/...` with the file extension, for example `#lib/auth/validation/validation.ts`. The alias comes from `imports` in `package.json`.
+- Code in `apps/web` and `apps/admin` imports from another folder through `#lib/...` with the file extension, for example `#lib/auth/validation/validation.ts`. The alias comes from `imports` in `package.json`.
 - Files in the same folder import each other with a relative path (`./errors.ts`).
 
 ## Routes and navigation

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Alert, Button, Checkbox, Form, TextField } from '@study-atelier/ui';
+	import { Alert, Button, Checkbox, Form, TextField, Turnstile } from '@study-atelier/ui';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { accountDeleted } from '#lib/auth/account-deleted/account-deleted.svelte.ts';
 	import { changePassword, requestEmailChange } from '#lib/auth/account-data/account-data.ts';
-	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
+	import { turnstileProps } from '#lib/auth/turnstile/turnstile.ts';
 	import {
 		MIN_PASSWORD_LENGTH,
 		validateEmail,
@@ -145,7 +145,7 @@
 				bind:value={newPassword}
 			/>
 			<Checkbox label={m.settings.account.signOutOthers} bind:checked={signOutOthers} />
-			<Turnstile bind:this={turnstile} />
+			<Turnstile {...turnstileProps} bind:this={turnstile} />
 			<div class="actions">
 				<Button disabled={passwordForm.busy} type="submit">
 					{passwordForm.busy ? m.settings.account.submitting : m.settings.account.submit}

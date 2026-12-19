@@ -11,7 +11,7 @@ import {
 	type PosterColumns
 } from '#lib/exhibitions/exhibition-poster/exhibition-poster.ts';
 import { fetchAll } from '#lib/shared/data/fetch-all/fetch-all.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
 import type { Exhibition } from '#lib/exhibitions/types/exhibition.ts';
 import type { ExhibitionPoster } from '#lib/exhibitions/types/exhibition-poster.ts';

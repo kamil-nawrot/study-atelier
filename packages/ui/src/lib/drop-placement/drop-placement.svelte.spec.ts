@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
-import { DROP_OVER, DROP_UP, dropPlacement, placeDrop } from './drop-placement.ts';
+import { DROP_OVER, DROP_UP, dropPlacement, placeDrop, screenBand } from './drop-placement.ts';
 
 let stage: HTMLElement;
 
@@ -305,5 +305,18 @@ describe('placeDrop', () => {
 		await nextFrame();
 
 		expect(list.hasAttribute(DROP_UP)).toBe(false);
+	});
+});
+
+describe('screenBand', () => {
+	it('measures the whole window for a field outside the page', async () => {
+		await page.viewport(800, 600);
+		const box = document.createElement('div');
+		const anchor = document.createElement('div');
+		box.append(anchor);
+
+		const band = screenBand(anchor, new DOMRect(0, 0, 100, 40), true);
+
+		expect(band.bottom).toBe(600);
 	});
 });

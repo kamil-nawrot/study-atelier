@@ -52,6 +52,7 @@ export { default as ToggleTag } from './components/ToggleTag/ToggleTag.svelte';
 export { default as ToggleTiles } from './components/ToggleTiles/ToggleTiles.svelte';
 export { default as TextButton } from './components/TextButton/TextButton.svelte';
 export { default as Tooltip } from './components/Tooltip/Tooltip.svelte';
+export { default as Turnstile } from './components/Turnstile/Turnstile.svelte';
 export { default as Toast } from './components/Toast/Toast.svelte';
 export { default as ValueField } from './components/ValueField/ValueField.svelte';
 export { maskedSegments, mentionsTerm, noteText } from './notes-markdown/notes-markdown';

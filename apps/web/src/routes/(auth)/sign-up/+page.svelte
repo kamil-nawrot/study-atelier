@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { Alert, Button, Form, TextField } from '@study-atelier/ui';
+	import { Alert, Button, Form, TextField, Turnstile } from '@study-atelier/ui';
 	import { signUp } from '#lib/auth/account-data/account-data.ts';
 	import AuthLayout from '#lib/auth/components/AuthLayout/AuthLayout.svelte';
-	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
+	import { turnstileProps } from '#lib/auth/turnstile/turnstile.ts';
 	import {
 		MIN_PASSWORD_LENGTH,
 		validateEmail,
@@ -92,7 +92,7 @@
 			bind:value={password}
 		/>
 		<LegalConsent error={consentError} bind:checked={consented} />
-		<Turnstile bind:this={turnstile} />
+		<Turnstile {...turnstileProps} bind:this={turnstile} />
 		<Button disabled={submitting} fullWidth type="submit" variant="primary">
 			{submitting ? m.signUp.submitting : m.signUp.submit}
 		</Button>

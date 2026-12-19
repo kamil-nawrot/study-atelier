@@ -4,7 +4,7 @@ import { IMAGES_BUCKET, OWN_IMAGE_CACHE_SECONDS } from '#lib/images/bucket/bucke
 import { removeOwnImage } from '#lib/images/own-image-data/own-image-data.ts';
 import { quotaMessage } from '#lib/images/storage-usage-data/storage-usage-data.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
-import type { Database } from '#lib/shared/data/database.types.ts';
+import type { Database } from '@study-atelier/database/database.types.ts';
 import { avatarPathOf } from '#lib/profile/avatar/avatar.ts';
 import { profileErrorMessage } from '#lib/profile/errors/errors.ts';
 import { emptyProfile, normalizedName, rankFormOf } from '#lib/profile/profile/profile.ts';

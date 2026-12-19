@@ -111,6 +111,87 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  admin:
+    name: Admin app
+    if: github.event_name != 'workflow_dispatch' || github.ref_name == 'develop' || github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ github.event_name != 'pull_request' && (github.ref_name == 'main' && 'production' || 'develop') || '' }}
+    env:
+      SUPABASE_URL: ${{ github.event_name == 'pull_request' && 'https://test.supabase.co' || secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ github.event_name == 'pull_request' && 'test-key' || secrets.SUPABASE_PUBLISHABLE_KEY }}
+      TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: |
+          pnpm --filter @study-atelier/admin lint
+          pnpm --filter @study-atelier/database lint
+
+      - name: Type check
+        run: |
+          pnpm --filter @study-atelier/admin check
+          pnpm --filter @study-atelier/database check
+
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(pnpm --filter @study-atelier/admin exec playwright --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Playwright browser
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
+        run: pnpm --filter @study-atelier/admin exec playwright install --only-shell chromium
+
+      - name: Unit and component tests with coverage
+        run: |
+          pnpm --filter @study-atelier/admin test:coverage
+          pnpm --filter @study-atelier/database test:coverage
+
+      - name: Coverage summary
+        if: ${{ !cancelled() && hashFiles('apps/admin/coverage/coverage-summary.json') != '' }}
+        run: |
+          node .github/scripts/coverage-summary.mjs "Admin app" apps/admin/coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+          node .github/scripts/coverage-summary.mjs "Database package" packages/database/coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Coverage thresholds only go up
+        run: |
+          node .github/scripts/coverage-ratchet.mjs apps/admin/vite.config.ts apps/admin/coverage/coverage-summary.json
+          node .github/scripts/coverage-ratchet.mjs packages/database/vite.config.ts packages/database/coverage/coverage-summary.json
+
+      - name: Build
+        run: pnpm --filter @study-atelier/admin build
+
+      - name: Keep the build for the deploy job
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: admin-build-${{ github.sha }}
+          path: |
+            apps/admin/.svelte-kit/cloudflare
+            apps/admin/.svelte-kit/cloudflare-tmp
+            apps/admin/.svelte-kit/output/server
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
   database:
     name: Database migrations
     needs: [web, migrations]
@@ -216,3 +297,60 @@ jobs:
           pnpm exec wrangler pages deploy --project-name study-atelier --branch "$DEPLOY_BRANCH" --commit-hash "$DEPLOY_COMMIT" | tee deploy.log
           url=$(grep -oE 'https://[^ ]+\.pages\.dev' deploy.log | tail -n 1 || true)
           echo "Deployed \`$DEPLOY_BRANCH\` to $url" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy-admin:
+    name: Deploy the admin panel to Cloudflare Pages
+    needs: [admin, database]
+    if: github.event_name != 'pull_request' && (github.ref_name == 'develop' || github.ref_name == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ github.ref_name == 'main' && 'production' || 'develop' }}
+    env:
+      CLOUDFLARE_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+
+      - uses: pnpm/action-setup@v6
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+
+      - uses: actions/setup-node@v7
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+        run: pnpm install --frozen-lockfile --filter @study-atelier/admin...
+
+      - uses: actions/download-artifact@v8
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+        with:
+          name: admin-build-${{ github.sha }}
+          path: apps/admin/.svelte-kit
+
+      - name: Create Cloudflare Pages project
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+        working-directory: apps/admin
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ! pnpm exec wrangler pages project list --json | jq -e 'any(.[]; .["Project Name"] == "study-atelier-admin")' > /dev/null; then
+            pnpm exec wrangler pages project create study-atelier-admin --production-branch main
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+        working-directory: apps/admin
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_BRANCH: ${{ github.ref_name }}
+          DEPLOY_COMMIT: ${{ github.sha }}
+        run: |
+          pnpm exec wrangler pages deploy --project-name study-atelier-admin --branch "$DEPLOY_BRANCH" --commit-hash "$DEPLOY_COMMIT" | tee deploy.log
+          url=$(grep -oE 'https://[^ ]+\.pages\.dev' deploy.log | tail -n 1 || true)
+          echo "Deployed the admin panel from \`$DEPLOY_BRANCH\` to $url" >> "$GITHUB_STEP_SUMMARY"

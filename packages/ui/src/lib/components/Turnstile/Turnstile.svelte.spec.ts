@@ -1,16 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import {
-	loadTurnstile,
-	type TurnstileApi,
-	type TurnstileOptions
-} from '#lib/auth/turnstile/turnstile.ts';
+import { loadTurnstile, type TurnstileApi, type TurnstileOptions } from '../../turnstile/turnstile';
 import Turnstile from './Turnstile.svelte';
 
 type TurnstileWindow = Window & { turnstile?: TurnstileApi };
 
-vi.mock('#lib/auth/turnstile/turnstile.ts', async (importOriginal) => ({
-	...(await importOriginal<typeof import('#lib/auth/turnstile/turnstile.ts')>()),
+vi.mock('../../turnstile/turnstile', async (importOriginal) => ({
+	...(await importOriginal<typeof import('../../turnstile/turnstile')>()),
 	loadTurnstile: vi.fn()
 }));
 
@@ -46,8 +42,8 @@ describe('Turnstile', () => {
 		expect(api.render).not.toHaveBeenCalled();
 	});
 
-	it('appears only when Cloudflare needs the learner, fills the form and speaks Polish', async () => {
-		await render(Turnstile, { sitekey: 'site-key' });
+	it('appears only when Cloudflare needs the user, fills the form and speaks the given language', async () => {
+		await render(Turnstile, { sitekey: 'site-key', language: 'pl' });
 
 		await vi.waitFor(() => expect(options).toBeDefined());
 		expect(options).toMatchObject({
@@ -56,6 +52,13 @@ describe('Turnstile', () => {
 			size: 'flexible',
 			language: 'pl'
 		});
+	});
+
+	it('lets Cloudflare pick the language when none is given', async () => {
+		await render(Turnstile, { sitekey: 'site-key' });
+
+		await vi.waitFor(() => expect(options).toBeDefined());
+		expect(options?.language).toBe('auto');
 	});
 
 	it('waits for the token and hands it out until reset', async () => {
@@ -128,6 +131,32 @@ describe('Turnstile', () => {
 		await expect(component.getToken()).resolves.toBeUndefined();
 		await vi.waitFor(() => expect(loadTurnstile).toHaveBeenCalledTimes(2));
 		await vi.waitFor(() => expect(options).toBeDefined());
+	});
+
+	it('waits for a fresh token after the old one expires', async () => {
+		const { component } = await render(Turnstile, { sitekey: 'site-key' });
+		await vi.waitFor(() => expect(options).toBeDefined());
+
+		options?.callback('token-1');
+		options?.['expired-callback']();
+		const token = component.getToken();
+		options?.callback('token-2');
+		await expect(token).resolves.toBe('token-2');
+	});
+
+	it('draws no widget when the form goes away before the script loads', async () => {
+		let finish: (loaded: TurnstileApi) => void = () => {};
+		const loading = new Promise<TurnstileApi>((resolve) => {
+			finish = resolve;
+		});
+		vi.mocked(loadTurnstile).mockReturnValueOnce(loading);
+		const { unmount } = await render(Turnstile, { sitekey: 'site-key' });
+		await vi.waitFor(() => expect(loadTurnstile).toHaveBeenCalledOnce());
+
+		unmount();
+		finish(api);
+		await loading;
+		expect(api.render).not.toHaveBeenCalled();
 	});
 
 	it('removes the widget when the form goes away', async () => {

@@ -23,7 +23,9 @@ To be described once the stack decisions are accepted.
 
 To be described with C4 container and component diagrams.
 
-- `apps/web`: the SvelteKit app.
+- `apps/web`: the SvelteKit app of the learners.
+- `apps/admin`: the admin panel, a SvelteKit app of its own at `admin.studyatelier.art` for the exhibit texts, feedback and announcements, open only to admins ([ADR-0361](../decisions/0361-build-the-admin-panel-as-a-separate-app.md)). It uses the same Supabase project per environment as `apps/web` and keeps its own session, so the owner can be signed in to both at once.
+- `packages/database`: what both apps need to talk to Supabase: the generated `database.types.ts` ([ADR-0043](../decisions/0043-generate-database-types-from-the-migrations.md)), the typed client factory `createDatabaseClient` and the session helpers `currentSession` and `watchSession`. Each app creates its own client from it in `lib/shared/data/supabase/supabase.ts`.
 - `packages/ui`: shared Svelte components, token CSS, fonts and base styles, documented in Storybook ([ADR-0013](../decisions/0013-component-library-with-storybook.md)); interface icons come from Lucide through its `Icon` component ([ADR-0017](../decisions/0017-ui-icons-from-lucide.md)).
 - `apps/web/static/albums`: the curated albums, static files checked against their schema ([albums.md](albums.md)).
 
@@ -181,16 +183,17 @@ sequenceDiagram
 ## 7. Deployment view
 
 - The web app is a SvelteKit build for Cloudflare Pages, project `study-atelier`.
+- The admin panel is a SvelteKit build for its own Pages project, `study-atelier-admin`. The `admin` job of `ci.yml` checks, tests and builds it with `packages/database` on every pull request, and the `deploy-admin` job deploys it after a push to `develop` or `main`, once the `database` job has applied the migrations; it creates the project when it is missing ([ADR-0361](../decisions/0361-build-the-admin-panel-as-a-separate-app.md)).
 - GitHub Actions ([`ci.yml`](../../.github/workflows/ci.yml)) runs lint, type check, unit and component tests and the build, keeps the build, and after a push to `develop` or `main` deploys it with Wrangler in the `deploy` job once the `database` job has applied the migrations ([ADR-0011](../decisions/0011-deploy-from-github-actions.md), [ADR-0284](../decisions/0284-apply-the-migrations-before-deploying-the-app.md)). To save free runner minutes, the [UI library](../../.github/workflows/ui.yml) and [migrations](../../.github/workflows/migrations.yml) checks run on a pull request only when it touches their files, and a change to documentation alone starts no CI; every push to `develop` and `main` runs all checks. When GitHub loses a push event, as after a failed merge, `ci.yml` can be started by hand on `develop` or `main` (`gh workflow run ci.yml --ref develop`), with the same jobs as a push; started on another branch it runs nothing.
 - The worker of the Pages project also serves `/api/image-proxy`, which lets the browser read the colours of linked images from hosts without CORS ([ADR-0223](../decisions/0223-read-colours-of-linked-images-through-an-image-proxy.md)).
 - The same worker serves the MCP endpoint `/mcp` and its metadata `/.well-known/oauth-protected-resource/mcp` ([MCP endpoint](#mcp-endpoint)).
 - The same workflow checks `packages/ui` and builds its Storybook without deploying it ([ADR-0013](../decisions/0013-component-library-with-storybook.md)).
 
-| Trigger           | Deployment                                   |
-| ----------------- | -------------------------------------------- |
-| Push to `main`    | Production at `studyatelier.art`             |
-| Push to `develop` | Preview at `develop.study-atelier.pages.dev` |
-| Pull request      | Checks only, no deployment                   |
+| Trigger           | Deployment                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| Push to `main`    | Production at `studyatelier.art` and `admin.studyatelier.art`                            |
+| Push to `develop` | Preview at `develop.study-atelier.pages.dev` and `develop.study-atelier-admin.pages.dev` |
+| Pull request      | Checks only, no deployment                                                               |
 
 - `develop` and `production` each have their own Supabase project and GitHub environment. Migrations in [`supabase/migrations`](../../supabase/migrations) are applied by the `database` job in `ci.yml` after a push to `develop` (develop database) or `main` (production database) ([ADR-0037](../decisions/0037-separate-databases-for-develop-and-production.md), setup in [hosted environments](hosted-environments.md)). Before migrating production the job saves an encrypted dump, and a weekly workflow saves the production database and images ([backups](backups.md)).
 - The scheduled workflow [`supabase-keep-alive.yml`](../../.github/workflows/supabase-keep-alive.yml) calls the `keep_alive()` database function of both projects daily so the free projects are not paused.
@@ -201,7 +204,7 @@ sequenceDiagram
 ## 8. Crosscutting concepts
 
 - Authentication: Supabase Auth from the browser with email and password; the session lives in `localStorage` and server-side rendering is off ([ADR-0016](../decisions/0016-supabase-auth-in-the-browser.md)).
-- UI text: typed message dictionaries in `apps/web/src/lib/i18n`, Polish only for now ([ADR-0015](../decisions/0015-typed-message-dictionaries-for-i18n.md)).
+- UI text: typed message dictionaries in `apps/web/src/lib/i18n` and `apps/admin/src/lib/i18n`, Polish only for now; the Polish texts of the library are `polishUiMessages` in `packages/ui` ([ADR-0015](../decisions/0015-typed-message-dictionaries-for-i18n.md)).
 - UI patterns: tokens, the component library and base styles carry the shared look and behaviour; the remaining rules are in [ui-patterns.md](../guidelines/ui-patterns.md) ([ADR-0019](../decisions/0019-encode-ui-standards-in-tokens-and-the-library.md)).
 
 ## 9. Architecture decisions

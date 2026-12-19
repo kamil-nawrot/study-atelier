@@ -12,6 +12,7 @@
 			"svelte": "./src/lib/index.ts",
 			"default": "./src/lib/index.ts"
 		},
+		"./polish-ui-messages": "./src/lib/polish-ui-messages/polish-ui-messages.ts",
 		"./styles.css": "./src/lib/styles/index.css"
 	},
 	"svelte": "./src/lib/index.ts",

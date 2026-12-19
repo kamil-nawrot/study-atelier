@@ -8,14 +8,22 @@ test('picks the checks from the changed files', () => {
 		'Conventions',
 		'Markdown',
 		'Web app',
+		'Admin app',
 		'End-to-end'
 	]);
-	assert.deepEqual(defaultChecks(['.claude/hooks/a.mjs']), ['Conventions', 'Web app']);
+	assert.deepEqual(defaultChecks(['.claude/hooks/a.mjs']), ['Conventions', 'Web app', 'Admin app']);
 	assert.deepEqual(defaultChecks(['packages/ui/src/a.ts', 'supabase/migrations/1_a.sql']), [
 		'Conventions',
 		'Web app',
+		'Admin app',
 		'UI library',
 		'Migrations on local Supabase',
+		'End-to-end'
+	]);
+	assert.deepEqual(defaultChecks(['packages/database/src/session/session.ts']), [
+		'Conventions',
+		'Web app',
+		'Admin app',
 		'End-to-end'
 	]);
 });
@@ -24,18 +32,26 @@ test('waits for the jobs a workflow or a shared config starts', () => {
 	assert.deepEqual(defaultChecks(['pnpm-lock.yaml']), [
 		'Conventions',
 		'Web app',
+		'Admin app',
 		'UI library',
 		'End-to-end'
 	]);
-	assert.deepEqual(defaultChecks(['lint/rule.js']), ['Conventions', 'Web app', 'UI library']);
+	assert.deepEqual(defaultChecks(['lint/rule.js']), [
+		'Conventions',
+		'Web app',
+		'Admin app',
+		'UI library'
+	]);
 	assert.deepEqual(defaultChecks(['.github/workflows/migrations.yml']), [
 		'Conventions',
 		'Web app',
+		'Admin app',
 		'Migrations on local Supabase'
 	]);
 	assert.deepEqual(defaultChecks(['.github/workflows/e2e.yml']), [
 		'Conventions',
 		'Web app',
+		'Admin app',
 		'End-to-end'
 	]);
 });

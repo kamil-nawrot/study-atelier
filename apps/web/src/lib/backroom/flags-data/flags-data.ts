@@ -4,7 +4,7 @@ import { flagPayload, type FlagPayload } from '#lib/backroom/flag-payload/flag-p
 import type { FlagDraft } from '#lib/backroom/types/flag-draft.ts';
 import type { FlagPin } from '#lib/backroom/types/flag-pin.ts';
 import type { RestorableFlag } from '#lib/backroom/types/restorable-flag.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
 
 const PLACE_TOLERANCE = 1e-9;
