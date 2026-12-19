@@ -4,7 +4,7 @@ import { ARTWORK_IMAGE_COLUMNS, imageOf } from '#lib/images/image-record/image-r
 import type { ImageRow } from '#lib/images/types/image-row.ts';
 import { fragmentLenses } from '#lib/pins/fragment-lenses/fragment-lenses.ts';
 import type { PinFragment } from '#lib/pins/types/pin-fragment.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { fetchAll } from '#lib/shared/data/fetch-all/fetch-all.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
 import { isUuid } from '#lib/shared/utils/ids/ids.ts';

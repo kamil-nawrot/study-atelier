@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Database } from '#lib/shared/data/database.types.ts';
+import type { Database } from '@study-atelier/database/database.types.ts';
 import type { McpConfig } from '#lib/mcp/types/mcp-config.ts';
 
 type AdminResult = { admin: boolean } | { error: string };

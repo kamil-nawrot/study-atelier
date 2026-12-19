@@ -24,6 +24,7 @@
 		"@lucide/svelte": "^1.55.0",
 		"@playwright/test": "^1.64.0",
 		"@sentry/vite-plugin": "^5.4.1",
+		"@study-atelier/database": "workspace:*",
 		"@study-atelier/ui": "workspace:*",
 		"@sveltejs/adapter-cloudflare": "^8.0.0",
 		"@sveltejs/kit": "^3.0.0",

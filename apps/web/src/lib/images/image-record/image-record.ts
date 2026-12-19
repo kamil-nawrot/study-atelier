@@ -7,7 +7,7 @@ import { reportImageCheck } from '#lib/images/broken-images/broken-images.ts';
 import type { ArtworkImageInput } from '#lib/catalogue/types/artwork-image-input.ts';
 import type { StoredImage } from '#lib/images/types/stored-image.ts';
 import { storedPalette } from '#lib/images/palette/palette.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import type { ImageRow } from '#lib/images/types/image-row.ts';
 
 export const IMAGE_COLUMNS = [

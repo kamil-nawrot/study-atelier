@@ -1,6 +1,6 @@
 import { failureMessage } from '#lib/auth/expired-session-data/expired-session-data.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
-import type { Database } from '#lib/shared/data/database.types.ts';
+import type { Database } from '@study-atelier/database/database.types.ts';
 import { profileErrorMessage } from '#lib/profile/errors/errors.ts';
 import {
 	defaultPreferences,

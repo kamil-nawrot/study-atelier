@@ -3,7 +3,7 @@ import { IMAGES_BUCKET, OWN_IMAGE_CACHE_SECONDS } from '#lib/images/bucket/bucke
 import { m } from '#lib/i18n/i18n.ts';
 import { isRowLimitError } from '#lib/shared/data/errors/errors.ts';
 import { forgetCached } from '#lib/shared/data/data-cache/data-cache.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
 import type { ExportRow } from '#lib/data-transfer/types/export-row.ts';
 import type { Upload } from '#lib/data-transfer/types/upload.ts';

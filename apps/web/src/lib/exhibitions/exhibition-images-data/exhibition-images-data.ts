@@ -8,7 +8,7 @@ import {
 } from '#lib/images/image-record/image-record.ts';
 import type { ExhibitionSummary } from '#lib/exhibitions/types/exhibition-summary.ts';
 import type { ImageRow } from '#lib/images/types/image-row.ts';
-import type { Json } from '#lib/shared/data/database.types.ts';
+import type { Json } from '@study-atelier/database/database.types.ts';
 import { supabase } from '#lib/shared/data/supabase/supabase.ts';
 
 type ImagesResult = {
