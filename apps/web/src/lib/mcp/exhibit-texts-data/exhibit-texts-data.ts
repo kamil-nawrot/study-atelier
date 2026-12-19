@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/shared/data/database.types.ts';
 import type { ExhibitDetails } from '#lib/mcp/types/exhibit-details.ts';
 import type { ExhibitDraft } from '#lib/mcp/types/exhibit-draft.ts';
@@ -15,7 +15,7 @@ type TextsRow = {
 	exhibit_curiosities: ExhibitVersion['curiosities'];
 };
 
-function client(token: string, config: McpConfig) {
+function client(token: string, config: McpConfig): SupabaseClient<Database> {
 	return createClient<Database>(config.supabaseUrl, config.publishableKey, {
 		accessToken: async () => token
 	});
