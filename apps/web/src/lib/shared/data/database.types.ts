@@ -2543,6 +2543,15 @@ export type Database = {
         Args: { details: Json; target_era: string };
         Returns: undefined;
       };
+      save_exhibit_draft: {
+        Args: {
+          draft_about: string;
+          draft_curiosities: Json;
+          draft_name: string;
+          exhibit_code: string;
+        };
+        Returns: boolean;
+      };
       save_exhibition: {
         Args: {
           exhibition_id: string;
