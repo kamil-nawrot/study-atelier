@@ -1,4 +1,4 @@
-import { polishUiMessages } from '@study-atelier/ui';
+import { polishUiMessages } from '@study-atelier/ui/polish-ui-messages';
 
 const appName = 'Study Atelier';
 

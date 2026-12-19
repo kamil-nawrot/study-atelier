@@ -57,7 +57,6 @@ export { default as Toast } from './components/Toast/Toast.svelte';
 export { default as ValueField } from './components/ValueField/ValueField.svelte';
 export { maskedSegments, mentionsTerm, noteText } from './notes-markdown/notes-markdown';
 export { defaultUiMessages, setUiMessages } from './messages/messages';
-export { polishUiMessages } from './polish-ui-messages/polish-ui-messages';
 export {
 	overlayScrollbar,
 	overlaysScrollbars,
