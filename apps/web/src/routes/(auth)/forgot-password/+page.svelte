@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Alert, Button, Form, TextField } from '@study-atelier/ui';
+	import { Alert, Button, Form, TextField, Turnstile } from '@study-atelier/ui';
 	import { requestPasswordReset } from '#lib/auth/account-data/account-data.ts';
 	import AuthLayout from '#lib/auth/components/AuthLayout/AuthLayout.svelte';
-	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
+	import { turnstileProps } from '#lib/auth/turnstile/turnstile.ts';
 	import { validateEmail } from '#lib/auth/validation/validation.ts';
 	import { m } from '#lib/i18n/i18n.ts';
 
@@ -48,7 +48,7 @@
 				type="email"
 				bind:value={email}
 			/>
-			<Turnstile bind:this={turnstile} />
+			<Turnstile {...turnstileProps} bind:this={turnstile} />
 			<Button disabled={submitting} fullWidth type="submit" variant="primary">
 				{submitting ? m.common.sending : m.forgotPassword.submit}
 			</Button>

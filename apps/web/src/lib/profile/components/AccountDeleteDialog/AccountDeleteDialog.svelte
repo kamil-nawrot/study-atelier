@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Alert, Button, Dialog, Form, TextField } from '@study-atelier/ui';
+	import { Alert, Button, Dialog, Form, TextField, Turnstile } from '@study-atelier/ui';
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/i18n/i18n.ts';
 	import { deleteAccount } from '#lib/auth/account-data/account-data.ts';
-	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
+	import { turnstileProps } from '#lib/auth/turnstile/turnstile.ts';
 
 	type Props = {
 		email: string;
@@ -63,7 +63,7 @@
 			type="password"
 			bind:value={password}
 		/>
-		<Turnstile bind:this={turnstile} />
+		<Turnstile {...turnstileProps} bind:this={turnstile} />
 	</Form>
 	{#snippet footer()}
 		<Button onclick={() => (open = false)}>

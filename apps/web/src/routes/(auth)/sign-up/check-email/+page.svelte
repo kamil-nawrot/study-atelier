@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { Alert, Button } from '@study-atelier/ui';
+	import { Alert, Button, Turnstile } from '@study-atelier/ui';
 	import { resendConfirmation } from '#lib/auth/account-data/account-data.ts';
 	import AuthLayout from '#lib/auth/components/AuthLayout/AuthLayout.svelte';
-	import Turnstile from '#lib/auth/components/Turnstile/Turnstile.svelte';
+	import { turnstileProps } from '#lib/auth/turnstile/turnstile.ts';
 	import { m } from '#lib/i18n/i18n.ts';
 
 	const email = page.state.email ?? '';
@@ -38,7 +38,7 @@
 			{#if resendError}
 				<Alert tone="danger">{resendError}</Alert>
 			{/if}
-			<Turnstile bind:this={turnstile} />
+			<Turnstile {...turnstileProps} bind:this={turnstile} />
 			<Button disabled={resending} fullWidth onclick={resend}>
 				{resending ? m.common.sending : m.checkEmail.resend}
 			</Button>
