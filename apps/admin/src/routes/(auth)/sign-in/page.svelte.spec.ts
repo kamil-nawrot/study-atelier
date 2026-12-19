@@ -1,0 +1,81 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { page } from 'vitest/browser';
+import { render } from 'vitest-browser-svelte';
+import { goto } from '$app/navigation';
+import { m } from '#lib/i18n/i18n.ts';
+import { supabase } from '#lib/shared/data/supabase/supabase.ts';
+import { apiError, networkError, TEST_EMAIL, testSession } from '#lib/testing/auth/auth.ts';
+import SignInPage from './+page.svelte';
+
+vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
+vi.mock('#lib/shared/data/supabase/supabase.ts', () => ({
+	supabase: { auth: { signInWithPassword: vi.fn() } }
+}));
+
+const signInWithPassword = vi.mocked(supabase.auth.signInWithPassword);
+
+async function submit(email: string, password: string): Promise<void> {
+	await page.getByLabelText(m.common.email).fill(email);
+	await page.getByLabelText(m.common.password).fill(password);
+	await page.getByRole('button', { name: m.signIn.submit }).click();
+}
+
+describe('sign-in page', () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+		render(SignInPage);
+	});
+
+	it('shows the title and offers no sign-up', async () => {
+		await expect.element(page.getByRole('heading', { level: 1 })).toHaveTextContent(m.signIn.title);
+		await expect.element(page.getByRole('link')).not.toBeInTheDocument();
+	});
+
+	it('requires an email and a password', async () => {
+		await page.getByRole('button', { name: m.signIn.submit }).click();
+
+		await expect.element(page.getByText(m.validation.emailRequired)).toBeVisible();
+		await expect.element(page.getByText(m.validation.passwordRequired)).toBeVisible();
+		expect(signInWithPassword).not.toHaveBeenCalled();
+	});
+
+	it('signs in and opens the exhibits', async () => {
+		signInWithPassword.mockResolvedValue({
+			data: { user: testSession().user, session: testSession() },
+			error: null
+		});
+
+		await submit(` ${TEST_EMAIL} `, 'correct-password');
+
+		await expect.poll(() => goto).toHaveBeenCalledWith('/exhibits', { invalidateAll: true });
+		expect(signInWithPassword).toHaveBeenCalledWith({
+			email: TEST_EMAIL,
+			password: 'correct-password',
+			options: { captchaToken: undefined }
+		});
+	});
+
+	it('says when the email or password is wrong and lets the admin try again', async () => {
+		signInWithPassword.mockResolvedValue({
+			data: { user: null, session: null },
+			error: apiError('invalid_credentials')
+		});
+
+		await submit(TEST_EMAIL, 'wrong-password');
+
+		await expect.element(page.getByText(m.authErrors.invalidCredentials)).toBeVisible();
+		await expect.element(page.getByRole('button', { name: m.signIn.submit })).toBeEnabled();
+		expect(goto).not.toHaveBeenCalled();
+	});
+
+	it('names a lost connection', async () => {
+		signInWithPassword.mockResolvedValue({
+			data: { user: null, session: null },
+			error: networkError()
+		});
+
+		await submit(TEST_EMAIL, 'correct-password');
+
+		await expect.element(page.getByText(m.common.network)).toBeVisible();
+	});
+});

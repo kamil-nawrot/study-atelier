@@ -1,0 +1,46 @@
+{
+	"name": "@study-atelier/admin",
+	"private": true,
+	"version": "0.27.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev --port 5174",
+		"build": "vite build",
+		"preview": "wrangler pages dev .svelte-kit/cloudflare --port 4174",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"lint": "prettier --check . && eslint . && stylelint --config ../../stylelint.config.js \"src/**/*.{css,svelte}\" && node ../../lint/check-limits.js --layout src/lib && pnpm lint:deps",
+		"lint:deps": "depcruise src && depcruise src --config .dependency-cruiser-modules.cjs",
+		"format": "prettier --write .",
+		"test": "vitest --run",
+		"test:coverage": "vitest --run --coverage"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"dependencies": {
+		"@study-atelier/database": "workspace:*",
+		"@supabase/supabase-js": "2.117.2"
+	},
+	"devDependencies": {
+		"@lucide/svelte": "^1.55.0",
+		"@study-atelier/ui": "workspace:*",
+		"@sveltejs/adapter-cloudflare": "^8.0.0",
+		"@sveltejs/kit": "^3.0.0",
+		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"@types/node": "^22",
+		"@vitest/browser-playwright": "^4.1.11",
+		"@vitest/coverage-v8": "^4.1.11",
+		"dependency-cruiser": "^18.7.0",
+		"eslint": "^10.4.1",
+		"playwright": "^1.64.0",
+		"prettier": "^3.8.3",
+		"svelte": "^5.57.1",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.0",
+		"vitest": "^4.1.8",
+		"vitest-browser-svelte": "^3.1.0",
+		"wrangler": "^4.97.0"
+	}
+}

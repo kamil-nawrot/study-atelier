@@ -9,6 +9,7 @@
 	},
 	"scripts": {
 		"dev": "pnpm --filter @study-atelier/web dev",
+		"dev:admin": "pnpm --filter @study-atelier/admin dev",
 		"storybook": "pnpm --filter @study-atelier/ui storybook",
 		"tokens": "pnpm --filter @study-atelier/ui tokens",
 		"adr": "node tools/adr/adr.mjs",
@@ -29,7 +30,7 @@
 		"db:env": "supabase status -o env",
 		"db:try": "node tools/db-try/db-try.mjs",
 		"data-model": "node tools/data-model/generate-dbml.mjs",
-		"db:types": "supabase gen types --lang typescript --local --schema public | prettier --no-config --parser typescript > apps/web/src/lib/shared/data/database.types.ts"
+		"db:types": "supabase gen types --lang typescript --local --schema public | prettier --no-config --parser typescript > packages/database/src/database.types.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
