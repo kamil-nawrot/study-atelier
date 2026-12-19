@@ -22,7 +22,7 @@ The release has two halves, each ending with a hand-off to the owner.
    - `git log --oneline --first-parent v<previous>..origin/develop` for the merged pull requests;
    - `git diff --name-status v<previous>..origin/develop -- supabase/migrations` for the migrations; read each new migration's top-level statements (`create`, `drop`, `alter`, `grant`, `insert`, `update`, `delete`) to say whether it changes existing data and whether the previous code's calls still work.
 3. **Release branch.** `pnpm worktree release/X.Y.Z` from the main checkout, then work in the worktree it prints (`../study-atelier-release-x-y-z`).
-4. **Versions.** Set `"version": "X.Y.Z"` in `package.json`, `apps/web/package.json` and `packages/ui/package.json`; check all three with `grep`.
+4. **Versions.** Set `"version": "X.Y.Z"` in `package.json`, `apps/web/package.json`, `apps/admin/package.json`, `packages/ui/package.json` and `packages/database/package.json`; check all five with `grep`.
 5. **Changelog.** Insert the new section above the previous one, and the link line at the end of the list of links at the bottom of the file, which runs in version order (check it, and fix an earlier link out of order), in this form:
 
    ```markdown

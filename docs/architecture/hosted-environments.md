@@ -2,19 +2,22 @@
 
 Two environments, each with its own Supabase project ([ADR-0037](../decisions/0037-separate-databases-for-develop-and-production.md)).
 
-| Environment  | Branch    | App                               | Supabase project                                |
-| ------------ | --------- | --------------------------------- | ----------------------------------------------- |
-| `production` | `main`    | `studyatelier.art`                | the original project, holds the real collection |
-| `develop`    | `develop` | `develop.study-atelier.pages.dev` | the second project, holds sample data           |
+| Environment  | Branch    | App                               | Admin panel                             | Supabase project                                |
+| ------------ | --------- | --------------------------------- | --------------------------------------- | ----------------------------------------------- |
+| `production` | `main`    | `studyatelier.art`                | `admin.studyatelier.art`                | the original project, holds the real collection |
+| `develop`    | `develop` | `develop.study-atelier.pages.dev` | `develop.study-atelier-admin.pages.dev` | the second project, holds sample data           |
+
+The admin panel is a second app on its own Pages project, `study-atelier-admin`, and uses the Supabase project of its environment ([ADR-0361](../decisions/0361-build-the-admin-panel-as-a-separate-app.md)). Its manual setup per environment is in the [runbook](runbook.md#admin-panel).
 
 ## Domain
 
 Production is served at `https://studyatelier.art` ([ADR-0136](../decisions/0136-serve-production-on-studyatelier-art-and-send-its-emails-through-scaleway.md)). The domain is registered at Namecheap, whose nameservers point to Cloudflare, where all its DNS records live; Cloudflare Registrar does not offer `.art`, so the renewal is paid at Namecheap.
 
 - Cloudflare Pages, project `study-atelier`, Custom domains: `studyatelier.art` and `www.studyatelier.art`.
+- Cloudflare Pages, project `study-atelier-admin`, Custom domains: `admin.studyatelier.art`.
 - Rules, Redirect Rules: `www to root` sends `www.studyatelier.art` with a 301 to `https://studyatelier.art` with the same path and query.
 - Bulk Redirects (account level): `study-atelier.pages.dev` redirects with a 301 to `https://studyatelier.art`, keeping the path and query, without subdomains, so `develop.study-atelier.pages.dev` is untouched.
-- Supabase production, Authentication, URL Configuration: Site URL `https://studyatelier.art`, redirect URL `https://studyatelier.art/**`.
+- Supabase production, Authentication, URL Configuration: Site URL `https://studyatelier.art`, redirect URLs `https://studyatelier.art/**` and `https://admin.studyatelier.art/**`.
 - Email Routing: `kontakt@studyatelier.art` is forwarded to the owner's Gmail.
 
 DNS records of `studyatelier.art` besides those Pages adds:
@@ -46,7 +49,7 @@ Each environment may also have the variables `LEGAL_COMPANY`, `LEGAL_ADDRESS` an
 
 Each environment also has the variable `SENTRY_DSN`, and `production` the variables `SENTRY_ORG` and `SENTRY_PROJECT` and the secret `SENTRY_AUTH_TOKEN` ([Monitoring](#monitoring)). Without them nothing is sent to Sentry.
 
-Each environment also has the variable `TURNSTILE_SITE_KEY`: the site key of the Turnstile widget ([Captcha](#captcha)). Without it the forms show no captcha.
+Each environment also has the variable `TURNSTILE_SITE_KEY`: the site key of the Turnstile widget ([Captcha](#captcha)). Without it the forms show no captcha. The admin panel's build reads the same `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `TURNSTILE_SITE_KEY` of its environment.
 
 Deployment branches: `production` allows `main` and `develop`, `develop` allows `develop`. The scheduled keep-alive, the unused images clean-up and the weekly production backup run from the default branch, `develop`, so they need access to `production`; the consequence is that code merged to `develop` can read the production secrets, and only the owner merges.
 
@@ -55,7 +58,7 @@ The same five names must not remain as repository secrets: an environment secret
 ## New Supabase project
 
 1. Create the project on the Free plan in the same region as production and check that the creation screen shows no paid compute add-on.
-2. In Authentication, URL Configuration, set the Site URL to `https://develop.study-atelier.pages.dev` and add it, with `http://localhost:5173`, to the redirect URLs.
+2. In Authentication, URL Configuration, set the Site URL to `https://develop.study-atelier.pages.dev` and add it, with `https://develop.study-atelier-admin.pages.dev/**`, `http://localhost:5173` and `http://localhost:5174`, to the redirect URLs.
 3. In Authentication, Providers, Email, keep the same settings as production (email confirmation on).
 4. Push to `develop`: the `database` job applies all migrations, including the `artwork-images` bucket and the `keep_alive()` function.
 5. Sign up in the develop app, then fill it with the sample artworks by running the seed files in the SQL Editor.
@@ -98,7 +101,7 @@ Scaleway sends 300 mails a month for free and then charges €0.25 per 1,000; it
 
 The auth forms send a Cloudflare Turnstile token to Supabase Auth ([ADR-0138](../decisions/0138-protect-the-auth-forms-with-cloudflare-turnstile.md)). One widget serves both environments:
 
-1. Cloudflare dashboard, Turnstile: add a widget `study-atelier` in the Managed mode with the hostnames `studyatelier.art`, `develop.study-atelier.pages.dev` and `localhost`. It gives a site key (public) and a secret key.
+1. Cloudflare dashboard, Turnstile: add a widget `study-atelier` in the Managed mode with the hostnames `studyatelier.art`, `develop.study-atelier.pages.dev`, `admin.studyatelier.art`, `develop.study-atelier-admin.pages.dev` and `localhost`. It gives a site key (public) and a secret key.
 2. GitHub, Settings, Environments: in `develop` and `production` add the variable `TURNSTILE_SITE_KEY` with the site key, then deploy both environments (a push to `develop`, a release for production) and check that the sign-in still works.
 3. Only after the deployment: Supabase, Authentication, Bot and Abuse Protection (Attack Protection in older dashboards), turn on captcha protection with the provider Turnstile and the secret key, in each project. In the other order every sign-in fails until the app sends tokens.
 4. Check on each environment: sign in, ask for a password reset, and change the password in the Konto tab.

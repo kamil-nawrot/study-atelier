@@ -10,7 +10,7 @@ Go through these in order before changing anything:
 2. **Alerts:** the UptimeRobot email (the app or the Supabase health monitor is down) and new issues in Sentry for the environment `production`, with their release.
 3. **Status pages** of the services the app depends on: Supabase (status.supabase.com), Cloudflare (www.cloudflarestatus.com), Scaleway (status.scaleway.com) for auth emails, and GitHub (www.githubstatus.com) for deployments and the scheduled workflows.
 4. **Supabase logs:** Logs Explorer in the production project, `auth_logs` for sign-in and email problems, `postgres_logs` for database errors. A paused project shows in the project's home page.
-5. **The last deployment:** Cloudflare, Workers & Pages, `study-atelier`, Deployments. A problem that started with a release points at that release.
+5. **The last deployment:** Cloudflare, Workers & Pages, `study-atelier`, Deployments (`study-atelier-admin` for the admin panel). A problem that started with a release points at that release.
 
 ## Telling learners
 
@@ -59,6 +59,29 @@ Check the usage pages once a month and before a wave of new learners:
 | GitHub Actions   | Actions tab                               | free for the public repository; watch for failing scheduled workflows instead                                |
 
 A limit that comes close is a reason to open an issue before it is reached, not to change plans in a hurry.
+
+## Admin panel
+
+The admin panel is its own app, `apps/admin`, on the Pages project `study-atelier-admin` ([ADR-0361](../decisions/0361-build-the-admin-panel-as-a-separate-app.md)). CI creates the project on the first deploy and deploys it like the learner app; these steps are done by hand once per environment, and the panel's sign-in fails until they are.
+
+### DEV
+
+1. Merge the pull request that adds the panel and wait for the `Deploy the admin panel to Cloudflare Pages` job of the push to `develop`. It creates the project `study-atelier-admin` and serves the panel at `https://develop.study-atelier-admin.pages.dev`.
+2. Supabase, the develop project, Authentication, URL Configuration: add `https://develop.study-atelier-admin.pages.dev/**` to the redirect URLs. Leave the Site URL on the learner app, since the OAuth consent of `/mcp` is built from it.
+3. Cloudflare, Turnstile, widget `study-atelier`, Settings: add the hostname `develop.study-atelier-admin.pages.dev`. Without it the widget refuses the panel and Supabase answers every sign-in with a captcha error.
+4. Make the admin account an admin in the develop project, if it is not one yet: sign up `admin@studyatelier.art` in the develop learner app, then in the SQL Editor run `insert into public.admins (user_id) select id from auth.users where email = 'admin@studyatelier.art';`.
+5. Check: open the panel, sign in as admin and see Eksponaty, Zgłoszenia and Komunikaty; sign in with a learner account and see the refusal; sign in to the learner app in another tab and see both stay signed in.
+
+### Production
+
+1. After the release that brings the panel, wait for the same job of the push to `main`. The production deployment is served at `https://study-atelier-admin.pages.dev`.
+2. Cloudflare, Workers & Pages, `study-atelier-admin`, Custom domains: add `admin.studyatelier.art`. Cloudflare adds the DNS record, since the zone is on Cloudflare; wait until the domain shows as active.
+3. Supabase, the production project, Authentication, URL Configuration: add `https://admin.studyatelier.art/**` to the redirect URLs, and keep the Site URL `https://studyatelier.art`.
+4. Cloudflare, Turnstile, widget `study-atelier`, Settings: add the hostname `admin.studyatelier.art`.
+5. Optional, like `study-atelier.pages.dev` in [Domain](hosted-environments.md#domain): a Bulk Redirect from `study-atelier-admin.pages.dev` to `https://admin.studyatelier.art`, without subdomains, so the DEV address is untouched.
+6. Make `admin@studyatelier.art` an admin in the production project with the same SQL as on DEV, and check as on DEV.
+
+To take the panel offline, delete the custom domain or the project in Cloudflare; the learner app is not affected. Taking an account's admin role away is one `delete from public.admins` in the SQL Editor; it works at once, also for `/mcp`.
 
 ## MCP connector in claude.ai
 
