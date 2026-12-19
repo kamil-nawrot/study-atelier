@@ -31,14 +31,14 @@ export function defaultChecks(files) {
 		(file) =>
 			!file.startsWith('docs/') && (!isMarkdown(file) || /^apps\/web\/src\/.*\.md$/.test(file))
 	);
-	if (appCode) checks.push('Web app');
+	if (appCode) checks.push('Web app', 'Admin app');
 	if (files.some((file) => UI_PATHS.some((pattern) => pattern.test(file))))
 		checks.push('UI library');
 	if (
 		files.some(
 			(file) =>
 				file.startsWith('supabase/') ||
-				file === 'apps/web/src/lib/shared/data/database.types.ts' ||
+				file === 'packages/database/src/database.types.ts' ||
 				file === '.github/workflows/migrations.yml'
 		)
 	) {
@@ -46,7 +46,9 @@ export function defaultChecks(files) {
 	}
 	if (
 		files.some((file) =>
-			['apps/web/', 'packages/ui/', 'supabase/'].some((prefix) => file.startsWith(prefix))
+			['apps/web/', 'packages/ui/', 'packages/database/', 'supabase/'].some((prefix) =>
+				file.startsWith(prefix)
+			)
 		) ||
 		files.includes('pnpm-lock.yaml') ||
 		files.includes('.github/workflows/e2e.yml')

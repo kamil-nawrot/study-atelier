@@ -12,9 +12,22 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { nodeEnv } from '../node-env/node-env.mjs';
 
+const SHARED_PACKAGES = ['packages/ui', 'packages/database'];
 const PACKAGES = [
-	{ dir: 'apps/web', limits: ['--layout', 'src/lib'], dependencies: true, consumes: 'packages/ui' },
-	{ dir: 'packages/ui', limits: ['--stories'], dependencies: false }
+	{
+		dir: 'apps/web',
+		limits: ['--layout', 'src/lib'],
+		dependencies: true,
+		consumes: SHARED_PACKAGES
+	},
+	{
+		dir: 'apps/admin',
+		limits: ['--layout', 'src/lib'],
+		dependencies: true,
+		consumes: SHARED_PACKAGES
+	},
+	{ dir: 'packages/ui', limits: ['--stories'], dependencies: false },
+	{ dir: 'packages/database', limits: null, dependencies: false }
 ];
 const LINTED = /\.(ts|js|mjs|cjs|svelte)$/;
 const STYLED = /\.(css|svelte)$/;
@@ -35,7 +48,7 @@ export function isOwnersUntracked(file) {
 }
 
 export function consumesChange(pkg, files) {
-	return Boolean(pkg.consumes) && files.some((file) => file.startsWith(`${pkg.consumes}/`));
+	return (pkg.consumes ?? []).some((dir) => files.some((file) => file.startsWith(`${dir}/`)));
 }
 
 export function touchesRootConfig(files) {
@@ -176,14 +189,14 @@ function changedSteps(files, deleted, rootConfig) {
 }
 
 function packageChecks(pkg, label) {
-	const steps = [
-		{
+	const steps = [];
+	if (pkg.limits)
+		steps.push({
 			name: label('Size limits and layout'),
 			cwd: pkg.dir,
 			cmd: 'node',
 			args: ['../../lint/check-limits.js', ...pkg.limits]
-		}
-	];
+		});
 	if (pkg.dependencies)
 		steps.push({ name: label('Dependencies'), cwd: pkg.dir, cmd: 'pnpm', args: ['lint:deps'] });
 	steps.push({ name: label('Type check'), cwd: pkg.dir, cmd: 'pnpm', args: ['check'] });

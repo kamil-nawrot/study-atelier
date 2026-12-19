@@ -38,10 +38,11 @@ test('does not call an empty run a pass', () => {
 	assert.equal(summary([{ passed: true }, { passed: false }], [], false), '1 of 2 checks failed.');
 });
 
-test('checks the app when the library it consumes changes', () => {
-	const app = { dir: 'apps/web', consumes: 'packages/ui' };
+test('checks the app when a package it consumes changes', () => {
+	const app = { dir: 'apps/admin', consumes: ['packages/ui', 'packages/database'] };
 	assert.ok(consumesChange(app, ['packages/ui/src/a.ts']));
-	assert.ok(!consumesChange(app, ['docs/a.md']));
+	assert.ok(consumesChange(app, ['packages/database/src/database.types.ts']));
+	assert.ok(!consumesChange(app, ['apps/web/src/a.ts', 'docs/a.md']));
 	assert.ok(!consumesChange({ dir: 'packages/ui' }, ['packages/ui/src/a.ts']));
 });
 

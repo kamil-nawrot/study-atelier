@@ -5,6 +5,7 @@ on:
     paths:
       - 'apps/web/**'
       - 'packages/ui/**'
+      - 'packages/database/**'
       - 'supabase/**'
       - 'pnpm-lock.yaml'
       - '.github/workflows/e2e.yml'
