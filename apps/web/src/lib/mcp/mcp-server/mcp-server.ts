@@ -6,6 +6,7 @@ import {
 	type CallToolResult
 } from '@modelcontextprotocol/server';
 import { checkAdmin } from '#lib/mcp/admin-data/admin-data.ts';
+import { registerExhibitTools } from '#lib/mcp/exhibit-tools/exhibit-tools.ts';
 import { listExhibits } from '#lib/mcp/exhibits-data/exhibits-data.ts';
 import { resourceMetadataUrl } from '#lib/mcp/protected-resource/protected-resource.ts';
 import { supabaseTokenVerifier } from '#lib/mcp/token-verifier/token-verifier.ts';
@@ -26,11 +27,12 @@ function curatedContentServer(config: McpConfig, authInfo?: AuthInfo): McpServer
 		{
 			title: 'List exhibits',
 			description:
-				'Lists the exhibits of the museum career (Ekspozycja) in Study Atelier: the code, the published name, the room, the position in the room and whether the exhibit is hidden until found.',
+				'Lists the exhibits of Ekspozycja, the museum career of Study Atelier, a Polish app for learning art history: for each exhibit its code, its published name (in Polish), its room, its position in the room, whether it stays hidden until the learner finds it, and whether it has a draft of its texts that the owner has not published yet. get_exhibit reads the texts of one exhibit and save_exhibit_draft writes its draft.',
 			annotations: { readOnlyHint: true, openWorldHint: false }
 		},
 		() => exhibitsTool(config, authInfo)
 	);
+	registerExhibitTools(server, config, authInfo?.token ?? '');
 	return server;
 }
 

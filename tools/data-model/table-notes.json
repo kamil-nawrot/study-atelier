@@ -3,7 +3,7 @@
 	"artwork_relations": "Written through save_artwork; a symmetric kind is stored once, whichever way it was entered (ADR-0259)",
 	"author_relations": "Written through save_value_details (ADR-0259)",
 	"exhibit_curiosities": "The curiosity of a tier, in the version of its exhibit texts and published with them (ADR-0358)",
-	"exhibit_texts": "Learners read the published version; admins write only the draft, publish it with publish_exhibit, the only way to change the published version, or drop it with discard_exhibit_draft (ADR-0358)",
+	"exhibit_texts": "Learners read the published version; admins write only the draft (save_exhibit_draft replaces it whole), publish it with publish_exhibit, the only way to change the published version, or drop it with discard_exhibit_draft (ADR-0358)",
 	"exhibition_artworks": "Written only by a private trigger function of exhibitions.document; position 0 is the cover",
 	"exhibitions": "Written through save_exhibition, the poster through set_exhibition_cover; at most 200 per owner, 512 KB, 300 blocks and 100 artworks per document",
 	"extra_cards": "M13, M14; exactly one of glossary_entry_id, symbol_id, timeline_event_id; created by the first scheduling answer",

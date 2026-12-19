@@ -94,7 +94,7 @@ describe('serveMcp', () => {
 		expect(await response.json()).toMatchObject({ error: 'server_error' });
 	});
 
-	it('lists the exhibits tool to a signed-in admin', async () => {
+	it('lists the exhibit tools to a signed-in admin', async () => {
 		stubSupabase(new Response('[]'));
 
 		const response = await serveMcp(
@@ -104,7 +104,11 @@ describe('serveMcp', () => {
 
 		expect(response.status).toBe(200);
 		expect(await result(response)).toMatchObject({
-			tools: [{ name: 'list_exhibits', annotations: { readOnlyHint: true } }]
+			tools: [
+				{ name: 'list_exhibits', annotations: { readOnlyHint: true } },
+				{ name: 'get_exhibit', annotations: { readOnlyHint: true } },
+				{ name: 'save_exhibit_draft', annotations: { readOnlyHint: false } }
+			]
 		});
 	});
 
@@ -117,7 +121,7 @@ describe('serveMcp', () => {
 						room_code: 'era_enfilade',
 						position: 1,
 						hidden: false,
-						exhibit_texts: [{ name: 'Epoki' }]
+						exhibit_texts: [{ version: 'published', name: 'Epoki' }]
 					}
 				]),
 				{
@@ -131,7 +135,14 @@ describe('serveMcp', () => {
 		}[];
 
 		expect(JSON.parse(content[0].text)).toEqual([
-			{ code: 'eras', name: 'Epoki', room: 'era_enfilade', position: 1, hidden: false }
+			{
+				code: 'eras',
+				name: 'Epoki',
+				room: 'era_enfilade',
+				position: 1,
+				hidden: false,
+				draft: false
+			}
 		]);
 	});
 

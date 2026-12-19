@@ -8,6 +8,7 @@ export type ExhibitEntry = {
 	room: string;
 	position: number;
 	hidden: boolean;
+	draft: boolean;
 };
 
 type ExhibitsResult = { exhibits: ExhibitEntry[] } | { error: string };
@@ -18,18 +19,18 @@ export async function listExhibits(token: string, config: McpConfig): Promise<Ex
 	});
 	const { data, error } = await client
 		.from('exhibits')
-		.select('code, room_code, position, hidden, exhibit_texts(name)')
-		.eq('exhibit_texts.version', 'published')
+		.select('code, room_code, position, hidden, exhibit_texts(version, name)')
 		.order('room_code')
 		.order('position');
 	if (error) return { error: error.message };
 	return {
 		exhibits: data.map((row) => ({
 			code: row.code,
-			name: row.exhibit_texts[0]?.name ?? null,
+			name: row.exhibit_texts.find((texts) => texts.version === 'published')?.name ?? null,
 			room: row.room_code,
 			position: row.position,
-			hidden: row.hidden
+			hidden: row.hidden,
+			draft: row.exhibit_texts.some((texts) => texts.version === 'draft')
 		}))
 	};
 }

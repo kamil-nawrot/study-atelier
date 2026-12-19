@@ -112,7 +112,7 @@ declare
     'save_symbol', 'symbol_atlas',
     'set_place_point', 'set_symbol_cover', 'assign_symbol_meaning', 'ensure_city_place',
     'set_exhibition_cover', 'save_flag', 'flag_count', 'record_extra_review', 'extra_round',
-    'is_admin', 'publish_exhibit', 'discard_exhibit_draft'
+    'is_admin', 'publish_exhibit', 'discard_exhibit_draft', 'save_exhibit_draft'
   ];
   table_name text;
   routine record;
@@ -991,6 +991,8 @@ begin
   assert security_test.denied('select public.publish_exhibit(''collection'')'), 'anon executes publish_exhibit';
   assert security_test.denied('select public.discard_exhibit_draft(''collection'')'),
     'anon executes discard_exhibit_draft';
+  assert security_test.denied('select public.save_exhibit_draft(''collection'', ''Forged'', ''Forged'', ''[]'')'),
+    'anon executes save_exhibit_draft';
   assert security_test.denied('select * from public.glossary_entries'), 'anon reads glossary entries';
   assert security_test.denied('select * from public.profiles'), 'anon reads profiles';
   assert (select count(*) from storage.objects) = 0, 'anon reads image objects';

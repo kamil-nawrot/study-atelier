@@ -328,7 +328,7 @@ Table exhibit_texts {
   indexes {
     (exhibit, version) [pk]
   }
-  Note: 'RLS on. Learners read the published version; admins write only the draft, publish it with publish_exhibit, the only way to change the published version, or drop it with discard_exhibit_draft (ADR-0358)'
+  Note: 'RLS on. Learners read the published version; admins write only the draft (save_exhibit_draft replaces it whole), publish it with publish_exhibit, the only way to change the published version, or drop it with discard_exhibit_draft (ADR-0358)'
 }
 
 Table exhibit_tiers {
