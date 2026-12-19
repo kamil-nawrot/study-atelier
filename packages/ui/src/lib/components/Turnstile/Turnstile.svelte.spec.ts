@@ -133,6 +133,32 @@ describe('Turnstile', () => {
 		await vi.waitFor(() => expect(options).toBeDefined());
 	});
 
+	it('waits for a fresh token after the old one expires', async () => {
+		const { component } = await render(Turnstile, { sitekey: 'site-key' });
+		await vi.waitFor(() => expect(options).toBeDefined());
+
+		options?.callback('token-1');
+		options?.['expired-callback']();
+		const token = component.getToken();
+		options?.callback('token-2');
+		await expect(token).resolves.toBe('token-2');
+	});
+
+	it('draws no widget when the form goes away before the script loads', async () => {
+		let finish: (loaded: TurnstileApi) => void = () => {};
+		const loading = new Promise<TurnstileApi>((resolve) => {
+			finish = resolve;
+		});
+		vi.mocked(loadTurnstile).mockReturnValueOnce(loading);
+		const { unmount } = await render(Turnstile, { sitekey: 'site-key' });
+		await vi.waitFor(() => expect(loadTurnstile).toHaveBeenCalledOnce());
+
+		unmount();
+		finish(api);
+		await loading;
+		expect(api.render).not.toHaveBeenCalled();
+	});
+
 	it('removes the widget when the form goes away', async () => {
 		const { unmount } = await render(Turnstile, { sitekey: 'site-key' });
 		await vi.waitFor(() => expect(options).toBeDefined());
